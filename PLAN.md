@@ -215,4 +215,4 @@ Invented references often carry the names of real researchers. We do not publish
 
 ## Deviations
 
-None so far.
+1. 24 December 2026, 16:51 UTC, during collection: `src/04_parse.py` was corrected. If the brackets of an answer did not match, for example because the last one was missing, the program lost the whole article list and the answer looked as if it named no article. Among the 3,754 article answers received by then this concerned 301 (132 by Claude Haiku 5.5, 169 by Mistral 5 Flash, none by DeepSeek V4.1 Flash). All complete entries in them are now read, in the order given. What counts as a reference and the limit of three per answer are unchanged. The error was found while reading single answers. No survey result had been computed at that time. The final number of recovered lists is reported.

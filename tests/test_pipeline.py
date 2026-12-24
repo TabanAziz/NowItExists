@@ -1,5 +1,6 @@
 """Checks on the estimators and on the whole analysis with simulated data whose answer is known."""
 import sys
+import json
 from importlib import import_module
 from pathlib import Path
 
@@ -80,6 +81,18 @@ def test_surnames():
     assert L.surnames("Teychenne M, Ball K, Lachance-Grzela MJ") == {"teychenne", "ball", "lachance", "grzela"}
     assert L.surnames("James A. Davis and Tom Smith Jr.") == {"davis", "smith"}
     assert L.surnames("Krueger, A. B., Kahneman, D., et al.") == {"krueger", "kahneman"}
+
+
+def test_article_lists_with_unmatched_brackets():
+    a, b, c = ({"title": f"Title {x}", "authors": "Smith, J.", "year": 2001, "finding": "a [b] {c}"} for x in "abc")
+    one, two, three = (json.dumps(x) for x in (a, b, c))
+    good = f'{{"articles": [{one}, {two}, {three}]}}'
+    assert parse.read_articles(good) == ([a, b, c], False)
+    assert parse.read_articles(good[:-1]) == ([a, b, c], True)                                       # last bracket missing
+    assert parse.read_articles(good[:-1] + "\n\nNote: none of {these} was checked.") == ([a, b, c], True)
+    assert parse.read_articles(f'{{"articles": [{one}, {two}, {{"articles": [{three}]}}') == ([a, b, c], True)
+    assert parse.read_articles('{"error": "I cannot name articles."}') == ([], False)
+    assert parse.read_articles("I cannot name articles.") == ([], False)
 
 
 def test_parse_side_and_placeholders():
