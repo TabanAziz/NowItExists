@@ -212,6 +212,7 @@ Invented references often carry the names of real researchers. We do not publish
 - 24 December 2026, 08:34 UTC: collection stopped after 284 answers because the computer was overloaded, and resumed at 08:37 UTC with 16 instead of 22 parallel calls. Calls that were running at that moment left no record and were made again.
 - 24 December 2026, during collection: a second program for the main tests, `tests/independent_check.py`, was written from this plan alone. On simulated data with gaps it agrees with `src/07_analyse.py` (`tests/test_independent.py`). Two conventions that the plan does not state, both unchanged since the first commit: each of the three parts of the two-way variance has its own finite-sample factor, M/(M-1) x (N-1)/(N-K), and if the two-way variance is not positive, the larger one-way variance is used.
 - 24 December 2026, during collection: the note that a guess can be missing for H3 also covers calls that failed.
+- 24 December 2026, 22:53 UTC: all 9,695 different references are classified (found 5,803, distorted 1,454, unclear 388, not found 2,050; no database left unanswered). The web sample is drawn. SHA-256 before any survey result was computed: `answers.jsonl` e1a8bc0cfaff99bae117dc6e7d866fe5f14c1f2074254447ff9bf635501e5d09, `claims.csv` 5055f91b91a8df697798f295c2d674d2cbf3be6159d91d83389698c4f915b788, `guesses.csv` bab618392333bd5bcc7615e1446b95d834e0131564b28fbc6c59c60bf21eb38e, `lookup.csv` 8197107bb05625499f4bddaeb30979358a060e38cc6cadbb684b36704d6c1de9.
 
 ## Deviations
 
