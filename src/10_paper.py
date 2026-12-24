@@ -1,5 +1,6 @@
 """Write every number, table and figure of the paper from the result files, so that text and data cannot disagree."""
 import json
+import re
 from pathlib import Path
 
 import matplotlib
@@ -201,7 +202,7 @@ def write_tables(R, controls, power, design):
     table("accuracy", "llrrr", ["Model", "Claim made with", "Units", "Correct", "95\\% interval"], rows)
     label = {"main": "Main analysis"}
     table("sensitivity", "lrrrrrrr", ["", "Units", "H1", "95\\% interval", "H2", "95\\% interval", "H3", "95\\% interval"],
-          [effect_row(label.get(k, tex(k[0].upper() + k[1:])), t) for k, t in R["sensitivity"].items()])
+          [effect_row(label.get(k, re.sub(r"\"([^\"]*)\"", r"``\1''", tex(k[:1].upper() + k[1:] if k[0] != "\"" else k[:2].upper() + k[2:]))), t) for k, t in R["sensitivity"].items()])
     table("permodel", "lrrrrrrr", ["", "Units", "H1", "95\\% interval", "H2", "95\\% interval", "H3", "95\\% interval"],
           [effect_row(n, R["by_model"][m]["tests"]) for m, n in MODELS.items() if R["by_model"][m]["tests"]])
     p = lambda x: f"{100 * x:.0f}\\%"

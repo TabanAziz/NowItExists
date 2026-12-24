@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use this study, its data or its code, please cite it as below.
+title: "NowItExists! Checking the findings of invented studies against survey data"
+type: software
+authors:
+  - alias: TabanAziz
+    name: TabanAziz
+    affiliation: Proleptic
+license: MIT
+repository-code: https://github.com/TabanAziz/NowItExists
+date-released: 2026-12-24
