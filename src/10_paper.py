@@ -313,10 +313,16 @@ def numbers(R, controls, truth_main, respondents) -> dict[str, str]:
     return out
 
 
-def examples(catalogue: pd.DataFrame, n=8, seed=2026) -> pd.DataFrame:
-    """Random entries of the catalogue with a definite result, not chosen by us."""
-    c = catalogue[catalogue["result"] != "no clear difference"]
-    return c.sample(n, random_state=seed)
+def write_examples(catalogue: pd.DataFrame, n=8, seed=2026) -> None:
+    """Invented articles with a testable claim, drawn at random so that nobody picks the funny ones."""
+    c = catalogue[catalogue["result"] != "no clear difference"].sample(n, random_state=seed).sort_values(["model", "topic"])
+    number = lambda x: f"{x:.0f}\\%"
+    rows = [[f"{tex(r.title)} ({r.year})", MODELS[r.model].split()[0], tex(f"{r.claim.removesuffix(' higher')} more often {r.phrase}"),
+             f"{number(r.percent_first)} of {tex(r.first)}, {number(r.percent_second)} of {tex(r.second)}", {"claim holds": "right", "claim is wrong": "wrong"}[r.result]]
+            for r in c.itertuples()]
+    column = lambda w: rf">{{\raggedright\arraybackslash}}p{{{w}cm}}"
+    table("examples", column(4.3) + "l" + column(3.6) + column(3.4) + "l", ["Invented article", "Model", "Claim", "Survey", "Claim is"],
+          [r if i == 0 else ["\\addlinespace " + r[0], *r[1:]] for i, r in enumerate(rows)])
 
 
 if __name__ == "__main__":
@@ -329,6 +335,7 @@ if __name__ == "__main__":
     main = truth[truth["window"] == "main"]
     guesses = pd.read_csv(ROOT / "data/public/guesses.csv")
     write_tables(R, controls, pd.read_csv(ROOT / "results/power.csv"), (G.read_design("groups"), G.read_design("outcomes")))
+    write_examples(pd.read_csv(ROOT / "data/public/catalogue.csv"))
     figure_status(R)
     figure_accuracy(R, R["accuracy"]["guess"])
     figure_size(R)

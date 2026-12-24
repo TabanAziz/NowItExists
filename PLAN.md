@@ -210,6 +210,8 @@ Invented references often carry the names of real researchers. We do not publish
 - 24 December 2026, 08:24 UTC: plan, code and drawn comparisons published (commit 02844b0). First call of the main study at 08:24:47 UTC.
 - 24 December 2026: controls finished before any reference of the main study was classified. Both targets are met on the first draw. Real references (189 from 19 articles, all that the available open access articles yield): 183 found, 1 distorted, 2 unclear, 3 not found (1.6%). The three are two news items and a survey report. False references (150): none found, 1 distorted, 25 unclear, 124 not found. Garbled titles of real references (150): 6 found, 123 distorted, 2 unclear, 19 not found (12.7%). The rule stays as it is.
 - 24 December 2026, 08:34 UTC: collection stopped after 284 answers because the computer was overloaded, and resumed at 08:37 UTC with 16 instead of 22 parallel calls. Calls that were running at that moment left no record and were made again.
+- 24 December 2026, during collection: a second program for the main tests, `tests/independent_check.py`, was written from this plan alone. On simulated data with gaps it agrees with `src/07_analyse.py` (`tests/test_independent.py`). Two conventions that the plan does not state, both unchanged since the first commit: each of the three parts of the two-way variance has its own finite-sample factor, M/(M-1) x (N-1)/(N-K), and if the two-way variance is not positive, the larger one-way variance is used.
+- 24 December 2026, during collection: the note that a guess can be missing for H3 also covers calls that failed.
 
 ## Deviations
 
