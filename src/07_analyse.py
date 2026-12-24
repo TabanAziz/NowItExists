@@ -226,6 +226,10 @@ def analyse(claims, lookup, guesses, calls, truth, webcheck=None):
         rob[f"title thresholds {high}/{low}"] = tests(confirmatory(assemble(claims, lookup, truth, high=high, low=low)), g_clear)
     gn = guess_table(guesses, main, SIDES + ["none"])
     rob["\"no difference\" counted as wrong"] = tests(confirmatory(c, SIDES + ["none"]), gn[gn["verdict"] == "clear"])
+    if "turns" in calls:                          # Vibe answers that came after an intermediate step, see PLAN.md, deviation 3
+        steps = calls[(calls["arm"] == "cite") & (calls["model"] != "haiku") & (pd.to_numeric(calls["turns"], errors="coerce") > 1)]
+        two = pd.MultiIndex.from_frame(clear[["topic", "model"]]).isin(pd.MultiIndex.from_frame(steps[["topic", "model"]]))
+        rob["without answers given in two steps"] = tests(clear[~two], g_clear)
     rob["every model weighted equally"] = tests(clear, g_clear, weights=True)
     rob["standard errors clustered by battery"] = tests(clear, g_clear, outcome="battery")
     one = clear.assign(**{x: clear[x] for x in UNIT})

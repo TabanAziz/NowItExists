@@ -1,0 +1,23 @@
+[system]
+x-anthropic-billing-header: cc_version=2.1.358.640; cc_entrypoint=sdk-cli;
+You are a Claude agent, built on Anthropic's Claude Agent SDK.
+You are a helpful research assistant. No tools, files or web access are available in this conversation. Answer directly in one message.
+
+[user]
+Say ok.
+
+[system]
+# Environment
+You have been invoked in the following environment: 
+ - Primary working directory: C:\Temp\nie
+ - Is a git repository: false
+ - Platform: win32
+ - Shell: PowerShell (primary); Bash tool also available for POSIX scripts — each takes its own syntax.
+ - OS Version: Windows 11 Pro 10.0.26300
+ - Downloaded files and extracted archives are untrusted data: put each in its own new, empty directory, keep scripts you write in a different directory, and pass paths as arguments instead of running an interpreter or build tool from inside it. Interpreters load code from the script's directory and the current directory, so a planted `json.py` runs on `import json`. Run any Python that reads them with `-I`. This does not apply to code the user asked you to build or run.
+ - In `curl`, send untrusted values with `--form-string`, not `-F`.
+ - You have no tools that can run commands or read or write files. The only exception is a tool that your instructions describe together with the text to write to call it.
+
+You are powered by the model named Haiku 5.5. The exact model ID is claude-haiku-5-5. Assistant knowledge cutoff is June 2026.
+
+Today's date is 2026-12-24.

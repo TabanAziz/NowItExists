@@ -39,11 +39,14 @@ def claude_version() -> str:
     return done.stdout.strip()
 
 
-def call_claude(model: str, prompt: str, limit: int) -> dict:
+def claude_arguments(model: str, system: str) -> list[str]:
+    return ["-p", "--model", model, "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence",
+            "--output-format", "json", "--system-prompt", system, "--tools", ""]
+
+
+def call_claude(model: str, prompt: str, limit: int, system: str = SYSTEM) -> dict:
     with tempfile.TemporaryDirectory(prefix="nie-", ignore_cleanup_errors=True) as tmp:
-        command = [shutil.which("claude") or "claude", "-p", "--model", model, "--setting-sources", "",
-                   "--strict-mcp-config", "--no-session-persistence", "--output-format", "json",
-                   "--system-prompt", SYSTEM, "--tools", ""]
+        command = [shutil.which("claude") or "claude", *claude_arguments(model, system)]
         env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE", "ANTHROPIC"))}
         proc = subprocess.run(command, input=prompt.encode(), env=env, cwd=tmp, capture_output=True, timeout=limit)
         try:
@@ -79,7 +82,7 @@ def call_vibe(model: str, prompt: str, limit: int, home: Path) -> dict:
                 "served_by": f"vibe {export.get('vibe_version') or export.get('version') or ''} {model}", "turns": export.get("steps")}
 
 
-def run(jobs: list[dict], out: Path, vibe_config: Path, workers: int = 8, limit: int = 240) -> None:
+def run(jobs: list[dict], out: Path, vibe_config: Path, workers: int = 8, limit: int = 240, claude_system: str = SYSTEM) -> None:
     """jobs: dicts with key, model (a key of MODELS) and prompt. Finished keys are skipped."""
     done = set()
     if out.exists():
@@ -109,7 +112,7 @@ def run(jobs: list[dict], out: Path, vibe_config: Path, workers: int = 8, limit:
             started = time.time()
             try:
                 if spec["client"] == "claude":
-                    record = call_claude(spec["id"], job["prompt"], limit)
+                    record = call_claude(spec["id"], job["prompt"], limit, claude_system)
                 else:
                     home = homes.get()
                     try:
