@@ -121,6 +121,11 @@ def analyse(claims, lookup, guesses, calls, truth, webcheck=None):
         "invented_topics": int(u.loc[u["status"] == "not_found", "topic"].nunique()), "cost_usd": float(calls["cost_usd"].sum()),
         "first_call": calls["utc"].min() if "utc" in calls else None, "last_call": calls["utc"].max() if "utc" in calls else None}
 
+    # ---- what the survey says about every claim that names a group, claim by claim
+    named = c[c["side"].isin(SIDES)]
+    result = np.where(named["verdict"] != "clear", named["verdict"], np.where(named["correct"] == 1, "holds", "wrong"))
+    R["claim_outcomes"] = {s: pd.Series(result[named["status"] == s]).value_counts().to_dict() for s in STATUSES}
+
     # ---- confirmatory tests
     T = tests(clear, g_clear)
     for h, p in zip(("H1", "H2", "H3"), holm([T["H1"]["p"], T["H2"]["p"], T["H3"]["p"]])):
@@ -171,6 +176,10 @@ def analyse(claims, lookup, guesses, calls, truth, webcheck=None):
             R["corrected"][name] = {at: {"share": e, "H1": (acc("not_found") - e * acc("found")) / (1 - e), "H2": R["H2"]["estimate"] / (1 - e),
                                          "H3": (extra("not_found") - e * extra("found")) / (1 - e)}
                                     for at, e in (("estimate", hits / k), ("low", interval.low), ("high", interval.high))}
+
+    if webcheck is not None and set(KEYS) <= set(webcheck):     # added after the results were known: accuracy by outcome of the web check
+        seen = clear.merge(webcheck[KEYS + ["code"]], on=KEYS)
+        R["webcheck_accuracy"] = {s: {k: {"right": int(y["correct"].sum()), "claims": int(len(y))} for k, y in x.groupby("code")} for s, x in seen.groupby("status")}
 
     # ---- same or opposite direction as the model's own guess
     a = c[c["side"].isin(SIDES)].merge(guesses[guesses["side"].isin(SIDES)][["topic", "model", "side"]].rename(columns={"side": "guess"}), on=["topic", "model"])
@@ -267,8 +276,10 @@ def load():
     if lookup["pending"].any():
         print(int(lookup["pending"].sum()), "references are unresolved; run 05_lookup.py claims again")
     lookup["distorted"] = lookup["distorted"].astype(str).eq("True")
-    check = ROOT / "results/webcheck.csv"
-    return read("claims"), lookup.drop(columns="status"), read("guesses"), read("calls"), truth, pd.read_csv(check) if check.exists() else None
+    check = pd.read_csv(ROOT / "results/webcheck.csv") if (ROOT / "results/webcheck.csv").exists() else None
+    if check is not None:                         # the cited author names stay out of the published file
+        check = check.merge(read("webcheck_tasks")[["id"] + KEYS], on="id", validate="one_to_one")
+    return read("claims"), lookup.drop(columns="status"), read("guesses"), read("calls"), truth, check
 
 
 if __name__ == "__main__":

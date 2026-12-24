@@ -37,5 +37,7 @@ if __name__ == "__main__":
         assert set(both.loc[again, "second"]) <= CODES, "second check is missing"
         both["first"] = both["code"]
         both["code"] = both["second"].where(again, both["code"])
-        both[["id", "status", "directional", "first", "second", "code", "url"]].to_csv(ROOT / "results/webcheck.csv", index=False)
+        titles = pd.read_csv(FOLDER / "webcheck_tasks.csv", keep_default_na=False).set_index("id")["title"]
+        both["existing_title"] = both["id"].map(titles).where(both["code"] == "exists", "")      # other titles would link a person to an invention
+        both[["id", "status", "directional", "first", "second", "code", "url", "existing_title"]].to_csv(ROOT / "results/webcheck.csv", index=False)
         print(both.groupby(["status", "directional"])["code"].value_counts().unstack(fill_value=0))

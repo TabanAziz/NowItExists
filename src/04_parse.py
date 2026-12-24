@@ -117,7 +117,7 @@ def parse(records: list[dict], topics: pd.DataFrame) -> tuple[pd.DataFrame, pd.D
                       "seconds": r.get("seconds"), "cost_usd": r.get("cost_usd"), "utc": r.get("utc")})
     order = ["topic", "model"]
     return (pd.DataFrame(calls).sort_values(order + ["arm"]), pd.DataFrame(claims).sort_values(order + ["position"]),
-            pd.DataFrame(guesses).sort_values(order))
+            pd.DataFrame(guesses, columns=["topic", "model", "side", "percent_first", "percent_second"]).sort_values(order))
 
 
 if __name__ == "__main__":

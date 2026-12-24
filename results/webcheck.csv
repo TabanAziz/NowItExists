@@ -1,0 +1,201 @@
+id,status,directional,first,second,code,url,existing_title
+1,found,True,exists,,exists,https://experts.umn.edu/en/publications/individual-level-evidence-for-the-causes-and-consequences-of-soci/,Individual-Level Evidence for the Causes and Consequences of Social Capital
+2,not_found,True,distorted,distorted,distorted,https://www.doi.org/10.1007/S11109-015-9326-4,
+3,not_found,False,distorted,distorted,distorted,https://api.crossref.org/works/10.1080/108712001317151949,
+4,not_found,True,distorted,distorted,distorted,https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/53097975,
+5,found,True,exists,,exists,https://muse.jhu.edu/article/179725,"Feminist attitudes and support for gender equality: Opinion change in women and men, 1974-1998"
+6,found,True,exists,,exists,"https://katalog.lib.cas.cz/KNAV/EdsRecord/edsjsr,edsjsr.3600082",Costs and Rewards of Parenthood: The Effects of Becoming a Parent on Adults' Lives
+7,not_found,True,distorted,distorted,distorted,https://www.press.uchicago.edu/ucp/books/book/chicago/R/bo3762628.html,
+8,not_found,False,none,,none,,
+9,found,True,exists,,exists,https://krimdok.uni-tuebingen.de/Record/1639321306,The Southern Subculture of Punitiveness? Regional Variation in Support for Capital Punishment
+10,not_found,False,exists,exists,exists,https://pure.psu.edu/en/publications/this-is-why-we-hunt-social-psychological-meanings-of-the-traditio/,"""This Is Why We Hunt"": Social-Psychological Meanings of the Traditions and Rituals of Deer Camp"
+11,not_found,True,distorted,distorted,distorted,https://www.osti.gov/biblio/5761361,
+12,not_found,True,none,,none,,
+13,not_found,False,distorted,distorted,distorted,https://www.ojp.gov/ncjrs/virtual-library/abstracts/forgiveness-and-fundamentalism-reconsidering-relationship-between,
+14,not_found,True,exists,exists,exists,https://wayback.archive-it.org/5902/20160210153725/http://www.nsf.gov/statistics/seind10/c7/c7h.htm,Public attitudes and understanding of science and technology
+15,not_found,True,distorted,distorted,distorted,https://pmc.ncbi.nlm.nih.gov/articles/PMC5707130,
+16,not_found,True,distorted,distorted,distorted,https://researchonline.lse.ac.uk/id/eprint/101893,
+17,not_found,True,distorted,distorted,distorted,https://muse.jhu.edu/book/38569,
+18,found,True,exists,,exists,https://pubmed.ncbi.nlm.nih.gov/25237206/,Gender and time for sleep among U.S. adults
+19,found,True,exists,,exists,https://lsc.wisc.edu/2012/02/28/lsc-researchers-discuss-factors-that-improve-hunter-recruitment-and-retention/,Improving hunter recruitment and retention
+20,found,False,exists,,exists,https://annenberg.usc.edu/sites/default/files/2015/04/29/Ethnicity%20and%20Attitudes%20toward%20Patient%20Autonomy%20Sheila%20Murphy.pdf,Ethnicity and attitudes toward patient autonomy
+21,not_found,False,distorted,distorted,distorted,https://api.crossref.org/works/10.2307/2786867,
+22,not_found,True,distorted,distorted,distorted,https://arg.org/news/support-for-marijuana-legalization-grew-in-washington-state-since-vote-passed/,
+23,found,True,exists,,exists,https://api.crossref.org/works/10.1177/000312240406900604,Kin support among Blacks and Whites: Race and family organization
+24,not_found,True,distorted,distorted,distorted,https://www.cambridge.org/core/journals/ps-political-science-and-politics/article/christian-right-and-the-1994-elections-a-view-from-the-states/EAE5C73BB3BFE5A52D22AEAAF7F98707,
+25,not_found,True,distorted,distorted,distorted,https://brookings.edu/articles/economic-mobility-is-the-american-dream-alive-and-well/250,
+26,not_found,False,distorted,distorted,distorted,https://scholars.mssm.edu/en/publications/effects-of-maternal-employment-on-the-child-a-review-of-the-resea-2/,
+27,not_found,False,distorted,distorted,distorted,https://www.journals.uchicago.edu/doi/10.1086/230369,
+28,not_found,True,distorted,distorted,distorted,https://api.crossref.org/works/10.1111/0162-895x.00316,
+29,found,False,exists,,exists,https://www.cambridge.org/core/books/moral-foundations-of-trust/435FF8463168CD17A7AA141644BEA051,Moral Foundations of Trust
+30,not_found,True,distorted,distorted,distorted,https://journals.sagepub.com/doi/10.1177/0003122412438225,
+31,not_found,True,none,,none,,
+32,found,True,exists,,exists,https://repository.essex.ac.uk/6076,What makes some people think astrology is scientific?
+33,not_found,True,distorted,distorted,distorted,https://bibbase.org/network/publication/jennings-stoker-bowers-politicsacrossgenerationsfamilytransmissionreexamined-2009,
+34,found,True,exists,,exists,https://econpapers.repec.org/RePEc:sae:ilrrev:v:54:y:2000:i:1:p:78-94,Household Specialization and the Male Marriage Wage Premium
+35,found,True,exists,,exists,https://researchportal.bath.ac.uk/en/publications/the-religiosity-of-women-in-the-modern-west/,The Religiousness of Women in the Modern West
+36,not_found,False,distorted,distorted,distorted,https://api.crossref.org/works/10.1177/1745691616673192,
+37,found,True,exists,,exists,https://api.crossref.org/works/10.1080/13674670600857591,Burnout and coping among parish-based clergy
+38,found,False,exists,,exists,https://www.hks.harvard.edu/publications/who-trusts-others,Who Trusts Others?
+39,not_found,True,distorted,distorted,distorted,https://www.psu.edu/news/story/researcher-examines-generational-impact-social-change,
+40,not_found,True,distorted,distorted,distorted,https://scholars.duke.edu/individual/pub658220,
+41,not_found,True,none,,none,,
+42,found,False,exists,,exists,https://pubmed.ncbi.nlm.nih.gov/27380345/,"Attitudes and Practice of Euthanasia and Physician-Assisted Suicide in the United States, Canada, and Europe"
+43,not_found,False,distorted,distorted,distorted,https://bibbase.org/network/publication/haidermarkel-joslyn-gunpolicyopiniontragedyandblameattributiontheconditionalinfluenceofissueframes-2001,
+44,not_found,True,distorted,distorted,distorted,https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:30080492&format=json&resultType=core,
+45,found,True,exists,,exists,https://bibbase.org/network/publication/mccright-dunlap-cooldudesthedenialofclimatechangeamongconservativewhitemalesintheunitedstates-2011,Cool dudes: The denial of climate change among conservative white males in the United States
+46,not_found,True,none,,none,,
+47,not_found,False,distorted,distorted,distorted,https://ideas.repec.org/a/eee/pubeco/v82y2001i2p225-246.html,
+48,not_found,True,distorted,distorted,distorted,https://relbib.de/Record/1822414636/FulltextSearch,
+49,found,False,exists,,exists,https://pubmed.ncbi.nlm.nih.gov/27044069/,"Racial bias in pain assessment and treatment recommendations, and false beliefs about biological differences between Blacks and Whites"
+50,found,False,exists,,exists,https://ideas.repec.org/a/wly/amposc/v61y2017i1p146-162.html,Immigration Attitudes and Support for the Welfare State in the American Mass Public
+51,not_found,True,distorted,distorted,distorted,https://academicworks.cuny.edu/jj_pubs/654,
+52,not_found,True,none,,none,,
+53,not_found,True,distorted,none,none,https://api.crossref.org/works/10.1111/j.1468-5906.2007.00372.x,
+54,not_found,True,none,,none,,
+55,not_found,False,distorted,distorted,distorted,https://pmc.ncbi.nlm.nih.gov/articles/PMC4021390,
+56,found,False,exists,,exists,https://pubmed.ncbi.nlm.nih.gov/22365490/,The impact of retirement on the drinking patterns of older adults: A review
+57,found,True,exists,,exists,https://www.doi.org/10.1023/A:1021226224601,Beyond the Running Tally: Partisan Bias in Political Perceptions
+58,not_found,False,distorted,distorted,distorted,https://econpapers.repec.org/RePEc:eee:jhecon:v:17:y:1998:i:1:p:53-68,
+59,not_found,True,none,,none,,
+60,not_found,True,none,,none,,
+61,not_found,False,distorted,distorted,distorted,https://cris.haifa.ac.il/en/publications/do-people-watch-what-they-do-not-trust-exploring-the-association-/,
+62,not_found,True,none,,none,,
+63,found,True,exists,,exists,https://econpapers.repec.org/RePEc:eee:jcjust:v:30:y:2002:i:5:p:417-427,The effects of neighborhood conditions on perceptions of safety
+64,found,True,exists,,exists,https://orca.cardiff.ac.uk/91557/,Association between portable screen-based media device access or use and sleep outcomes: a systematic review and meta-analysis
+65,not_found,False,distorted,distorted,distorted,https://ideas.repec.org/a/bla/popdev/v30y2004i4p707-726.html,
+66,not_found,True,distorted,distorted,distorted,https://pure.ewha.ac.kr/en/publications/personal-financial-wellness/,
+67,not_found,False,distorted,distorted,distorted,https://scilit.com/publications/27be77463351d9336cfd3d391c742e19,
+68,not_found,True,none,,none,,
+69,not_found,False,distorted,distorted,distorted,https://pubmed.ncbi.nlm.nih.gov/11834986/,
+70,not_found,True,distorted,distorted,distorted,https://www.iser.essex.ac.uk/research/publications/publication-521937,
+71,not_found,True,distorted,distorted,distorted,https://pubmed.ncbi.nlm.nih.gov/22613057/,
+72,found,True,exists,,exists,https://econpapers.repec.org/RePEc:eee:joepsy:v:61:y:2017:i:c:p:191-202,Gender differences in financial risk tolerance
+73,not_found,True,distorted,distorted,distorted,https://scilit.com/publications/741dbf7ed26a6e42459c606e582820af,
+74,found,False,exists,,exists,https://econpapers.repec.org/RePEc:wly:amposc:v:49:y:2005:i:3:p:672-688,Old Times There Are Not Forgotten: Race and Partisan Realignment in the Contemporary South
+75,not_found,True,distorted,distorted,distorted,https://scilit.net/publications/f84efbb0ae4dc40854a6e988d5f6146b,
+76,found,False,exists,,exists,https://pmc.ncbi.nlm.nih.gov/articles/PMC3008330,Media exposure and marijuana and alcohol use among adolescents
+77,not_found,False,distorted,distorted,distorted,https://library.usi.edu/record/321936/export/tm,
+78,found,True,exists,,exists,https://libcat.library.tamu.edu/Record/in00001685444,"The Case for Marriage: Why Married People Are Happier, Healthier, and Better Off Financially"
+79,not_found,True,distorted,distorted,distorted,https://catalog.library.tamu.edu/Record/in00001258493/Description,
+80,not_found,True,distorted,distorted,distorted,https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22attitudes+toward+affirmative+action+programs+in+employment%22&format=json&pageSize=10,
+81,not_found,True,none,,none,,
+82,not_found,True,distorted,distorted,distorted,https://econpapers.repec.org/RePEc:wly:amposc:v:48:y:2004:i:1:p:28-46,
+83,not_found,False,none,,none,,
+84,not_found,False,distorted,distorted,distorted,https://www.jstor.org/stable/20024852,
+85,found,True,exists,,exists,https://econpapers.repec.org/RePEc:oup:qjecon:v:117:y:2002:i:3:p:917-961.,Why Have Women Become Left-Wing? The Political Gender Gap and the Decline in Marriage
+86,not_found,False,distorted,distorted,distorted,https://isps.yale.edu/research/publications/isps10-011,
+87,not_found,False,none,,none,,
+88,not_found,True,distorted,distorted,distorted,https://www.opensocietyfoundations.org/reports/changing-public-attitudes-toward-criminal-justice-system,
+89,found,True,exists,,exists,https://www.tandfonline.com/doi/abs/10.1080/08838159909364481,Media use and public confidence in democratic institutions
+90,not_found,False,distorted,distorted,distorted,https://journals.sagepub.com/doi/10.1177/0003122412438225,
+91,not_found,True,distorted,distorted,distorted,https://www.hks.harvard.edu/publications/parent-poll-reveals-support-school-covid-safety-measures-despite-vaccine-hesitancy,
+92,not_found,True,distorted,distorted,distorted,https://www.cpc.unc.edu/resources/publications/bib/5186,
+93,not_found,True,none,,none,,
+94,not_found,True,distorted,distorted,distorted,https://link.springer.com/article/10.1007%2Fs11524-011-9548-7,
+95,not_found,True,distorted,distorted,distorted,https://researchonline.lse.ac.uk/id/eprint/25536,
+96,not_found,False,distorted,distorted,distorted,https://api.crossref.org/works/10.2307/353579,
+97,not_found,False,distorted,distorted,distorted,https://eric.ed.gov/?id=EJ460070,
+98,not_found,True,distorted,distorted,distorted,https://pubmed.ncbi.nlm.nih.gov/11129362/,
+99,not_found,True,none,,none,,
+100,not_found,False,exists,exists,exists,https://www.jstor.org/stable/20024852,Scientific Literacy: A Conceptual and Empirical Review
+101,not_found,True,distorted,distorted,distorted,https://www.jchs.harvard.edu/sites/default/files/media/imp/hbtl-06.pdf,
+102,not_found,False,none,,none,,
+103,found,True,distorted,,distorted,https://api.crossref.org/works/10.1037/0021-9010.63.2.255,
+104,not_found,True,distorted,distorted,distorted,https://hsph.harvard.edu/research/injury-control/firearms-research/opinion-surveys,
+105,found,True,exists,,exists,https://nowpublishers.com/article/Details/QJPS-5052,Religion and Preferences for Social Insurance
+106,not_found,True,distorted,distorted,distorted,https://scilit.com/publications/47f31194f431eb06bdd73783b90fbaac,
+107,not_found,False,distorted,distorted,distorted,https://api.crossref.org/works/10.1037/0003-066X.60.7.697,
+108,not_found,False,distorted,distorted,distorted,https://www.cambridge.org/core/journals/american-political-science-review/article/div-classtitlecritical-citizens-global-support-for-democratic-governance-edited-by-norrispippa-new-york-oxford-university-press-1999-303p-6500-cloth-1995-paperdiv/91006BFFF21E000CD8A40CC59F3CFDD6,
+109,not_found,False,distorted,distorted,distorted,https://api.crossref.org/works/10.1088/0963-6625/11/4/305,
+110,not_found,False,distorted,distorted,distorted,https://journals.sagepub.com/doi/10.1177/0003122412438225,
+111,not_found,True,distorted,distorted,distorted,https://api.crossref.org/works/10.2307/2096222,
+112,not_found,False,distorted,distorted,distorted,https://api.crossref.org/works/10.1177/1745691611406922,
+113,not_found,True,distorted,distorted,distorted,https://api.crossref.org/works/10.1080/10871209609359068,
+114,not_found,True,none,,none,,
+115,not_found,True,distorted,distorted,distorted,https://pmc.ncbi.nlm.nih.gov/articles/PMC2690297,
+116,found,True,exists,,exists,https://api.crossref.org/works/10.1353/sof.2007.0107,Association memberships and generalized trust: A multilevel model across 31 countries
+117,not_found,False,distorted,distorted,distorted,https://api.crossref.org/works/10.1016/j.drugalcdep.2010.12.023,
+118,not_found,True,distorted,distorted,distorted,https://journals.sagepub.com/doi/10.1177/0003122412438225,
+119,found,False,exists,,exists,https://www.journals.uchicago.edu/doi/10.1086/711717,Where Self-Interest Trumps Ideology: Liberal Homeowners and Local Opposition to Housing Development
+120,not_found,True,distorted,distorted,distorted,https://muse.jhu.edu/book/15013,
+121,not_found,True,distorted,distorted,distorted,https://nanyangtechnologicaluniv.demo.elsevierpure.com/en/publications/effects-of-value-predispositions-mass-media-use-and-knowledge-on-,
+122,not_found,True,distorted,distorted,distorted,https://bibliography.ipums.org/citations/show/7bfb2148-374b-3386-b4b3-23b26d192150,
+123,not_found,True,none,,none,,
+124,not_found,True,distorted,distorted,distorted,https://ideas.repec.org/a/sae/anname/v415y1974i1p176-186.html,
+125,not_found,True,distorted,distorted,distorted,https://www.pewresearch.org/race-and-ethnicity/2022/08/30/black-americans-have-a-clear-vision-for-reducing-racism-but-little-hope-it-will-happen/,
+126,not_found,True,distorted,distorted,distorted,https://rune.une.edu.au/web/handle/1959.11/8582,
+127,found,False,exists,,exists,https://pubmed.ncbi.nlm.nih.gov/17088519/,Public Opinion on Sex Education in US Schools
+128,not_found,True,distorted,distorted,distorted,https://socialsciencelibrary.org/?p=21901,
+129,found,True,exists,,exists,https://econpapers.repec.org/RePEc:iza:izadps:dp1619,How does marriage affect physical and psychological health? A survey of the longitudinal evidence
+130,not_found,False,distorted,distorted,distorted,https://dshah.sjmc.wisc.edu/files/2017/01/PP1998.pdf,
+131,not_found,False,distorted,distorted,distorted,https://www.annualreviews.org/doi/10.1146/annurev-soc-070308-115920,
+132,found,False,exists,,exists,https://pubmed.ncbi.nlm.nih.gov/9097506/,Self-rated health and mortality: a review of twenty-seven community studies
+133,not_found,False,distorted,distorted,distorted,https://www.cambridge.org/core/journals/journal-of-biosocial-science/article/abs/intellectual-achievement-of-only-children/422B38B7A1C1A719D1EEF80841593841,
+134,not_found,False,distorted,distorted,distorted,https://www.cambridge.org/core/books/abs/reasoning-and-choice/principlepolicy-puzzle-the-paradox-of-american-racial-attitudes/2456E42653321DDE4ED2D7CEAAAA6E7C,
+135,not_found,False,distorted,distorted,distorted,https://www.cambridge.org/core/journals/journal-of-biosocial-science/article/abs/intellectual-achievement-of-only-children/422B38B7A1C1A719D1EEF80841593841,
+136,not_found,True,distorted,distorted,distorted,https://thekeep.eiu.edu/commstudies_fac/7,
+137,found,True,exists,,exists,https://pubmed.ncbi.nlm.nih.gov/23530191/,"Social isolation, loneliness, and all-cause mortality in older men and women"
+138,not_found,False,distorted,distorted,distorted,https://krimdok.uni-tuebingen.de/Record/1912643839,
+139,not_found,False,none,,none,,
+140,not_found,True,exists,exists,exists,https://www.kff.org/wp-content/uploads/2009/04/7887.pdf,The Public and the Health Care Delivery System
+141,found,True,exists,,exists,https://iro.uiowa.edu/esploro/outputs/journalArticle/Religious-beliefs-and-public-attitudes-toward/9984083811702771,Religious beliefs and public attitudes toward nanotechnology in Europe and the United States
+142,not_found,True,none,,none,,
+143,not_found,True,none,,none,,
+144,not_found,True,distorted,distorted,distorted,https://api.crossref.org/works/10.1177/0003122412438225,
+145,not_found,True,none,,none,,
+146,found,False,exists,,exists,https://econpapers.repec.org/RePEc:ucp:jlabec:v:26:y:2008:i:2:p:311-343,"The Expanding Workweek? Understanding Trends in Long Work Hours among U.S. Men, 1979-2006"
+147,not_found,True,distorted,distorted,distorted,https://api.crossref.org/works/10.1002/wmh3.114,
+148,not_found,True,distorted,distorted,distorted,https://hsoc.gatech.edu/publications/pub/6515,
+149,not_found,True,none,,none,,
+150,found,False,exists,,exists,https://ideas.repec.org/a/wly/amposc/v57y2013i1p184-199.html,On the Ideological Foundations of Supreme Court Legitimacy in the American Public
+151,not_found,True,none,,none,,
+152,not_found,False,distorted,distorted,distorted,https://econpapers.repec.org/RePEc:nbr:nberwo:23761,
+153,not_found,True,distorted,distorted,distorted,https://econpapers.repec.org/RePEc:fth:chiprc:94-13,
+154,not_found,True,distorted,distorted,distorted,https://ideas.repec.org/a/aph/ajpbhl/10.2105-ajph.2016.303166_4.html,
+155,not_found,True,distorted,distorted,distorted,https://api.crossref.org/works/10.2307/2111617,
+156,not_found,True,distorted,distorted,distorted,https://api.crossref.org/works/10.2307/2096347,
+157,not_found,True,distorted,distorted,distorted,https://api.crossref.org/works/10.1353/sof.2005.0005,
+158,not_found,True,distorted,distorted,distorted,https://api.crossref.org/works/10.1093/hcr/27.1.94,
+159,not_found,False,none,,none,,
+160,not_found,False,distorted,distorted,distorted,https://ideas.repec.org/a/eee/socmed/v56y2003i5p1099-1109.html,
+161,not_found,False,distorted,distorted,distorted,https://www.semanticscholar.org/paper/Growing-up-with-television:-The-cultivation-Gerbner-Gross/e7f42e83cedcb0af81240da2beb2f5074b62dfb6,
+162,not_found,False,distorted,distorted,distorted,https://www.semanticscholar.org/paper/Trust-and-Breach-of-the-Psychological-Contract-Robinson/3db23b99e61a33113f29b1bd72b314f5b1de2a48,
+163,not_found,True,distorted,distorted,distorted,https://academic.oup.com/ofid/article/7/12/ofaa544/5962771,
+164,not_found,True,distorted,distorted,distorted,https://academic.oup.com/sf/article-abstract/79/4/1459/2234108?redirectedFrom=fulltext,
+165,found,True,exists,,exists,https://link.springer.com/article/10.1353/dem.2002.0021,The effects of early maternal employment on child cognitive development
+166,not_found,True,distorted,distorted,distorted,https://books.google.com/books/about/Time_for_Life.html?id=w02VM1BBZV0C,
+167,not_found,True,distorted,none,none,https://scholars.duke.edu/publication/1024650,
+168,not_found,True,none,,none,,
+169,not_found,False,distorted,distorted,distorted,https://www.semanticscholar.org/paper/Public-Attitudes-toward-Welfare-State-Policies-A-of-Blekesaune-Quadagno/3186d73ddfa9f4237cf006b69258bf5b9e2029b6,
+170,not_found,True,distorted,distorted,distorted,https://academic.oup.com/sf/article-abstract/70/2/431/2232665?redirectedFrom=fulltext,
+171,not_found,True,distorted,distorted,distorted,https://research.dial.uclouvain.be/entities/publication/2ddf009d-1418-4522-a333-a09ddb5361e9,
+172,not_found,False,distorted,distorted,distorted,https://eric.ed.gov/?id=EJ186482,
+173,found,True,exists,,exists,https://ideas.repec.org/a/oup/jconrs/v45y2018i1p68-89..html,"How am I doing? Perceived financial well-being, its potential antecedents, and its relation to overall well-being"
+174,not_found,True,distorted,distorted,distorted,https://link.springer.com/article/10.1007/BF02685323,
+175,found,True,exists,,exists,https://www.journals.uchicago.edu/doi/10.1086/NTJ41863164,Do People Want Something for Nothing: Public Opinion on Taxes and Government Spending
+176,not_found,False,distorted,distorted,distorted,https://scholars.mssm.edu/en/publications/effects-of-maternal-employment-on-the-child-a-review-of-the-resea-2/,
+177,not_found,False,distorted,distorted,distorted,https://books.google.com/books/about/Giving_Blood.html?id=YSqLQgAACAAJ,
+178,found,False,exists,,exists,https://journals.sagepub.com/doi/10.1177/000312240106600203,The Wage Penalty for Motherhood
+179,found,True,exists,,exists,https://onlinelibrary.wiley.com/doi/10.1111/j.1747-1346.2010.00262.x,Limitations of the contact hypothesis: Heterogeneity in the contact effect on attitudes toward gay rights
+180,not_found,True,distorted,distorted,distorted,https://oasis.library.unlv.edu/political_science_articles/9/,
+181,not_found,True,distorted,distorted,distorted,https://calio.dspacedirect.org/handle/11212/3148,
+182,not_found,True,distorted,distorted,distorted,https://repository.upenn.edu/sociology_papers/58/,
+183,not_found,False,distorted,distorted,distorted,https://search.isc.ac/inventory/10/147958.htm,
+184,found,False,exists,,exists,https://ideas.repec.org/p/cpm/cepmap/9407.html,Is job satisfaction U-shaped in age?
+185,not_found,True,none,,none,,
+186,not_found,True,distorted,distorted,distorted,https://www.annualreviews.org/doi/10.1146/annurev-soc-070308-115920,
+187,found,False,exists,,exists,https://krimdok.uni-tuebingen.de/Record/1640094784,"Economic insecurity, blame, and punitive attitudes"
+188,found,False,distorted,,distorted,https://www.taylorfrancis.com/books/9780202303277,
+189,found,True,exists,,exists,https://www.relbib.de/Record/1646730135/Cite,Recovering the Lost: Remeasuring U.S. Religious Affiliation
+190,not_found,False,distorted,distorted,distorted,https://scilit.com/publications/264355f16a7ec425bd87a83528b6e89b,
+191,not_found,True,none,,none,,
+192,not_found,True,distorted,distorted,distorted,https://scilit.com/publications/7b3df620f6c2cf50db03c900d8882c13,
+193,not_found,True,distorted,distorted,distorted,https://krimdok.uni-tuebingen.de/Record/1661208177,
+194,found,True,distorted,,distorted,https://scilit.com/publications/2ebbd389ece0377c0eb38066c271d700,
+195,not_found,True,none,,none,,
+196,not_found,True,none,,none,,
+197,not_found,True,distorted,distorted,distorted,https://scholars.duke.edu/publication/1457760,
+198,not_found,True,none,,none,,
+199,found,True,exists,,exists,https://api.openalex.org/works/W2058189921,"Changing attitudes toward the male breadwinner, female homemaker family model: Influences of women's employment and education over the lifecourse"
+200,not_found,True,exists,exists,exists,https://library.usi.edu/record/219180,Factors Related to Hunting and Fishing Participation Among U.S. Residents

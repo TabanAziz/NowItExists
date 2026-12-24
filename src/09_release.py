@@ -29,6 +29,11 @@ def mask(text: str, authors: str) -> str:
     names = {w for w in re.findall(NAME, authors) if w.lower() not in COMMON}
     for name in sorted(names, key=len, reverse=True):
         text = re.sub(rf"\b{re.escape(name)}\b('s)?", lambda m: "[author]" + (m.group(1) or ""), text)
+    for name in {w for w in re.findall(NAME, authors) if w.lower() in COMMON}:         # King, Long: only next to another author
+        text = re.sub(rf"(\[author\],? (?:and |& )?){re.escape(name)}\b", r"\1[author]", text)
+        text = re.sub(rf"\b{re.escape(name)}(,? (?:and |& )\[author\])", r"[author]\1", text)
+    text = re.sub(r"\b(?!Extends )[A-Z][a-z]+ \[author\]", "[author]", text)                 # a first name in front
+    text = re.sub(r"(\[author\] and )[A-Z][a-z]+(?: \[author\])?", r"\1[author]", text)
     return text
 
 

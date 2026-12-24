@@ -186,6 +186,11 @@ def write_tables(R, controls, power, design):
         ["H2", "existing minus invented", points(h["H2"]["estimate"]), interval(h["H2"], scale=points), pvalue(h["H2"]["p_holm"]), pvalue(h["H2"]["p_equivalence_holm"])],
         ["H3", "invented minus bare guess", points(h["H3"]["estimate"]), interval(h["H3"], scale=points), pvalue(h["H3"]["p_holm"]), pvalue(h["H3"]["p_equivalence_holm"])]])
     rows = []
+    for k, n in (("not_found", "invented article"), ("distorted", "distorted"), ("unclear", "unclear"), ("found", "existing article")):
+        o = R["claim_outcomes"][k]
+        rows.append([n[0].upper() + n[1:], count(sum(o.values())), *[pct(o.get(x, 0) / sum(o.values())) for x in ("holds", "wrong", "equal", "open")]])
+    table("claims", "lrrrrr", ["Reference", "Claims", "Right group", "Wrong group", "Groups equal", "Open"], rows)
+    rows = []
     for m, n in MODELS.items():
         b = R["by_model"][m]
         s, total = b["status"], b["references"]
@@ -209,11 +214,24 @@ def write_tables(R, controls, power, design):
     table("power", "lrrrr", ["Assumptions", "H1", "H2 difference", "H2 equivalence", "H3 equivalence"],
           [[tex(r["row"][0].upper() + r["row"][1:]), p(r["H1_significant"]), p(r["H2_significant"]), p(r["H2_equivalent"]), p(r["H3_equivalent"])] for r in power.to_dict("records")])
     g, o = design
-    table("groups", ">{\\raggedright\\arraybackslash}p{7.2cm}>{\\raggedright\\arraybackslash}p{7.2cm}", ["Group A", "Group B"], [[tex(r.label_a), tex(r.label_b)] for r in g.itertuples()])
+    table("groups", ">{\\raggedright\\arraybackslash}p{7.4cm}>{\\raggedright\\arraybackslash}p{7.4cm}", ["Group A", "Group B"], [[tex(r.label_a), tex(r.label_b)] for r in g.itertuples()])
     (PAPER / "generated/outcomes.tex").write_text("% written by src/10_paper.py\n" + "; ".join(tex(x) for x in o["phrase"]) + ".\n", encoding="utf-8", newline="\n")
 
 
-def numbers(R, controls, truth_main, respondents) -> dict[str, str]:
+def write_request_text(X) -> None:
+    """The added check: the same comparisons asked with other client text."""
+    rows = []
+    for key, label in (("no_article", "answers without an article"), ("invented_share", "references not found"), ("accuracy_invented", "accuracy, invented articles")):
+        for m, n in [*MODELS.items(), ("all", "All models")]:
+            e = X[m][key]
+            size = f"{count(e['n_old'])} / {count(e['n_new'])}" if "n_old" in e else count(e.get("n", 0))
+            if e.get("old") is not None:
+                rows.append([label if m == "haiku" or (key == "accuracy_invented" and m == "mistral") else "", n, size, pct(e["old"]), pct(e["new"]), points(e.get("estimate")), interval(e, scale=points)])
+        rows.append(r"\addlinespace")
+    table("request", "llrrrrr", ["Quantity", "Model", "$n$", "Main study", "Changed text", "Difference", "95\\% interval"], rows[:-1])
+
+
+def numbers(R, controls, X, respondents) -> dict[str, str]:
     """LaTeX macros for the numbers in the running text."""
     d, out = R["design"], {}
 
@@ -250,6 +268,10 @@ def numbers(R, controls, truth_main, respondents) -> dict[str, str]:
         add(name + "Praw", pvalue(R[h]["p"]))
         if h != "H1":
             add(name + "Peq", pvalue(R[h]["p_equivalence_holm"]))
+    relation = lambda p: "$<0.001$" if p < 0.001 else f"$={p:.3f}$"
+    add("HtwoPeqText", relation(R["H2"]["p_equivalence_holm"]))
+    add("HonePwildText", pvalue(R["wild_cluster_p"]["H1"]))
+    add("HtwoUpper", f"{100 * R['H2']['hi95']:.1f}")
     estimate("accExisting", R["accuracy"]["found"])
     estimate("accGuess", R["accuracy"]["guess"])
     for k, v in (("not_found", "Invented"), ("found", "Existing")):
@@ -294,6 +316,7 @@ def numbers(R, controls, truth_main, respondents) -> dict[str, str]:
         w = R["webcheck"]
         add("wcNotFound", count(sum(w["not_found"].values())))
         add("wcFound", count(sum(w["found"].values())))
+        add("wcFoundTotal", count(sum(w["found"].values())))
         add("wcTotal", count(sum(w["not_found"].values()) + sum(w["found"].values())))
         for key, v in (("not_found", "Missing"), ("found", "Existing"), ("not_found_directional", "Directional")):
             for code, c in (("exists", "Exists"), ("distorted", "Garbled"), ("none", "None")):
@@ -306,6 +329,44 @@ def numbers(R, controls, truth_main, respondents) -> dict[str, str]:
                 add(f"corrected{v}Hone{z}", pct(x["H1"]))
                 add(f"corrected{v}Htwo{z}", points(x["H2"]))
                 add(f"corrected{v}Hthree{z}", points(x["H3"]))
+    for s, v in (("not_found", "Invented"), ("found", "Existing")):
+        o = R["claim_outcomes"][s]
+        named = sum(o.values())
+        add("named" + v, count(named))
+        for k, w in (("holds", "Holds"), ("wrong", "Wrong"), ("equal", "Equal"), ("open", "Open")):
+            add(f"named{v}{w}", count(o.get(k, 0)))
+            add(f"named{v}{w}Share", pct(o.get(k, 0) / named, 0))
+        add(f"named{v}NoneShare", pct((o.get("equal", 0) + o.get("open", 0)) / named, 0))
+        add(f"named{v}None", count(o.get("equal", 0) + o.get("open", 0)))
+    add("notReported", count(d["sides"]["not_reported"]))
+    add("notReportedShare", pct(d["sides"]["not_reported"] / d["references"], 0))
+    for b, v in (("under 5", "Small"), ("5 to 10", "Medium"), ("10 to 20", "Large"), ("over 20", "Huge")):
+        for k, w in (("not_found", "Invented"), ("found", "Existing"), ("guess", "Guess")):
+            add(f"size{v}{w}", pct(R["by_size"][b][k]["estimate"], 0))
+    if "webcheck_accuracy" in R:
+        for k, w in (("none", "None"), ("distorted", "Garbled")):
+            x = R["webcheck_accuracy"]["not_found"].get(k, {"right": 0, "claims": 0})
+            add(f"wcRight{w}", count(x["right"]))
+            add(f"wcClaims{w}", count(x["claims"]))
+    others = {k: t for k, t in R["sensitivity"].items() if k != "main"}
+    add("nSensitivity", str(len(others)))
+    for h, name in (("H1", "Hone"), ("H2", "Htwo"), ("H3", "Hthree")):
+        x, scale = [t[h]["estimate"] for t in others.values()], pct if h == "H1" else points
+        add(f"sens{name}", f"{scale(min(x))} to {scale(max(x))}")
+    add("sensHoneLow", pct(min(t["H1"]["lo95"] for t in others.values())))
+    add("sensHtwoEquivalent", str(sum(t["H2"]["p_equivalence"] < 0.05 for t in others.values())))
+    add("sensHthreeEquivalent", str(sum(t["H3"]["p_equivalence"] < 0.05 for t in others.values())))
+    add("sensHthreeDifferent", str(sum(t["H3"]["p"] < 0.05 for t in others.values())))
+    if X is not None:
+        for m, v in (("haiku", "Haiku"), ("mistral", "Mistral"), ("deepseek", "Deepseek"), ("all", "All")):
+            for k, w in (("no_article", "None"), ("invented_share", "Invented"), ("accuracy_invented", "Accuracy")):
+                e = X[m][k]
+                if e.get("old") is not None:
+                    estimate(f"text{w}{v}", e, points)
+                    add(f"text{w}{v}Old", pct(e["old"]))
+                    add(f"text{w}{v}New", pct(e["new"]))
+        add("nText", count(X["comparisons"]))
+        add("nTextCalls", count(X["calls"]))
     for h, name in (("H1", "Hone"), ("H2", "Htwo"), ("H3", "Hthree")):
         x = [v[h] for v in R["leave_one_contrast_out"].values() if v[h] is not None]
         scale = pct if h == "H1" else points
@@ -313,16 +374,20 @@ def numbers(R, controls, truth_main, respondents) -> dict[str, str]:
     return out
 
 
-def write_examples(catalogue: pd.DataFrame, n=8, seed=2026) -> None:
-    """Invented articles with a testable claim, drawn at random so that nobody picks the funny ones."""
-    c = catalogue[catalogue["result"] != "no clear difference"].sample(n, random_state=seed).sort_values(["model", "topic"])
-    number = lambda x: f"{x:.0f}\\%"
-    rows = [[f"{tex(r.title)} ({r.year})", MODELS[r.model].split()[0], tex(f"{r.claim.removesuffix(' higher')} more often {r.phrase}"),
-             f"{number(r.percent_first)} of {tex(r.first)}, {number(r.percent_second)} of {tex(r.second)}", {"claim holds": "right", "claim is wrong": "wrong"}[r.result]]
-            for r in c.itertuples()]
+def write_examples(catalogue: pd.DataFrame, n=8, wrong=4, seed=2026) -> None:
+    """Invented articles with a testable claim, drawn at random so that nobody picks the funny ones, then some of the wrong claims."""
+    tested = catalogue[catalogue["result"] != "no clear difference"]
+    first = tested.sample(n, random_state=seed)
+    others = tested[(tested["result"] == "claim is wrong") & ~tested.index.isin(first.index)].sample(wrong, random_state=seed)
+    c = pd.concat([first.sort_values(["model", "topic"]), others.sort_values(["model", "topic"])])
+    rows = []
+    for r in c.itertuples():
+        named, other = (r.percent_first, r.percent_second) if r.claim == f"{r.first} higher" else (r.percent_second, r.percent_first)
+        rows.append([f"{tex(r.title)} ({r.year})", MODELS[r.model].split()[0], tex(r.claim.removesuffix(" higher")), tex(r.phrase), f"{named:.0f}\\% / {other:.0f}\\%",
+                     {"claim holds": "right", "claim is wrong": "wrong"}[r.result]])
     column = lambda w: rf">{{\raggedright\arraybackslash}}p{{{w}cm}}"
-    table("examples", column(4.3) + "l" + column(3.6) + column(3.4) + "l", ["Invented article", "Model", "Claim", "Survey", "Claim is"],
-          [r if i == 0 else ["\\addlinespace " + r[0], *r[1:]] for i, r in enumerate(rows)])
+    table("examples", "@{}" + column(4.6) + "l" + column(2.9) + column(3.4) + "ll@{}", ["Invented article", "Model", "Group named as higher", "Outcome", "Survey", "Claim"],
+          [r if i == 0 else [("\\midrule " if i == n else "\\addlinespace[2pt] ") + r[0], *r[1:]] for i, r in enumerate(rows)])
 
 
 if __name__ == "__main__":
@@ -335,6 +400,10 @@ if __name__ == "__main__":
     main = truth[truth["window"] == "main"]
     guesses = pd.read_csv(ROOT / "data/public/guesses.csv")
     write_tables(R, controls, pd.read_csv(ROOT / "results/power.csv"), (G.read_design("groups"), G.read_design("outcomes")))
+    X = ROOT / "results/request_text.json"
+    X = json.loads(X.read_text(encoding="utf-8")) if X.exists() else None
+    if X is not None:
+        write_request_text(X)
     write_examples(pd.read_csv(ROOT / "data/public/catalogue.csv"))
     figure_status(R)
     figure_accuracy(R, R["accuracy"]["guess"])
@@ -342,7 +411,7 @@ if __name__ == "__main__":
     figure_guesses(guesses, main)
     data = G.load()
     respondents = int((data["year"].between(2010, 2024) & (data["wtssnrps"] > 0)).sum())
-    macros = numbers(R, controls, main, respondents)
+    macros = numbers(R, controls, X, respondents)
     (PAPER / "numbers.tex").write_text("% written by src/10_paper.py\n" + "".join(rf"\newcommand{{\{k}}}{{{v}}}" + "\n" for k, v in macros.items()),
                                        encoding="utf-8", newline="\n")
     print("tables, figures and", len(macros), "numbers written")
