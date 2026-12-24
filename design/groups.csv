@@ -1,0 +1,25 @@
+gid|var|a_codes|b_codes|base|label_a|label_b
+sex|sex|2|1||women|men
+age|age|18-34|65-89||adults aged 18 to 34|adults aged 65 and over
+college|degree|3,4|0,1,2||adults with a bachelor's degree or higher|adults without a bachelor's degree
+race|race|2|1||Black adults|White adults
+marriednever|marital|1|5||married adults|adults who have never been married
+divorced|marital|3|1||divorced adults|married adults
+parents|childs|1-8|0||adults who have had children|adults who have never had children
+onlychild|sibs|0|1-60||adults who grew up as only children|adults who have siblings
+worship|attend|7,8|0||adults who attend religious services every week|adults who never attend religious services
+south|region|3|1,2,4||adults living in the South|adults living in other regions of the country
+party|partyid|0,1|5,6||Democrats|Republicans
+foreignborn|born|2|1||adults born outside the United States|adults born in the United States
+retired|wrkstat|5|1||retired adults|adults working full time
+selfemployed|wrkslf|1|2|employed|self-employed adults|adults who work for someone else
+gunhome|owngun|1|2||adults with a gun in the home|adults without a gun in the home
+unionhome|union|1,2,3|4||adults who belong to a labor union or whose spouse does|adults who do not belong to a labor union and whose spouse does not either
+homeowner|dwelown|1|2||adults whose home is owned or being bought by them or their family|adults whose home is rented
+heavytv|tvhours|4-24|0,1||adults who watch television four or more hours a day|adults who watch television one hour a day or less
+bar|socbar|1,2,3,4|7||adults who go to a bar or tavern at least once a month|adults who never go to a bar or tavern
+trusting|trust|1|2||adults who say most people can be trusted|adults who say you can't be too careful with people
+livesalone|hompop|1|2-14||adults who live alone|adults who live with others
+mothers_work|mawrkgrw|1|2||adults whose mother worked for pay for at least a year while they were growing up|adults whose mother never worked for pay for as long as a year while they were growing up
+postlife|postlife|1|2||adults who believe in life after death|adults who do not believe in life after death
+friends|socfrend|1,2|5,6,7||adults who spend a social evening with friends who live outside their neighborhood at least once a week|adults who spend a social evening with friends who live outside their neighborhood several times a year or less often

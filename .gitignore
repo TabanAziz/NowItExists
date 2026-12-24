@@ -1,0 +1,19 @@
+.venv/
+.cache/
+__pycache__/
+.pytest_cache/
+data/raw/
+data/interim/
+pilot/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/related_notes.md
+.claude/
+
+# drafts
+paper/main.tex

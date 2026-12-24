@@ -1,0 +1,133 @@
+oid|var|yes_codes|valid_codes|base|phrase|battery
+abany|abany|1|1,2||say a woman should be able to get a legal abortion for any reason|abortion
+abdefect|abdefect|1|1,2||say a woman should be able to get a legal abortion if there is a strong chance of a serious defect in the baby|abortion
+affrmact|affrmact|1,2|1-4||favor preferences for Black people in hiring and promotion|race
+aged|aged|1|1-3||think it is a good idea for older people to share a home with their grown children|aged
+astrolgy|astrolgy|1|1,2||say they read a horoscope or their personal astrology report|science attitudes
+astrosci|astrosci|1,2|1-3||think astrology is at least sort of scientific|science attitudes
+bible|bible|1|1-4||believe the Bible is the actual word of God and should be taken literally|religion
+evolved|evolved|1|1,2||say it is true that human beings developed from earlier species of animals|science knowledge
+electron|electron|1|1,2||correctly say that electrons are smaller than atoms|science knowledge
+lasers|lasers|2|1,2||correctly say that lasers do not work by focusing sound waves|science knowledge
+viruses|viruses|2|1,2||correctly say that antibiotics do not kill viruses|science knowledge
+radioact|radioact|2|1,2||correctly say that not all radioactivity is man-made|science knowledge
+earthsun|earthsun|1|1,2||correctly say that the Earth goes around the Sun|science knowledge
+boyorgrl|boyorgrl|1|1,2||correctly say that it is the father's gene that decides whether a baby is a boy or a girl|science knowledge
+cappun|cappun|1|1,2||favor the death penalty for people convicted of murder|crime and guns
+gunlaw|gunlaw|1|1,2||favor a law requiring a police permit before a person can buy a gun|crime and guns
+owngun|owngun|1|1,2||have a gun in the home|crime and guns
+grass|grass|1|1,2||say the use of marijuana should be legal|grass
+letdie|letdie1|1|1,2||say doctors should be allowed by law to end the life of an incurable patient by painless means if the patient and the family request it|letdie
+colrac|colrac|4|4,5||would allow a person who claims that Black people are genetically inferior to teach in a college|tolerance
+spkcom|spkcom|1|1,2||would allow an admitted Communist to make a speech in their community|tolerance
+spkath|spkath|1|1,2||would allow a person who is against all churches and religion to make a speech against churches and religion in their community|tolerance
+spkmslm|spkmslm|1|1,2||would allow a Muslim clergyman who preaches hatred of the United States to make a speech in their community|tolerance
+libhomo|libhomo|2|1,2||would keep a book in favor of homosexuality in the public library|tolerance
+confinan|confinan|1|1-3||have a great deal of confidence in the people running banks and financial institutions|confidence
+conbus|conbus|1|1-3||have a great deal of confidence in the people running major companies|confidence
+conclerg|conclerg|1|1-3||have a great deal of confidence in the people running organized religion|confidence
+coneduc|coneduc|1|1-3||have a great deal of confidence in the people running education|confidence
+confed|confed|1|1-3||have a great deal of confidence in the people running the executive branch of the federal government|confidence
+conlabor|conlabor|1|1-3||have a great deal of confidence in the people running organized labor|confidence
+conpress|conpress|1|1-3||have a great deal of confidence in the people running the press|confidence
+conmedic|conmedic|1|1-3||have a great deal of confidence in the people running medicine|confidence
+conjudge|conjudge|1|1-3||have a great deal of confidence in the people running the U.S. Supreme Court|confidence
+consci|consci|1|1-3||have a great deal of confidence in the people running the scientific community|confidence
+conlegis|conlegis|1|1-3||have a great deal of confidence in the people running Congress|confidence
+conarmy|conarmy|1|1-3||have a great deal of confidence in the people running the military|confidence
+courts|courts|2|1-3||say the courts in their area do not deal harshly enough with criminals|crime and guns
+divlaw|divlaw|2|1-3||say divorce should be more difficult to obtain than it is now|divlaw
+eqwlth|eqwlth|1,2,3|1-7||lean toward the view that the government should reduce income differences between the rich and the poor|role of government
+fair|fair|2|1-3||say most people try to be fair|trust
+trust|trust|1|1-3||say most people can be trusted|trust
+helpful|helpful|1|1-3||say that most of the time people try to be helpful|trust
+fear|fear|1|1,2||say there is an area within a mile of their home where they would be afraid to walk alone at night|crime and guns
+fechld|fechld|1,2|1-4||agree that a working mother can have just as warm a relationship with her children as a mother who does not work|gender roles
+fefam|fefam|1,2|1-4||agree that it is better if the man is the achiever outside the home and the woman takes care of the home and family|gender roles
+fepol|fepol|1|1,2||agree that most men are better suited emotionally for politics than most women|gender roles
+fepresch|fepresch|1,2|1-4||agree that a preschool child is likely to suffer if the mother works|gender roles
+finalter|finalter|1|1-3||say their financial situation has been getting better in the last few years|economic standing
+finrela|finrela|4,5|1-5||say their family income is above average|economic standing
+satfin|satfin|1|1-3||are pretty well satisfied with their financial situation|economic standing
+getahead|getahead|1|1-3||say people get ahead mostly by hard work and not by luck or help from others|economic standing
+god|god|6|1-6||say they know God really exists and have no doubts about it|religion
+pray|pray|1,2|1-6||pray at least once a day|religion
+postlife|postlife|1|1,2||believe in life after death|religion
+reborn|reborn|1|1,2||say they have had a born-again experience|religion
+relpersn|relpersn|1,2|1-4||consider themselves very or moderately religious|religion
+sprtprsn|sprtprsn|1,2|1-4||consider themselves very or moderately spiritual|religion
+savesoul|savesoul|1|1,2||have tried to encourage someone to believe in Jesus Christ|religion
+attendwk|attend|7,8|0-8||attend religious services every week|religion
+premarsx|premarsx|4|1-4||say sex before marriage is not wrong at all|sexual morals
+xmarsex|xmarsex|1|1-4||say it is always wrong for a married person to have sex with someone other than their spouse|sexual morals
+homosex|homosex|4|1-4||say sexual relations between two adults of the same sex are not wrong at all|sexual morals
+sexeduc|sexeduc|1|1-3||favor sex education in the public schools|sexual morals
+happy|happy|1|1-3||say they are very happy|happy
+health|health|1,2|1-4||describe their own health as good or excellent|health
+life|life|1|1-3||find life exciting|life
+helppoor|helppoor|1,2|1-5||lean toward the view that the government should do everything possible to improve the standard of living of poor Americans|role of government
+helpsick|helpsick|1,2|1-5||lean toward the view that it is the government's responsibility to help people pay their doctor and hospital bills|role of government
+helpnot|helpnot|4,5|1-5||lean toward the view that the government is trying to do too many things that should be left to individuals and private businesses|role of government
+kidssol|kidssol|1,2|1-5|parents|expect that when their children are the age they are now, the children will have a better standard of living than they themselves have now|economic standing
+parsol|parsol|1,2|1-5||say their standard of living is better than their parents' was at the same age|economic standing
+natenvir|natenvir|1|1-3||say the country spends too little on improving and protecting the environment|spending
+nateduc|nateduc|1|1-3||say the country spends too little on improving the education system|spending
+natheal|natheal|1|1-3||say the country spends too little on improving and protecting the nation's health|spending
+natcrime|natcrime|1|1-3||say the country spends too little on halting the rising crime rate|spending
+natdrug|natdrug|1|1-3||say the country spends too little on dealing with drug addiction|spending
+natfare|natfare|1|1-3||say the country spends too little on welfare|spending
+natmass|natmass|1|1-3||say the country spends too little on mass transportation|spending
+natpark|natpark|1|1-3||say the country spends too little on parks and recreation|spending
+natroad|natroad|1|1-3||say the country spends too little on highways and bridges|spending
+natsci|natsci|1|1-3||say the country spends too little on supporting scientific research|spending
+natsoc|natsoc|1|1-3||say the country spends too little on Social Security|spending
+natspac|natspac|1|1-3||say the country spends too little on the space exploration program|spending
+natchld|natchld|1|1-3||say the country spends too little on assistance for childcare|spending
+natenrgy|natenrgy|1|1-3||say the country spends too little on developing alternative energy sources|spending
+natarms|natarms|1|1-3||say the country spends too little on the military, armaments and defense|spending
+nataid|nataid|3|1-3||say the country spends too much on foreign aid|spending
+news|news|1|1-5||read a newspaper every day|news
+heavytv|tvhours|4-24|0-24||watch television four or more hours on an average day|heavytv
+prayer|prayer|2|1,2||disapprove of the Supreme Court ruling that state and local governments may not require the reading of the Lord's Prayer or Bible verses in public schools|religion
+racdif1|racdif1|1|1,2||say that Black Americans have worse jobs, income and housing than White Americans mainly because of discrimination|race
+racdif4|racdif4|1|1,2||say that Black Americans have worse jobs, income and housing than White Americans because most lack the motivation or willpower to pull themselves up out of poverty|race
+discaff|discaff|1,2|1-4||think it is likely that a White person will lose out on a job or promotion to an equally or less qualified Black person|race
+satjob|satjob|1|1-4|employed|are very satisfied with the work they do|work
+joblose|joblose|1,2|1-4|employed|think it is likely that they will lose their job or be laid off in the next 12 months|work
+jobfind|jobfind|1|1-3|employed|think it would be very easy to find another job with about the same income and benefits|work
+barmonth|socbar|1,2,3,4|1-7||go to a bar or tavern at least once a month|social evenings
+frweek|socfrend|1,2|1-7||spend a social evening with friends who live outside their neighborhood at least once a week|social evenings
+nbweek|socommun|1,2|1-7||spend a social evening with someone who lives in their neighborhood at least once a week|social evenings
+relweek|socrel|1,2|1-7||spend a social evening with relatives at least once a week|social evenings
+spanking|spanking|1,2|1-4||agree that it is sometimes necessary to discipline a child with a good, hard spanking|spanking
+tax|tax|1|1-3||say the amount of federal income tax they pay is too high|economic standing
+unionself|union|1,3|1-4||belong to a labor union|unionself
+vote16|vote16|1|1,2||voted in the 2016 presidential election (counting only people who were eligible to vote)|vote16
+hrs50|hrs1|50-89|0-89|employed|worked 50 or more hours in the past week|work
+letin|letin1a|4,5|1-5||say the number of immigrants allowed into the country should be reduced|immigration
+immcrime|immcrime|1,2|1-5||agree that immigrants increase crime rates|immigration
+volchrty|volchrty|1-5|1-6||did volunteer work for a charity in the past year|helping
+givblood|givblood|1-5|1-6||donated blood in the past year|helping
+givhmlss|givhmlss|1-5|1-6||gave food or money to a homeless person in the past year|helping
+helpaway|helpaway|1-5|1-6||looked after someone's plants, mail or pets while they were away in the past year|helping
+directns|directns|1-5|1-6||gave directions to a stranger in the past year|helping
+loanitem|loanitem|1-5|1-6||let someone they did not know well borrow an item of some value in the past year|helping
+cutahead|cutahead|1-5|1-6||let a stranger go ahead of them in line in the past year|helping
+scibnfts|scibnfts|1|1-3||say the benefits of scientific research outweigh the harmful results|science attitudes
+toofast|toofast|1,2|1-4||agree that science makes our way of life change too fast|science attitudes
+obey|obey|1,2|1-5||rank obedience among the two most important things for a child to learn|child qualities
+thnkself|thnkself|1|1-5||rank thinking for oneself as the most important thing for a child to learn|child qualities
+workhard|workhard|1|1-5||rank working hard as the most important thing for a child to learn|child qualities
+usedup|usedup|1,2|1-5|employed|felt used up at the end of the day often or very often in the past month|work
+backpain|backpain|1|1,2|employed|had back pain every day for a week or more in the past 12 months|work
+stress|stress|1,2|1-5|employed|find their work stressful always or often|work
+slpprblm|slpprblm|1|1-4|employed|often had trouble falling asleep or staying asleep in the past 12 months|work
+richwork|richwork|1|1,2|employed|would continue to work even if they had enough money to live as comfortably as they would like for the rest of their life|work
+trustman|trustman|1,2|1-4|employed|say they trust the management at the place where they work|work
+overwork|overwork|1,2|1-4|employed|say they have too much work to do everything well|work
+goodlife|goodlife|1,2|1-5||agree that, the way things are in America, people like them and their family have a good chance of improving their standard of living|economic standing
+meovrwrk|meovrwrk|1,2|1-5||agree that family life often suffers because men concentrate too much on their work|gender roles
+ownhome|dwelown|1|1-3||live in a home that they or their family own or are buying|economic standing
+hunt|hunt1|1,3|1-4||go hunting themselves|crime and guns
+workclass|class|2|1-4||describe themselves as working class|economic standing
+conserv|polviews|5,6,7|1-7||describe their political views as conservative|conserv

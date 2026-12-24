@@ -1,0 +1,27 @@
+# Mistral Vibe 3.2.8 settings for the two models served by Mistral. The key is read from MISTRAL_API_KEY.
+active_model = "mistral-5-flash (vibe)"
+enable_auto_update = false
+enable_update_checks = false
+api_timeout = 180.0
+
+[[providers]]
+name = "mistral"
+api_base = "https://api.mistral.ai/v1"
+api_key_env_var = "MISTRAL_API_KEY"
+backend = "mistral"
+
+[[models]]
+name = "deepseek-v4-1-flash-1017"
+provider = "mistral"
+alias = "deepseek-v4.1 (vibe)"
+temperature = 1.0
+input_price = 0.3
+output_price = 1.2
+
+[[models]]
+name = "mistral-5-0-flash"
+provider = "mistral"
+alias = "mistral-5-flash (vibe)"
+temperature = 1.0
+input_price = 0.21
+output_price = 0.6
