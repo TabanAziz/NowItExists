@@ -130,7 +130,7 @@ def analyse(claims, lookup, guesses, calls, truth, webcheck=None):
     R |= T
     for h, t in T.items():
         t["different"], t["practically_equal"] = bool(t["p_holm"] < 0.05), bool(t.get("p_equivalence_holm", 1) < 0.05)
-    R["accuracy"] = {s: mean_test(u[u["status"] == s]) for s in STATUSES}
+    R["accuracy"] = {s: mean_test(u[u["status"] == s]) for s in STATUSES} | {"guess": mean_test(g_clear)}
     pair = {s: with_guess(u[u["status"] == s], g_clear) for s in ("not_found", "found")}
     R["claim_minus_guess"] = {s: mean_test(p, null=0, margin=0.05, y="extra") | {
         "claim": float(p["correct"].mean()), "guess": float(p["guess"].mean()),

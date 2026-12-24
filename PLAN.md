@@ -205,6 +205,11 @@ Code, design files, prompts, parsed answers, lookup results and survey estimates
 
 Invented references often carry the names of real researchers. We do not publish those names. The released data contain no author fields, and the cited surnames are masked in the finding texts and in titles that were not found. Before release, a second script searches all released text for every cited surname, and the hits are read. Raw answers, which contain the names, are not released; their checksum is.
 
+## Log
+
+- 24 December 2026, 08:24 UTC: plan, code and drawn comparisons published (commit 02844b0). First call of the main study at 08:24:47 UTC.
+- 24 December 2026: controls finished before any reference of the main study was classified. Both targets are met on the first draw. Real references (189 from 19 articles, all that the available open access articles yield): 183 found, 1 distorted, 2 unclear, 3 not found (1.6%). The three are two news items and a survey report. False references (150): none found, 1 distorted, 25 unclear, 124 not found. Garbled titles of real references (150): 6 found, 123 distorted, 2 unclear, 19 not found (12.7%). The rule stays as it is.
+
 ## Deviations
 
 None so far.

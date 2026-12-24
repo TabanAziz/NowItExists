@@ -3,6 +3,7 @@
 05_lookup.py controls [draw]    control sets; draw 2 and later take references that no earlier draw used
 05_lookup.py claims             the references of the main study
 """
+import json
 import re
 import sys
 import urllib.parse
@@ -46,11 +47,12 @@ def real_references(n: int = 400, seed: int = 11, used: pd.DataFrame | None = No
 
     def fetch(pmcid: str) -> None:
         file = CACHE / f"{pmcid}.xml"
-        if not file.exists():
+        if not file.exists() and not (CACHE / f"{pmcid}.missing").exists():
             try:
                 request = urllib.request.Request(f"{base}/{pmcid}/fullTextXML", headers={"User-Agent": L.AGENT})
                 file.write_bytes(urllib.request.urlopen(request, timeout=180).read())
             except OSError:
+                (CACHE / f"{pmcid}.missing").touch()            # so that a repeated run uses the same articles
                 print("no full text", pmcid, flush=True)
 
     with ThreadPoolExecutor(6) as pool:
@@ -105,6 +107,7 @@ if __name__ == "__main__":
         earlier = [pd.read_csv(OUT / f"control_{d}_real.csv", keep_default_na=False) for d in range(1, draw)]
         real = real_references(seed=10 + draw, used=pd.concat(earlier) if earlier else None)
         print(len(real), "references from", real["from"].nunique(), "articles")
+        (ROOT / f"results/controls_{draw}_articles.json").write_text(json.dumps({"articles": int(real["from"].nunique())}) + "\n", encoding="utf-8")
         garbled, false = altered_references(real.sample(min(150, len(real)), random_state=12 + draw).reset_index(drop=True), seed=11 + draw)
         sets = [run(f, OUT / f"control_{draw}_{k}.csv").assign(kind=k) for k, f in (("real", real), ("garbled", garbled), ("false", false))]
         table = pd.concat(sets).groupby("kind")["status"].value_counts().unstack(fill_value=0)
