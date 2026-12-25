@@ -73,7 +73,7 @@ A.~Colin Cameron, Jonah~B. Gelbach, and Douglas~L. Miller.
 Zihan Chen, Di~Zhu, and Lei~Nico Zheng.
 \newblock When synthetic users fail: {A} cross-domain benchmark of
   {LLM}-simulated human survey responses.
-\newblock \emph{arXiv preprint arXiv:2607.26348}, 2026.
+\newblock \emph{arXiv preprint \arxiv{2607.26348}}, 2026.
 
 \bibitem[Davern et~al.(2026)Davern, Bautista, Freese, Herd, and
   Morgan]{davern2026gss}
@@ -106,13 +106,13 @@ Jocelyn Gravel, Madeleine D'Amours-Gravel, and Esli Osmanlliu.
 H.~Kemal {\.I}lter.
 \newblock Phantom citations or phantom detectors? {A} source-level re-audit of
   reference integrity in {AI} survey papers.
-\newblock \emph{arXiv preprint arXiv:2601.17431}, 2026.
+\newblock \emph{arXiv preprint \arxiv{2601.17431}}, 2026.
 
 \bibitem[Khurana et~al.(2026)Khurana, RN, and Kumar]{khurana2026authority}
 Aryan Khurana, Aravind~Ramana RN, and Dhruv Kumar.
 \newblock Authority, truth, and citation bias: {A} large-scale multi-domain
   benchmark for studying epistemic susceptibility in large language models.
-\newblock \emph{arXiv preprint arXiv:2606.13104}, 2026.
+\newblock \emph{arXiv preprint \arxiv{2606.13104}}, 2026.
 
 \bibitem[Lakens(2017)]{lakens2017equivalence}
 Dani{\"e}l Lakens.
@@ -151,19 +151,19 @@ Thomas Lumley.
 Zain Naboulsi.
 \newblock Are fake citations a form of reward hacking? {A} pre-registered study
   of post-training and citation cues.
-\newblock \emph{arXiv preprint arXiv:2611.01313}, 2026.
+\newblock \emph{arXiv preprint \arxiv{2611.01313}}, 2026.
 
 \bibitem[Queen and Zou(2026)]{queen2026shelf}
 Owen Queen and James Zou.
 \newblock The shelf life of {LLM} findings.
-\newblock \emph{arXiv preprint arXiv:2612.14811}, 2026.
+\newblock \emph{arXiv preprint \arxiv{2612.14811}}, 2026.
 
 \bibitem[Russinovich et~al.(2026)Russinovich, Siva~Kumar, and
   Salem]{russinovich2026phantom}
 Mark Russinovich, Ram~Shankar Siva~Kumar, and Ahmed Salem.
 \newblock Phantom references: Hallucinated citations that survive peer review
   at top-tier conferences.
-\newblock \emph{arXiv preprint arXiv:2607.00738}, 2026.
+\newblock \emph{arXiv preprint \arxiv{2607.00738}}, 2026.
 
 \bibitem[Santurkar et~al.(2023)Santurkar, Durmus, Ladhak, Lee, Liang, and
   Hashimoto]{santurkar2023whose}
@@ -172,6 +172,7 @@ Shibani Santurkar, Esin Durmus, Faisal Ladhak, Cinoo Lee, Percy Liang, and
 \newblock Whose opinions do language models reflect?
 \newblock In \emph{Proceedings of the 40th International Conference on Machine
   Learning}, volume 202, pages 29971--30004, 2023.
+\newblock URL \url{https://proceedings.mlr.press/v202/santurkar23a.html}.
 
 \bibitem[Shi et~al.(2026)Shi, Sun, Zhang, Sun, Chawla, and
   Ye]{shi2026citeaudit}
@@ -179,7 +180,7 @@ Kaiwen Shi, Weixiang Sun, Zheyuan Zhang, Lichao Sun, Nitesh~V. Chawla, and
   Yanfang Ye.
 \newblock {CiteAudit}: You cited it, but did you read it? {A} benchmark for
   verifying scientific references in the {LLM} era.
-\newblock \emph{arXiv preprint arXiv:2602.23452}, 2026.
+\newblock \emph{arXiv preprint \arxiv{2602.23452}}, 2026.
 
 \bibitem[Wallat et~al.(2025)Wallat, Heuss, de~Rijke, and
   Anand]{wallat2025correctness}
@@ -211,7 +212,7 @@ Kevin Wu, Eric Wu, Kevin Wei, Angela Zhang, Allison Casasola, Teresa Nguyen,
 Ye~Ye.
 \newblock When a real {PMID} is not evidence: {A} three-level evaluation of
   biomedical {LLM} citations.
-\newblock \emph{arXiv preprint arXiv:2612.11795}, 2026.
+\newblock \emph{arXiv preprint \arxiv{2612.11795}}, 2026.
 
 \bibitem[Zhao et~al.(2026)Zhao, Wang, Stuart, de~Vaan, Ginsparg, and
   Yin]{zhao2026hallucinations}
@@ -221,7 +222,7 @@ Zhenyue Zhao, Yihe Wang, Toby Stuart, Mathijs de~Vaan, Paul Ginsparg, and Yian
   hallucinated citations.
 \newblock \emph{Nature}, 2026.
 \newblock URL \url{https://www.nature.com/articles/s41586-026-11457-9}.
-\newblock Published online 23 December 2026. Preprint: arXiv:2605.07723.
+\newblock Published online 23 December 2026. Preprint: \arxiv{2605.07723}.
 
 \bibitem[Zuccon et~al.(2023)Zuccon, Koopman, and Shaik]{zuccon2023chatgpt}
 Guido Zuccon, Bevan Koopman, and Razia Shaik.
