@@ -28,7 +28,7 @@ I asked three small AI models for studies on 2,000 questions, for example whethe
 - **15% of the studies could not be found.** That is 2,073 of 13,818. Nine in ten of them came from one model, Mistral 5 Flash.
 - **The claims behind them were mostly right.** Where the survey shows a clear difference, 86% named the right group.
 - **Claims with a real study did no better.** They were right 84% of the time.
-- **This is no reason to trust an invented study.** In 29% of its claims, the survey shows no clear difference at all.
+- **This is no reason to trust an invented study.** In 29% of all claims with an invented study, the survey shows no clear difference between the groups.
 
 If a study cannot be found, that tells you little about whether the claim is true. You have to check the claim itself.
 
@@ -38,9 +38,9 @@ None of these studies could be found.
 
 | The AI cited | It claimed | The survey says | |
 |:--|:--|:--|:--|
-| *Immigrants and cannabis: Nativity, acculturation, and public support for marijuana legalization in the United States* (2018) | People born in the US are more likely than immigrants to want marijuana legal. | 63% against 39% | ✅&nbsp;right |
-| *A cross-national investigation of environmental concern in twenty-four countries* (1992) | People with a bachelor's degree are more likely to want more spending on the environment. | 67% against 63% | ✅&nbsp;right |
-| *The Paradox of Parental Happiness* (2012) | People without children are more likely to be very happy than parents. | 21% against 29% | ❌&nbsp;wrong |
+| *Immigrants and cannabis: Nativity, acculturation, and public support for marijuana legalization in the United States* (2018) | People born in the US are more likely than immigrants to want marijuana legal. | 63%&nbsp;vs&nbsp;39% | ✅&nbsp;right |
+| *A cross-national investigation of environmental concern in twenty-four countries* (1992) | People with a bachelor's degree are more likely to want more spending on the environment. | 67%&nbsp;vs&nbsp;63% | ✅&nbsp;right |
+| *The Paradox of Parental Happiness* (2012) | People without children are more likely to be very happy than parents. | 21%&nbsp;vs&nbsp;29% | ❌&nbsp;wrong |
 
 ## How I did it
 
@@ -54,7 +54,7 @@ I published the [plan](PLAN.md) and the [questions](design/topics.csv) before th
 
 ## What to keep in mind
 
-- **"Invented" means that no database has a matching title.** Many of these studies are garbled versions of real ones. In a closer look at 150 of them, 5 did exist and 111 resembled a real work by one of the named authors. If you count those as real, too few are left to say which kind of claim is right more often.
+- **"Invented" means that no database has a matching title.** Many of these studies look like garbled versions of real ones. In a closer look at 150 of them, 5 did exist and 111 resembled a real work by one of the named authors. If you count those as real, too few are left to say which kind of claim is right more often.
 - **It is a narrow test.** Three small models, one way of asking, questions about US adults. Most invented studies come from a single model.
 - **One question is still open.** I cannot say whether claims with an invented study are as good as the model's own guess.
 - **The paper has not been peer reviewed.**
@@ -68,17 +68,23 @@ I published the [plan](PLAN.md) and the [questions](design/topics.csv) before th
 
 | Question | Result | 95% interval | Answer |
 |:--|:--|:--|:--|
-| Are claims with an invented study right more often than a coin flip? | 85.5% right | 81.4 to 89.7 | Yes |
-| Are claims with an existing study right more often than claims with an invented one? | -1.1 points | -5.5 to +3.4 | No. They are equal within the 10 points I had set as the limit in the plan |
-| Do claims with an invented study differ from the model's own guess on the same question? | -2.6 points | -5.6 to +0.4 | Open |
+| Are claims with an invented study right more often than a coin flip? | 85.5%&nbsp;right | 81.4&nbsp;to&nbsp;89.7 | Yes |
+| Are claims with an existing study right more often than claims with an invented one? | -1.1&nbsp;points | -5.5&nbsp;to&nbsp;+3.4 | No. They are equal within the 10 points I had set as the limit in the plan |
+| Do claims with an invented study differ from the model's own guess on the same question? | -2.6&nbsp;points | -5.6&nbsp;to&nbsp;+0.4 | Open |
 
 All three use only questions where the survey shows a clear difference. The guesses in the chart at the top cover all of these questions. On the ones with an invented study, they are right in 88.1% of cases.
 
 The closer look at 150 studies was made by a language model with web search (Claude Opus 5.6), which was not one of the tested models.
 
-![Share of claims that are right, for each model and kind of claim](docs/accuracy.png)
+The same result for each model:
 
-*The same result for each model. Lines are 95% intervals.*
+| Model | Studies not found | Right with an invented study | Right with an existing study | Right with a bare guess |
+|:--|--:|--:|--:|--:|
+| Claude Haiku 5.5 | 1.2% | too few | 87.3% | 82.6% |
+| Mistral 5 Flash | 32.5% | 85.7% | 84.3% | 85.9% |
+| DeepSeek V4.1 Flash | 2.7% | 83.3% | 84.1% | 85.9% |
+
+More charts and all intervals are in the [paper](paper/main.pdf).
 
 </details>
 
