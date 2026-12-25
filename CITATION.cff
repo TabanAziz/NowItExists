@@ -3,9 +3,8 @@ message: If you use this study, its data or its code, please cite it as below.
 title: "NowItExists! Checking the findings of invented studies against survey data"
 type: software
 authors:
-  - alias: TabanAziz
-    name: TabanAziz
-    affiliation: Proleptic
+  - name: TabanAziz
+    website: https://github.com/TabanAziz
 license: MIT
 repository-code: https://github.com/TabanAziz/NowItExists
 date-released: 2026-12-25
@@ -13,9 +12,8 @@ preferred-citation:
   type: report
   title: "NowItExists! Checking the findings of invented studies against survey data"
   authors:
-    - alias: TabanAziz
-      name: TabanAziz
-      affiliation: Proleptic
+    - name: TabanAziz
+      website: https://github.com/TabanAziz
   institution:
     name: Proleptic
   year: 2026
