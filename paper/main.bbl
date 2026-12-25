@@ -191,13 +191,15 @@ Kevin Wu, Eric Wu, Kevin Wei, Angela Zhang, Allison Casasola, Teresa Nguyen,
 \newblock \emph{Nature Communications}, 16\penalty0 (1):\penalty0 3615, 2025.
 \newblock \doi{10.1038/s41467-025-58551-6}.
 
-\bibitem[Zhao et~al.(2026)Zhao, Wang, Stuart, De~Vaan, Ginsparg, and
+\bibitem[Zhao et~al.(2026)Zhao, Wang, Stuart, de~Vaan, Ginsparg, and
   Yin]{zhao2026hallucinations}
-Zhenyue Zhao, Yihe Wang, Toby Stuart, Mathijs De~Vaan, Paul Ginsparg, and Yian
+Zhenyue Zhao, Yihe Wang, Toby Stuart, Mathijs de~Vaan, Paul Ginsparg, and Yian
   Yin.
-\newblock {LLM} hallucinations in the wild: Large-scale evidence from
-  non-existent citations.
-\newblock \emph{arXiv preprint arXiv:2605.07723}, 2026.
+\newblock Large language model use distorts the scientific record with
+  hallucinated citations.
+\newblock \emph{Nature}, 2026.
+\newblock URL \url{https://www.nature.com/articles/s41586-026-11457-9}.
+\newblock Published online 23 December 2026. Preprint: arXiv:2605.07723.
 
 \bibitem[Zuccon et~al.(2023)Zuccon, Koopman, and Shaik]{zuccon2023chatgpt}
 Guido Zuccon, Bevan Koopman, and Razia Shaik.
