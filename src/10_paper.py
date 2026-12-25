@@ -142,19 +142,21 @@ def figure_accuracy(R, all_guess):
 def figure_readme(R, all_guess):
     """Three bars for the README, once for light and once for dark pages."""
     rows = [("Study is invented", R["accuracy"]["not_found"], "not_found"), ("Study exists", R["accuracy"]["found"], "found"), ("No study, just the AI's guess", all_guess, "guess")]
-    themes = {"light": {"ink": "#1F2328", "muted": "#59636E", "not_found": "#CF5228", "found": "#008C82", "guess": "#6E7781"},
-              "dark": {"ink": "#F0F6FC", "muted": "#9198A1", "not_found": "#E0683F", "found": "#1B9E93", "guess": "#8B949E"}}
+    themes = {"light": {"ink": "#1F2328", "muted": "#59636E", "track": "#E4E8EC", "not_found": "#CF5228", "found": "#008C82", "guess": "#6E7781"},
+              "dark": {"ink": "#F0F6FC", "muted": "#9198A1", "track": "#262C36", "not_found": "#E0683F", "found": "#1B9E93", "guess": "#8B949E"}}
     for name, t in themes.items():
         with plt.rc_context({"font.family": "sans-serif", "font.sans-serif": ["Segoe UI", "Helvetica Neue", "Arial", "DejaVu Sans"], "font.size": 13}):
             fig, ax = plt.subplots(figsize=(8.3, 2.75))
             for y, (label, e, k) in enumerate(rows):
+                ax.barh(y, 100, height=0.5, color=t["track"], linewidth=0)      # the whole scale, so that 50% is visibly its middle
                 ax.barh(y, 100 * e["estimate"], height=0.5, color=t[k], linewidth=0)
                 ax.plot([100 * e["lo95"], 100 * e["hi95"]], [y, y], color=t["ink"], linewidth=1.6, solid_capstyle="butt")
                 ax.text(-2, y, label, ha="right", va="center", color=t["ink"])
-                ax.text(93, y, f"{100 * e['estimate']:.0f}% right", ha="left", va="center", color=t["ink"], fontweight="bold")
+                ax.text(102.5, y, f"{100 * e['estimate']:.0f}% right", ha="left", va="center", color=t["ink"], fontweight="bold")
             ax.plot([50, 50], [-0.55, 2.45], color=t["ink"], linewidth=1.2, linestyle=(0, (4, 3)))
-            ax.text(50, 2.52, "coin flip: 50%", ha="center", va="top", color=t["muted"], fontsize=11.5)
-            ax.set(xlim=(0, 108), ylim=(2.95, -0.6))
+            for x, label, side in ((0, "0%", "left"), (50, "50% (coin flip)", "center"), (100, "100%", "right")):
+                ax.text(x, 2.52, label, ha=side, va="top", color=t["muted"], fontsize=11.5)
+            ax.set(xlim=(0, 118), ylim=(2.95, -0.6))
             ax.axis("off")
             fig.savefig(ROOT / "docs" / f"result-{name}.png", dpi=200, transparent=True)
             plt.close(fig)
