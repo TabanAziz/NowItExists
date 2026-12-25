@@ -1,7 +1,8 @@
 % written by src/10_paper.py
-\begin{tabular}{lrrrr}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-Assumptions & H1 & H2 difference & H2 equivalence & H3 equivalence \\
+&& \multicolumn{2}{c}{H2} & H3 \\ \cmidrule{3-4}\cmidrule{5-5}
+Assumptions & H1 & Difference & Equivalence & Equivalence \\
 \midrule
 Base case, no gap & 100\% & 1\% & 99\% & 77\% \\
 True gap 10 points & 100\% & 98\% & 3\% & 75\% \\
@@ -24,4 +25,4 @@ Spread 1.5 times & 100\% & 2\% & 99\% & 83\% \\
 600 comparisons & 100\% & 2\% & 32\% & 6\% \\
 600 comparisons, gap 10 & 100\% & 53\% & 3\% & 5\% \\
 \bottomrule
-\end{tabular}
+\end{tabular*}

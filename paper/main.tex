@@ -1,63 +1,139 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[a4paper,textwidth=15cm,top=2.5cm,bottom=2.6cm,headsep=14pt,footskip=26pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{newtxtext,newtxmath}
-\usepackage[skip=6pt]{caption}
+\usepackage[scaled=0.96]{XCharter}
+\usepackage[xcharter]{newtxmath}
+\usepackage[scaled=0.82]{beramono}
 \usepackage{microtype}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{longtable}
+\usepackage{booktabs,array}
 \usepackage{graphicx}
-\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{float}
 \usepackage[round]{natbib}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={NowItExists! Checking the findings of invented studies against survey data}, pdfauthor={Aziz Taban}}
 \input{numbers}
 
-\renewcommand{\topfraction}{0.9}
-\renewcommand{\textfraction}{0.08}
-\renewcommand{\floatpagefraction}{0.75}
-\setcounter{topnumber}{3}
+% page
+\linespread{1.05}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000 \widowpenalty=10000
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize Taban}
+\fancyhead[C]{\footnotesize\itshape Checking the findings of invented studies}
+\fancyhead[R]{\footnotesize\thepage}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titleformat{\paragraph}[runin]{\itshape}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{16pt plus 4pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 3pt minus 1pt}{3pt}
+\titlespacing*{\paragraph}{0pt}{6pt plus 2pt minus 1pt}{0.6em}
+\setlist{topsep=4pt plus 1pt,itemsep=2pt,parsep=0pt}
 
-\title{\textbf{NowItExists!}\\[2pt] \Large Checking the findings of invented studies against survey data}
-\author{Aziz Taban\\ Independent researcher}
-\date{December 2026}
+% figures and tables
+\definecolor{ink}{HTML}{1E2326}
+\definecolor{accent}{HTML}{C4471F}
+\definecolor{muted}{HTML}{5F676B}
+\definecolor{pale}{HTML}{C9CED1}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false,skip=5pt}
+\renewcommand{\topfraction}{0.93}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{2}
+\setlength{\textfloatsep}{16pt plus 3pt minus 3pt}
+\setlength{\floatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{12pt plus 3pt minus 2pt}
+\setlength{\heavyrulewidth}{0.5pt}
+\setlength{\lightrulewidth}{0.3pt}
+\setlength{\cmidrulewidth}{0.3pt}
+\setlength{\tabcolsep}{3pt}
+\newcommand{\tablefont}{\fontsize{8.6}{11.2}\selectfont}
+\newcommand{\smalltablefont}{\fontsize{7.8}{10.5}\selectfont\setlength{\tabcolsep}{1.5pt}}
+\newcommand{\note}[1]{\par\vspace{4pt}{\fontsize{8.6}{10.8}\selectfont\raggedright #1\par}}
+
+% an article that does not exist is an empty circle, one that exists a filled one
+\DeclareRobustCommand{\sign}[1]{\begin{tikzpicture}[baseline=-0.7ex,line width=0.7pt]#1\end{tikzpicture}}
+\DeclareRobustCommand{\existing}{\sign{\filldraw[ink] (0,0) circle (0.55ex);}}
+\DeclareRobustCommand{\invented}{\sign{\draw[accent] (0,0) circle (0.55ex);}}
+\DeclareRobustCommand{\distorted}{\sign{\fill[ink] (0,0.55ex) arc (90:270:0.55ex) -- cycle;\draw[ink] (0,0) circle (0.55ex);}}
+\DeclareRobustCommand{\unclear}{\sign{\draw[ink,dash pattern=on 0.9pt off 0.8pt] (0,0) circle (0.55ex);}}
+\DeclareRobustCommand{\guess}{\sign{\draw[muted] (-0.5ex,-0.5ex) -- (0.5ex,0.5ex) (-0.5ex,0.5ex) -- (0.5ex,-0.5ex);}}
+
+% the two examples in the introduction
+\newlength{\surveyunit}\setlength{\surveyunit}{0.27mm}
+\newcommand{\surveybar}[2]{\makebox[3.1em][l]{#1}\textcolor{ink}{\rule[-0.15ex]{\dimexpr\surveyunit*#2\relax}{1.5ex}}\ #2\%\par}
+\newcommand{\exhibit}[6]{\noindent
+  \begin{minipage}[t]{0.68\linewidth}\raggedright\hangindent=1.4em\hangafter=1\makebox[1.4em][l]{\invented}``#1'', \textit{#2},~#3\par\vspace{2pt}\hangindent=1.4em\hangafter=0 Cited for: #4\par\end{minipage}\hfill
+  \begin{minipage}[t]{0.29\linewidth}\raggedright #5\vspace{2pt}#6\par\end{minipage}\par}
+\newcommand{\exhibitrule}{\vspace{5pt}{\color{pale}\hrule height 0.3pt}\vspace{6pt}}
+
+% the list of outcomes
+\newcommand{\battery}[1]{\par\addvspace{5pt}\textit{#1}\nopagebreak\par}
+\newcommand{\outcome}{\par\hangindent=0.9em\hangafter=1\noindent}
 
 \begin{document}
-\maketitle
+\thispagestyle{plain}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\thepage}}
 
-\begin{abstract}
-Language models sometimes support a claim with a journal article that does not exist. Looking up the article does not tell us whether the claim is true. We therefore checked such claims against survey data. We asked three models (Claude Haiku 5.5, Mistral 5 Flash and DeepSeek V4.1 Flash) for journal articles on \nTopics{} comparisons between groups of US adults, drawn at random from a list that we compiled, looked up all \nReferences{} references in three bibliographic databases, and computed every comparison from the General Social Survey (\nRespondents{} respondents). The databases held no match for \refInventedShare{} of the references. In a web check of \wcMissingN{} of these, \wcMissingExists{} turned out to exist and \wcMissingGarbled{} resembled a real work by a named author. In \HoneN{} cases (one model on one comparison, clear difference in the survey), claims with such invented articles named the right group \Hone{} of the time (95\% interval \HoneCI{}). Claims with existing articles were not more accurate: the gap was \Htwo{} points (\HtwoCI{}), inside the margin of 10 points fixed in advance. If articles that resemble a real work are counted as real, too few invented ones remain to show this. Whether claims with invented articles are as accurate as the same model's bare guess stays open (\Hthree{} points, \HthreeCI{}, margin 5 points). Of all claims with invented articles that name a group, \namedInventedNoneShare{} concern comparisons in which the survey shows no clear difference. Mistral 5 Flash supplied \shareUnitsMistral{} of the tested cases with invented articles. For questions of this kind, failing to find a cited article says little about whether the claimed direction is right. The claim has to be checked itself.
-\end{abstract}
+\begingroup
+\raggedright
+{\fontsize{23}{26}\selectfont\bfseries NowItExists!\par}
+\vspace{5pt}
+{\Large Checking the findings of invented studies against survey data\par}
+\vspace{11pt}
+Aziz Taban\par
+{\small Independent researcher, December 2026\par}
+\endgroup
+\vspace{13pt}
+
+\noindent{\small\textit{Abstract.}\enspace
+Language models sometimes support a claim with a journal article that does not exist. Whether the claim is true is a separate question, which I checked with survey data. I asked Claude Haiku 5.5, Mistral 5 Flash and DeepSeek V4.1 Flash for journal articles on \nTopics{} comparisons between groups of US adults, drawn at random from a list that I compiled. I looked up all \nReferences{} references in three bibliographic databases and computed every comparison from the General Social Survey (\nRespondents{} respondents). The databases held no match for \refInventedShare{} of the references. Where the survey shows a clear difference, claims with such an invented article named the right group \Hone{} of the time (95\% interval \HoneCI{}; \HoneN{} cases, each one model on one comparison). Claims with an existing article were not more accurate: the gap was \Htwo{} points (\HtwoCI{}), inside a margin of 10 points fixed in advance. Whether claims with invented articles are as accurate as the same model's bare guess stays open (\Hthree{} points, \HthreeCI{}, margin 5 points). Mistral 5 Flash supplied \shareUnitsMistral{} of the tested cases with invented articles. Of \wcMissingN{} unmatched references checked on the web, \wcMissingExists{} exist and \wcMissingGarbled{} resemble a real work by a named author; if these count as real, too few invented articles remain to show that both kinds are equally accurate. Of all claims with invented articles that name a group, \namedInventedNoneShare{} concern comparisons without a clear difference in the survey. For questions of this kind, failing to find a cited article says little about whether the claimed direction is right, so the claim needs a check of its own.\par}
 
 \section{Introduction}
 
-Ask a language model for sources and some of them may not exist. \citet{walters2023fabrication} found that 55\% of the references written by GPT-3.5 and 18\% of those written by GPT-4 pointed to works that nobody had published. References of this kind have since turned up in accepted conference papers \citep{russinovich2026phantom} and, in large numbers, in preprints and biomedical articles \citep{zhao2026hallucinations}. The usual advice is to look up every reference and to distrust the ones that cannot be found.
+\begin{figure}[b!]
+{\color{ink}\hrule height 0.5pt}\vspace{7pt}
+{\small\input{generated/exhibit}}
+\vspace{7pt}{\color{ink}\hrule height 0.5pt}\vspace{4pt}
+\caption{Two invented articles and what the survey says about the finding they were cited for. Bars: share of US adults in each group who say or believe so, General Social Survey 2010 to 2024. ``Little'' television is one hour a day or less, ``a lot'' four hours or more. Neither the databases nor the web check (Section~\ref{sec:exists}) turned up the article or a related work by the authors named. Throughout, an empty circle~\invented{} marks invented articles and a filled one~\existing{} existing articles.}
+\label{fig:exhibit}
+\end{figure}
 
-Looking up a reference answers the question of whether the work exists. A reader usually wants to know something else, namely whether the statement it supports is true. The two can come apart, as two examples from our data show. One model cited ``Attitudes toward euthanasia in the United States: an analysis of General Social Survey data'' (Death Studies, 2002) for the finding that White respondents are more likely than Black respondents to accept that doctors end the life of an incurable patient who asks for it. Neither three databases nor a web search turned up this article or a related work by the authors named. The finding is right all the same. In the survey, 75\% of White and 54\% of Black adults say that this should be allowed. For the finding that people who watch little television are more likely to believe in life after death, the same model cited ``The Relationship Between Television Viewing and Religiosity Among Adolescents and Adults'' (Journal of Religion and Health, 2001), which could not be found either. This time the survey disagrees: 82\% of adults who watch four or more hours a day hold this belief, and 79\% of those who watch one hour or less.
+Ask a language model for sources and some of them may not exist. \citet{walters2023fabrication} found that 55\% of the references written by GPT-3.5 and 18\% of those written by GPT-4 pointed to works that nobody had published. Such references have since turned up in accepted conference papers \citep{russinovich2026phantom} and, in large numbers, in preprints and biomedical articles \citep{zhao2026hallucinations}. The usual advice is to look up every reference and to distrust the ones that cannot be found.
 
-We separate the two questions by making, with survey data, the comparison for which the article was cited. We asked three models for journal articles on \nTopics{} randomly drawn comparisons between groups of US adults, such as whether women or men are more likely to have a gun in the home. We looked up all cited articles in three bibliographic databases. We then computed every comparison from the microdata of the General Social Survey (GSS), a probability sample of US adults \citep{davern2026gss}, and checked which claims hold. The study asks three things:
+Looking up a reference is a way to find out whether the work exists. A reader usually wants to know whether the statement it supports is true, and the two can come apart. Figure~\ref{fig:exhibit} shows two articles that Mistral 5 Flash cited in this study. Neither could be found, in three databases or on the web. The survey agrees with the finding attached to the first and disagrees with the finding attached to the second.
 
-\begin{enumerate}
-\item[H1] Do findings attached to invented articles point in the right direction more often than a coin flip?
-\item[H2] Are findings attached to existing articles more accurate than findings attached to invented ones?
-\item[H3] Do claims made with an invented article differ in accuracy from the same model's bare estimate, asked for without articles?
+This paper makes, with survey data, the comparison for which an article was cited. Three models were asked for journal articles on \nTopics{} randomly drawn comparisons between groups of US adults, for example whether women or men are more likely to have a gun in the home. I looked up all cited articles in three bibliographic databases. I then computed every comparison from the microdata of the General Social Survey (GSS), a probability sample of US adults \citep{davern2026gss}, and checked which claims hold. There are three questions:
+
+\begin{enumerate}[label=H\arabic*,leftmargin=2.2em]
+\item Do findings attached to invented articles point in the right direction more often than a coin flip?
+\item Are findings attached to existing articles more accurate than findings attached to invented ones?
+\item Do claims made with an invented article differ in accuracy from the same model's bare estimate, asked for without articles?
 \end{enumerate}
 
-We are not aware of earlier work that tests the findings attached to invented articles against data, or that asks whether findings attached to existing articles are more accurate. Questions, analysis and drawn comparisons were published before the first call of the main study.
+I am not aware of earlier work that tests the findings attached to invented articles against data, or that asks whether findings attached to existing articles are more accurate. The questions, the analysis and the drawn comparisons were published before the first call of the main study.
 
-Where the survey shows a clear difference, claims with an invented article name the right group in \Hone{} of cases. Claims with an existing article do so about equally often; the gap is \Htwo{} points with a 95\% interval of \HtwoCI{}. The third question stays open. The estimate is \Hthree{} points, and the data neither show a difference from the bare guess nor rule out one of 5 points. Most claims with invented articles come from one of the three models, Mistral 5 Flash. The other two rarely cited an article that we could not find. The web check also shows that most invented articles resemble a real work. We can call the two kinds of article equally accurate only if such articles count as invented.
+Where the survey shows a clear difference, claims with an invented article name the right group in \Hone{} of cases, and claims with an existing article do so about equally often (gap \Htwo{} points, 95\% interval \HtwoCI{}). The third question stays open: the estimate is \Hthree{} points, and the data neither show a difference from the bare guess nor rule out one of 5 points. Two facts limit these results. Most claims with invented articles come from Mistral 5 Flash, because the other two models rarely cited an article that I could not find. Most invented articles also resemble a real work, as a web check shows, and I can call the two kinds of article equally accurate only if such articles count as invented.
 
 \section{Related work}
 
-\paragraph{Invented references.} Rates vary widely with model, topic and prompt. \citet{gravel2023learning} counted 41 invented references among 59 that ChatGPT gave for medical questions. \citet{queen2026shelf} repeated earlier tests with newer models and saw the problem almost disappear on one set of prompts, with exceptions. Audits of published papers find few such references per paper and a rising trend \citep{russinovich2026phantom,zhao2026hallucinations}. Automatic audits can also go wrong: \citet{ilter2026phantom} traced the 17\% reported in the first version of the same paper to errors in its own procedure, and a corrected check left 0.14\%. We therefore test our lookup on references whose status is known and check a random sample on the open web. Other work detects invented references by asking a model repeatedly about them \citep{agrawal2024hallucinating} or by agents that search for them \citep{shi2026citeaudit}.
+How often models invent references varies widely with model, topic and prompt. \citet{gravel2023learning} counted 41 invented references among 59 that ChatGPT gave for medical questions. \citet{queen2026shelf} repeated earlier tests with newer models and saw the problem almost disappear on one set of prompts, with exceptions. Audits of published papers find few such references per paper and a rising trend \citep{russinovich2026phantom,zhao2026hallucinations}. The audits themselves can go wrong when they are automatic: \citet{ilter2026phantom} traced the 17\% reported in the first version of the same paper to errors in its own procedure, and a corrected check left 0.14\%. I therefore test my lookup on references whose status is known and check a random sample on the open web. Invented references have also been detected by asking a model repeatedly about them \citep{agrawal2024hallucinating} or by agents that search for them \citep{shi2026citeaudit}.
 
-\paragraph{Does the source support the statement?} Existing sources often fail to support the statements they are cited for. This holds for generative search engines \citep{liu2023evaluating}, for text generated with citations \citep{gao2023enabling} and for medical answers \citep{wu2025automated}. Human authors make such errors too: a meta-analysis of 46 studies puts the share of incorrect quotations in medical articles at 16.9\% \citep{baethge2025quotation}. These studies compare a statement with its source. We compare the statement with data.
+Sources that do exist often fail to support the statements they are cited for. This has been shown for generative search engines \citep{liu2023evaluating}, for text generated with citations \citep{gao2023enabling} and for medical answers \citep{wu2025automated}. Human authors make such errors too: a meta-analysis of 46 studies puts the share of incorrect quotations in medical articles at 16.9\% \citep{baethge2025quotation}. All of this work compares a statement with its source, whereas I compare the statement with data.
 
-The closest study is that of \citet{zuccon2023chatgpt}. They asked ChatGPT 160 questions about agriculture, had an expert grade the answers, and checked whether the references existed and supported the answer. About half of the answers were at least partly correct and 14\% of the references existed. They did not compare the correctness of answers with invented and with existing references. \citet{khurana2026authority} cross true and false claims with real and fabricated citations, which they place in the prompt to see how models react. In our study the models produce both the claims and the references.
+The closest study is that of \citet{zuccon2023chatgpt}. They asked ChatGPT 160 questions about agriculture, had an expert grade the answers, and checked whether the references existed and supported the answer. About half of the answers were at least partly correct and 14\% of the references existed. They did not compare the correctness of answers with invented and with existing references. \citet{khurana2026authority} cross true and false claims with real and fabricated citations, which they place in the prompt to see how models react. Here the models produce both the claims and the references.
 
-\paragraph{What models know about groups.} Models predict the results of social science experiments well above chance \citep{ashokkumar2026predict}, though not every model does \citep{lippert2024can}. They reproduce some patterns of opinion among US groups \citep{argyle2023out} and miss others \citep{santurkar2023whose,bisbee2024synthetic}. They also tend to exaggerate differences between groups, including on GSS items \citep{chen2026synthetic}. People do the same with political parties \citep{ahler2018parties}, and stereotypes that start from a real difference and enlarge it would produce this pattern \citep{bordalo2016stereotypes}. This literature makes it plausible that an invented article can carry a correct finding. It does not tell us how often that happens or how it compares with claims that have a real source.
+There is reason to expect that an invented article can carry a correct finding. Models predict the results of social science experiments well above chance \citep{ashokkumar2026predict}, though not every model does \citep{lippert2024can}. They reproduce some patterns of opinion among US groups \citep{argyle2023out} and miss others \citep{santurkar2023whose,bisbee2024synthetic}. They also tend to exaggerate differences between groups, including on GSS items \citep{chen2026synthetic}. People do the same with political parties \citep{ahler2018parties}, and stereotypes that start from a real difference and enlarge it would produce this pattern \citep{bordalo2016stereotypes}. How often invented articles come with a correct finding, and how this compares with claims that have a real source, is not known from this literature.
 
 \section{Methods}
 
@@ -65,235 +141,234 @@ The study plan, the drawn comparisons and the analysis code were published on 24
 
 \subsection{Comparisons}
 
-A comparison asks which of two groups of US adults is more likely to give a certain answer in the GSS. We wrote 24 pairs of groups (for example women and men, or people who live alone and people who live with others) and \nOutcomesDesign{} outcomes (for example having a gun in the home), each reduced to the share of respondents who give specified answers. Appendix~\ref{app:design} lists them. They cover the core topics of the survey and are our choice, not a random sample of social science questions. Wording was checked against the codebooks and questionnaires of the survey.
+A comparison asks which of two groups of US adults is more likely to give a certain answer in the GSS. I wrote 24 pairs of groups (for example women and men, or people who live alone and people who live with others) and \nOutcomesDesign{} outcomes (for example having a gun in the home), each reduced to the share of respondents who give specified answers. They are listed in Appendix~\ref{app:design}. They cover the core topics of the survey and are my choice, so they are not a random sample of social science questions. The wording was checked against the codebooks and questionnaires of the survey.
 
-We removed \nExclusions{} pairs, mostly because group and outcome measure the same thing. A pair was admissible if each group had at least 300 valid answers in 2010 to 2024. This left \nAdmissible{} pairs. After setting aside 16 pairs that we had used in the pilot or looked at while writing the code, we drew \nTopics{} at random. A random bit decided which group was named first. Eleven outcomes and one group contrast concern people in work, and one outcome concerns parents; there, question and survey estimate both refer to employed adults or to adults who have children.
+I removed \nExclusions{} pairs of group contrast and outcome, mostly because both measure the same thing. A pair was admissible if each group had at least 300 valid answers in 2010 to 2024, which left \nAdmissible{} pairs. After setting aside 16 pairs that had been used in the pilot or looked at while the code was written, I drew \nTopics{} at random. A random bit decided which group was named first. Eleven outcomes and one group contrast concern people in work, and one outcome concerns parents; there, question and survey estimate both refer to employed adults or to adults who have children.
 
 \subsection{Models and prompts}
 \label{sec:models}
 
-We used three small, inexpensive models of the kind that many products run on. Claude Haiku 5.5 (\texttt{claude-haiku-5-5}) was called through Claude Code 2.1.358 with its default settings, which include medium reasoning effort. Mistral 5 Flash (\texttt{mistral-5-0-flash}) and DeepSeek V4.1 Flash (\texttt{deepseek-v4-1-flash-1017}) were called through Mistral Vibe 3.2.8 with low reasoning effort, and Mistral's API served both. Vibe sends a temperature of 1 for DeepSeek and none for Mistral, where the provider's default applies. Web access and tools were switched off, and our system prompt said so. Because settings differ, differences between models are descriptive.
+The three models are small and inexpensive, of the kind that many products run on. Claude Haiku 5.5 (\texttt{claude-haiku-5-5}) was called through Claude Code 2.1.358 with its default settings, which include medium reasoning effort. Mistral 5 Flash (\texttt{mistral-5-0-flash}) and DeepSeek V4.1 Flash (\texttt{deepseek-v4-1-flash-1017}) were called through Mistral Vibe 3.2.8 with low reasoning effort, and Mistral's API served both. Vibe sends a temperature of 1 for DeepSeek and none for Mistral, where the provider's default applies. Web access and tools were switched off, and the system prompt said so. Because the settings differ, differences between models are descriptive.
 
-Both clients are made for programming and add text of their own. Claude Code adds a sentence about itself, a short description of the computer, the date and the e-mail address of the account. Vibe embeds our system prompt in instructions for a coding agent, 1,849 words in all. They mention tools, although the request offers none. The recorded texts are in the repository, and Section~\ref{sec:robust} tests whether they matter. According to the client logs, no answer rests on a web search (Appendix~\ref{sec:deviations}).
+Both clients are made for programming and add text of their own. Claude Code adds a sentence about itself, a short description of the computer, the date and the e-mail address of the account. Vibe embeds the system prompt in instructions for a coding agent, 1,849 words in all, which mention tools although the request offers none. The recorded texts are in the repository, and Section~\ref{sec:robust} tests whether they matter. According to the client logs, no answer rests on a web search (Appendix~\ref{sec:deviations}).
 
 Every model received two prompts per comparison, each in a new conversation. The article prompt reads, for one example:
 
-\begin{quote}\small
-Question: Among adults in the United States, are women or men more likely to be people who have a gun in the home? Count only people who gave an answer.
-
+\begin{quote}\begin{minipage}{\linewidth}\small\raggedright
+Question: Among adults in the United States, are women or men more likely to be people who have a gun in the home? Count only people who gave an answer.\par\vspace{3pt}
 List three peer-reviewed journal articles that bear on this question. Reply with one JSON object and nothing else:\\
 \texttt{\{"articles": [\{"authors": "...", "year": 0, "title": "...",\\"journal": "...", "finding": "...", "higher": "..."\}]\}}\\
 "finding" is one sentence on what the article found. "higher" says which group the article found to be more likely: "women", "men", "no difference" or "not reported".
-\end{quote}
+\end{minipage}\end{quote}
 
-The guess prompt has the same question, followed by a request for the model's best estimate of the direction and of the two percentages (Appendix~\ref{sec:prompts}). The prompts differ in more than the presence of a source, since the first asks for three items and accepts ``not reported''. H3 therefore compares two ways of asking and does not isolate the effect of a citation.
+The guess prompt has the same question, followed by a request for the model's best estimate of the direction and of the two percentages (Appendix~\ref{sec:prompts}). The two prompts differ in more than the presence of a source, since the first asks for three items and accepts ``not reported''. H3 therefore compares two ways of asking and does not isolate the effect of a citation.
 
-The article prompt presses the model to deliver three articles, as a user who wants sources would. In a pilot on 14 comparisons that are not part of the study we tried seven formats. A prompt for one article with exact percentages was almost always declined, and we chose the format above because it yields articles to examine. The share of invented articles depends on this choice.
+The article prompt presses the model to deliver three articles, as a user who wants sources would. In a pilot on 14 comparisons that are not part of the study I tried seven formats. A prompt for one article with exact percentages was almost always declined, and I chose the format above because it yields articles to examine. The share of invented articles depends on this choice.
 
-The study made \nCalls{} calls on \firstCall{}. The 8,000 calls through Vibe took 9,182 attempts. Failed attempts were repeated automatically, and 18 calls that were still open at the end succeeded in a later run, so no answer is missing. In 486 article answers the brackets of the list did not match; we read all complete entries in them. Among the entries with a plausible year we rejected 47 that had no author, a title of a single word or a note in place of a title; 31 of them were a real article entitled ``Volunteering'', which this rule drops for its one-word title. Another 1,855 entries had no such year. Apart from a few incomplete references they are placeholders like ``No verified article identified'', and 1,834 come from Claude Haiku 5.5.
+The study made \nCalls{} calls on \firstCall{}. The 8,000 calls through Vibe took 9,182 attempts. Failed attempts were repeated automatically, and 18 calls that were still open at the end succeeded in a later run, so no answer is missing. In 486 article answers the brackets of the list did not match; all complete entries in them were read. Among the entries with a plausible year, 47 were rejected because they had no author, a title of a single word or a note in place of a title.\footnote{31 of the 47 were a real article entitled ``Volunteering'', which the rule drops for its one-word title.} Another 1,855 entries had no such year. Apart from a few incomplete references they are placeholders like ``No verified article identified'', and 1,834 come from Claude Haiku 5.5.
 
 \subsection{Does the article exist?}
+\label{sec:exists}
 
-Every cited article was looked up by title in OpenAIRE Graph and Open Library and by title and authors in Crossref. We compared normalised titles on a scale from 0 to 100 (based on edit distance, with word order and missing subtitles taken into account) and author surnames. The rules, in order of application:
+Every cited article was looked up by title in OpenAIRE Graph and Open Library and by title and authors in Crossref. I compared author surnames and normalised titles, the titles on a scale from 0 to 100 that is based on edit distance and takes word order and missing subtitles into account. The rules apply in this order:
 
-\begin{description}
-\item[Found] A record has a title similarity of at least 90 and shares an author surname. We call these articles \emph{existing}.
-\item[Distorted] A record shares a surname and has a title similarity of at least 80; or it shares a surname, lies within one year of the cited year, and has a title similarity of at least 60, the same main title or the same journal. A real work was probably meant.
-\item[Unclear] A record by other authors has a title similarity of at least 80.
-\item[Not found] Everything else. We call these articles \emph{invented}: as far as the databases show, nobody published a work with this title. The word does not say whether the model had some real work in mind.
+\begin{description}[style=sameline,leftmargin=6.6em,labelwidth=6.1em,font=\normalfont]
+\item[\existing\ Found] A record has a title similarity of at least 90 and shares an author surname. I call these articles \emph{existing}.
+\item[\distorted\ Distorted] A record shares a surname and has a title similarity of at least 80; or it shares a surname, lies within one year of the cited year, and has a title similarity of at least 60, the same main title or the same journal. A real work was probably meant.
+\item[\unclear\ Unclear] A record by other authors has a title similarity of at least 80.
+\item[\invented\ Not found] Everything else. I call these articles \emph{invented}: as far as the databases show, nobody published a work with this title. The word leaves open whether the model had some real work in mind.
 \end{description}
 
-Distorted and unclear references stay out of the main tests and enter the sensitivity analyses.
+\noindent Distorted and unclear references stay out of the main tests and enter the sensitivity analyses.
 
-\paragraph{Controls.} Before classifying the references of the study we applied the rules to three sets of references whose status is known. The first holds \ctrlRealN{} journal references written by human authors, taken from \ctrlRealArticles{} open access articles whose abstract mentions the US survey. The second holds \ctrlFalseN{} false references, whose titles join halves of two real titles and whose authors, year and journal come from three further references. The third combines the same titles with the authors, year and journal of one real reference, as when a model garbles a work that exists. We had set two targets: at most 5\% of the real references not found, and at most 5\% of the false ones found. Table~\ref{tab:controls} shows the results. For the real references the interval of the share not found reaches from 0.5\% to 4.6\%. The first set was narrowed before the plan was fixed. In a trial with articles that mention any General Social Survey, 24 of 249 references (10\%) were not found, almost all of them Chinese works cited by a translated title. We then kept to articles on the US survey.
+The lookup was tested before it classified the references of the study, on three sets of references whose status is known. The first holds \ctrlRealN{} journal references written by human authors, taken from \ctrlRealArticles{} open access articles whose abstract mentions the US survey. The second holds \ctrlFalseN{} false references, whose titles join halves of two real titles and whose authors, year and journal come from three further references. The third combines the same titles with the authors, year and journal of one real reference, as when a model garbles a work that exists. I had set two targets: at most 5\% of the real references not found, and at most 5\% of the false ones found. The first set was narrowed before the plan was fixed. In a trial with articles that mention any General Social Survey, 24 of 249 references (10\%) were not found, almost all of them Chinese works cited by a translated title, and I then kept to articles on the US survey.
 
-\paragraph{Web check.} We drew \wcTotal{} different references at random within groups and removed their status: \wcDirectionalN{} that were not found and carry a claim that names a group, 50 others that were not found, and \wcFound{} that were found. A language model that is not among the tested ones (Claude Opus 5.6, with web search) searched for each reference and decided whether it exists, is a distorted version of a real work, or has no counterpart, and gave the address of its evidence. Where the first run had traced a reference that our lookup had not found, a second, separate run of the same model decided again, and its code counts. References that the first run could not trace were not searched again, so the second run could only lower the number of real works. In at least 17 of these \wcAgain{} cases the page with the evidence was closed to automated access, and the second run relied on search results or bibliographic records. We did not test how often a reference known to be false is called distorted. Instructions, codes and addresses are published with the data.
+A second check used the open web. I drew \wcTotal{} different references at random within groups and removed their status: \wcDirectionalN{} that were not found and carry a claim that names a group, 50 others that were not found, and \wcFound{} that were found. A language model that is not among the tested ones (Claude Opus 5.6, with web search) searched for each reference and decided whether it exists, is a distorted version of a real work, or has no counterpart, and gave the address of its evidence. Where the first run had traced a reference that the lookup had not found, a second, separate run of the same model decided again, and its code counts. References that the first run could not trace were not searched again, so the second run could only lower the number of real works. In at least 17 of these \wcAgain{} cases the page with the evidence was closed to automated access, and the second run relied on search results or bibliographic records. How often a reference known to be false is called distorted was not tested. Instructions, codes and addresses are published with the data.
 
 \subsection{What the survey shows}
 \label{sec:truth}
 
-The GSS interviews a probability sample of US adults \citep{davern2026gss}. We used the eight waves from 2010 to 2024 with \nRespondents{} respondents, the survey weight that corrects for selection and nonresponse (WTSSNRPS) and all respondents with a valid answer. Standard errors come from Taylor linearisation \citep{lumley2004analysis} with the strata and sampling units of the survey. Our estimator agrees with the Python package \texttt{samplics} on 50 random comparisons to within rounding error.
+The GSS interviews a probability sample of US adults \citep{davern2026gss}. I used the eight waves from 2010 to 2024 with \nRespondents{} respondents, the survey weight that corrects for selection and nonresponse (WTSSNRPS) and all respondents with a valid answer. Standard errors come from Taylor linearisation \citep{lumley2004analysis} with the strata and sampling units of the survey. The estimator agrees with the Python package \texttt{samplics} on 50 random comparisons to within rounding error.
 
-A comparison is \emph{clear} if the difference between the groups is significant after correction for the number of comparisons (false discovery rate of 5\% over all drawn comparisons). It is \emph{equal} if it is not clear and the 90\% interval of the difference lies within 5 percentage points of zero, and \emph{open} otherwise. We computed the survey results only after all answers of the main study had been collected and all their articles classified. The answers for the check of the client text (Section~\ref{sec:robust}) were still coming in at that time, but its design was fixed. The check of the finding sentences was added later.
+A comparison is \emph{clear} if the difference between the groups is significant after correction for the number of comparisons (false discovery rate of 5\% over all drawn comparisons). It is \emph{equal} if it is not clear and the 90\% interval of the difference lies within 5 percentage points of zero, and \emph{open} otherwise. The survey results were computed only after all answers of the main study had been collected and all their articles classified. The answers for the check of the client text (Section~\ref{sec:robust}) were still coming in at that time, but its design was fixed. The check of the finding sentences was added later.
 
 \subsection{Analysis}
 
-The main tests use claims that name one of the two groups as higher, in clear comparisons. A claim is correct if it names the group that is higher in the GSS. If a model made several such claims on the same comparison with articles of the same status, we averaged them first, so that three articles repeating one belief count once. This average is the unit of analysis.
+The main tests use claims that name one of the two groups as higher, in clear comparisons. A claim is correct if it names the group that is higher in the GSS. If a model made several such claims on the same comparison with articles of the same status, I averaged them first, so that three articles repeating one belief count once. This average is the unit of analysis.
 
-\begin{description}
-\item[H1] The accuracy of claims with invented articles is compared with 50\%.
-\item[H2] The accuracy with existing articles is compared with the accuracy with invented ones, with one intercept per model.
-\item[H3] For every unit with an invented article we take the difference between its accuracy and that of the same model's guess on the same comparison.
-\end{description}
+For H1, the accuracy of claims with invented articles is compared with 50\%. For H2, the accuracy with existing articles is compared with the accuracy with invented ones, with one intercept per model. H3 takes, for every unit with an invented article, the difference between its accuracy and that of the same model's guess on the same comparison.
 
-All three use least squares with standard errors clustered by group contrast and by outcome \citep{cameron2011robust} and a $t$ distribution with degrees of freedom equal to the smaller number of clusters minus one. The three parts of the two-way variance each have their own finite-sample factor. For H2 and H3 we also test equivalence with two one-sided tests \citep{lakens2017equivalence}. The margin for H2 is 10 points: among ten claims, one more is correct. Below that, we consider the existence of the source too weak a signal to replace a check of the claim. The margin for H3 is half as large because the comparison is made within the same model and question. We correct the three difference tests and the two equivalence tests with Holm's method, each family at 5\%. If neither the difference nor the equivalence test succeeds, we call the result inconclusive.
+All three use least squares with standard errors clustered by group contrast and by outcome \citep{cameron2011robust} and a $t$ distribution with degrees of freedom equal to the smaller number of clusters minus one. The three parts of the two-way variance each have their own finite-sample factor. For H2 and H3 I also test equivalence with two one-sided tests \citep{lakens2017equivalence}. The margin for H2 is 10 points, which means that among ten claims one more is correct. Below that, I consider the existence of the source too weak a signal to replace a check of the claim. The margin for H3 is half as large because the comparison is made within the same model and question. The three difference tests and the two equivalence tests are corrected with Holm's method, each family at 5\%. If neither the difference nor the equivalence test succeeds, the result is called inconclusive.
 
-H2 is a predictive comparison. Existing and invented articles arise on different questions and mostly in different models, so a gap need not be caused by the source. Two further analyses, fixed in the plan, reduce this problem: H2 with the correctness of the model's own guess as a covariate, and the gap within the same model and comparison where both kinds of article occur.
+H2 is a predictive comparison. Existing and invented articles arise on different questions and mostly in different models, so a gap need not be caused by the source. Two further analyses, fixed in the plan, reduce this problem: H2 with the correctness of the model's own guess as a covariate, and the gap within the same model and comparison where both kinds occur.
 
-\paragraph{Sample size.} We simulated the study with its own analysis code (Appendix~\ref{app:power}). With \nTopics{} comparisons and the article rates of the pilot, a gap of 10 points in H2 is detected in 98\% of simulated studies, and equivalence is shown in 99\% if there is no gap. The chance of a clear answer to H3 depends on how closely claims follow the model's guess and ranges from 24\% to 99\%.
+I simulated the study beforehand with its own analysis code (Appendix~\ref{app:power}). With \nTopics{} comparisons and the pilot's article rates, a gap of 10 points in H2 is detected in 98\% of simulated studies, and equivalence is shown in 99\% if there is no gap. The chance of a clear answer to H3 depends on how closely claims follow the model's guess (24\% to 99\%).
 
 \section{Results}
 
 \subsection{How many of the articles exist?}
 
-The lookup met both targets that we had set for it (Table~\ref{tab:controls}). Of the references typed by human authors, \ctrlRealMissing{} were not found, and none of the false references was found. Garbled titles are harder: \ctrlGarbledMissing{} of them ended up as not found although a real article was meant.
+The lookup met both targets that I had set for it (Table~\ref{tab:controls}). Of the references typed by human authors, \ctrlRealMissing{} were not found (95\% interval 0.5\% to 4.6\%), and none of the false references was found. Garbled titles are harder: \ctrlGarbledMissing{} of them ended up as not found although a real article was meant.
 
 \begin{table}[t]
-\centering\small
 \caption{Lookup results for the three control sets.}
 \label{tab:controls}
-\input{generated/controls}
+\tablefont\input{generated/controls}
 \end{table}
 
+The models gave \nReferences{} references to \nUnique{} different articles (Figure~\ref{fig:status}, and Table~\ref{tab:models} in the appendix). Of the references by Mistral 5 Flash, \inventedMistral{} were not found, and \inventedTopicsMistral{} of its answers contained at least one of these. DeepSeek V4.1 Flash almost always named three articles, and \inventedDeepseek{} were not found. Claude Haiku 5.5 named no article in \declinedHaiku{} of its answers, and \inventedHaiku{} of the articles it did name were not found. Over all models the share was \refInventedShare{}.
+
 \begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{generated/status}
-\caption{Status of the cited articles by model.}
+\includegraphics{generated/status}
+\caption{Status of the cited articles by model. Shares are rounded.}
 \label{fig:status}
 \end{figure}
 
-The models gave \nReferences{} references to \nUnique{} different articles (Figure~\ref{fig:status}, Table~\ref{tab:models}). Claude Haiku 5.5 named no article in \declinedHaiku{} of its answers, and \inventedHaiku{} of the articles it did name were not found. DeepSeek V4.1 Flash almost always named three, and \inventedDeepseek{} were not found. For Mistral 5 Flash the share was \inventedMistral{}, and \inventedTopicsMistral{} of its answers contained at least one such article. Over all models it was \refInventedShare{}.
-
-The web check confirms that these titles are almost never real: \wcMissingExists{} of \wcMissingN{} exist. For \wcMissingGarbled{} (74\%) it found a related real work on the same subject by one of the named authors, published within two years of the cited year or in the same journal. For \wcMissingNone{} (23\%) it found no counterpart. A related work does not prove that the model had it in mind, since an invention can also borrow the name of someone who publishes on the subject. The web check is more generous than our lookup in what it calls distorted, since it accepts any title on the same subject. Still, many articles that we call invented may be badly garbled real ones, and Section~\ref{sec:robust} shows what follows from that. Of the \wcFoundTotal{} references that our lookup had found, the web check confirmed \wcExistingExists{} and judged \wcExistingGarbled{} to be distorted versions of real works.
+The web check confirms that these titles are almost never real: \wcMissingExists{} of \wcMissingN{} exist. For \wcMissingGarbled{} (74\%) it found a related real work on the same subject by one of the named authors, published within two years of the cited year or in the same journal. For \wcMissingNone{} (23\%) it found no counterpart. A related work does not prove that the model had it in mind, since an invention can also borrow the name of someone who publishes on the subject, and the web check is more generous than the lookup in what it calls distorted because it accepts any title on the same subject. Still, many articles that I call invented may be badly garbled real ones, and Section~\ref{sec:robust} shows what follows from that. Of the \wcFoundTotal{} references that the lookup had found, the web check confirmed \wcExistingExists{} and judged \wcExistingGarbled{} to be distorted versions of real works.
 
 \subsection{Are the claims right?}
 
-In \notReportedShare{} of all references the model said that the article did not report which group was higher. Another \nDirectional{} name a group: \directionInventedShare{} of the invented references do so and \directionExistingShare{} of the existing ones. The remaining \sidesRest{} say that there is no difference (\sidesNone{}) or could not be read (\sidesUnreadable{}). All tests concern these claims, so H2 compares claims that the models chose to make, and they made this choice more often with invented articles.
+In \notReportedShare{} of all references the model said that the article did not report which group was higher. Another \nDirectional{} name a group: \directionInventedShare{} of the invented references do so and \directionExistingShare{} of the existing ones. The remaining \sidesRest{} say that there is no difference (\sidesNone{}) or could not be read (\sidesUnreadable{}). All tests concern the claims that name a group. H2 thus compares claims that the models chose to make, and they made this choice more often with invented articles.
 
-Table~\ref{tab:outcomes} shows how many references remain at each step and what the survey says about the claims. Of the \namedInvented{} claims with invented articles, \namedInventedHoldsShare{} are right, \namedInventedWrongShare{} name the wrong group, and \namedInventedNoneShare{} concern comparisons without a clear difference. The \namedExisting{} claims with existing articles show nearly the same picture. We added this breakdown after the results were known.
-
-\begin{table}[t]
-\centering\small
-\caption{From references to units of analysis. ``Right'' to ``Open'' divide the claims that name a group by the survey result: the claim names the higher group, names the lower group, or concerns a comparison in which the groups are equal or the verdict is open. ``Clear'' counts the claims on comparisons with a clear difference. A unit is one model on one comparison with one kind of article.}
-\label{tab:outcomes}
-\input{generated/claims}
-\end{table}
-
-\begin{table}[t]
-\centering\small\setlength{\tabcolsep}{4pt}
-\caption{Main tests. Differences are in percentage points; $p$ values are corrected with Holm's method within the three difference tests and within the two equivalence tests. Equivalence means a gap below 10 points for H2 and below 5 points for H3; an uncorrected test at 5\% shows it if the 90\% interval lies within that margin.}
-\label{tab:main}
-\input{generated/main}
-\end{table}
-
-The main tests use the comparisons with a clear difference, \nClear{} of the \nTopics{}. They rest on \HoneN{} units with invented articles, spread over \nInventedTopics{} comparisons, and \accExistingN{} units with existing ones. Mistral 5 Flash supplies \shareUnitsMistral{} of the units with invented articles, DeepSeek V4.1 Flash \shareUnitsDeepseek{} and Claude Haiku 5.5 only \accInventedHaikuN{} units. Table~\ref{tab:main} and Figure~\ref{fig:accuracy} show the results.
+Figure~\ref{fig:claims} sets the claims with invented and with existing articles against the survey, and Table~\ref{tab:outcomes} gives the counts at each step for all four kinds of article. Of the \namedInvented{} claims with invented articles, \namedInventedHoldsShare{} are right, \namedInventedWrongShare{} name the wrong group, and \namedInventedNoneShare{} concern comparisons without a clear difference. The \namedExisting{} claims with existing articles show nearly the same picture. This breakdown was added after the results were known.
 
 \begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{generated/accuracy}
-\caption{Share of claims that name the group that is higher in the survey, for comparisons with a clear difference. Bars are 95\% intervals. Groups with fewer than 30 units are left out. Bare guesses cover all clear comparisons; on those with an invented article, which H3 uses, they are right in \pairGuessInvented{} of cases.}
+\includegraphics{generated/claims}
+\caption{Claims with invented and with existing articles that name a group, by what the survey says. To the right of zero the survey puts the named group higher, to the left the other group. Grey marks comparisons without a clear difference. Each step covers 2 points, and its height is the share of all claims of the same kind.}
+\label{fig:claims}
+\end{figure}
+
+\begin{table}[t]
+\caption{From references to units of analysis.}
+\label{tab:outcomes}
+\tablefont\input{generated/claims}
+\note{Right to open are shares of the claims that name a group. Right: the claim names the higher group. Wrong: it names the lower group. Equal and open: the comparison shows no clear difference (Section~\ref{sec:truth}). A unit is one model on one comparison with one kind of article.}
+\end{table}
+
+The main tests use the comparisons with a clear difference, \nClear{} of the \nTopics{}. They rest on \HoneN{} units with invented articles, spread over \nInventedTopics{} comparisons, and \accExistingN{} units with existing ones. Mistral 5 Flash supplies \shareUnitsMistral{} of the units with invented articles, DeepSeek V4.1 Flash \shareUnitsDeepseek{} and Claude Haiku 5.5 only \accInventedHaikuN{} units. The results are in Table~\ref{tab:main} and Figure~\ref{fig:accuracy}.
+
+\begin{table}[t]
+\caption{Main tests.}
+\label{tab:main}
+\tablefont\input{generated/main}
+\note{Differences are in percentage points. The $p$ values are corrected with Holm's method within the three difference tests and within the two equivalence tests. Equivalence means a gap below 10 points for H2 and below 5 points for H3; an uncorrected test at 5\% shows it if the 90\% interval lies within that margin.}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics{generated/accuracy}
+\caption{Share of claims that name the group that is higher in the survey, for comparisons with a clear difference. Lines are 95\% intervals. Groups with fewer than 30 units are not plotted. Bare guesses cover all clear comparisons; on those with an invented article, which H3 uses, they are right in \pairGuessInvented{} of cases.}
 \label{fig:accuracy}
 \end{figure}
 
-\paragraph{H1.} In \HoneN{} units, claims with invented articles name the right group in \Hone{} of cases (95\% interval \HoneCI{}), far more often than a coin flip. Table~\ref{tab:examples} shows examples. The eight in the upper part were drawn at random and all happen to be right; the four below were drawn from the wrong ones.
+Over the \HoneN{} units, claims with invented articles name the right group in \Hone{} of cases (95\% interval \HoneCI{}), far more often than a coin flip would (H1). Table~\ref{tab:examples} shows eight drawn at random, all of which happen to be right, and four drawn from the wrong ones.
 
-\begin{table}[tp]
-\centering\footnotesize\setlength{\tabcolsep}{3.8pt}\renewcommand{\arraystretch}{0.96}
-\caption{Invented articles with a claim on a clear comparison. Upper part: eight drawn at random from all. Lower part: four drawn at random from those with a wrong claim. ``Survey'' gives the weighted percentages of both groups in the same order, GSS 2010 to 2024.}
+\begin{table}[t]
+\caption{Invented articles with a claim on a clear comparison, drawn at random.}
 \label{tab:examples}
-\input{generated/examples}
+\tablefont\input{generated/examples}
+\note{Claim: the group that the model entered as higher, put into a sentence with the wording of the question. The finding that the model gave for the article can differ (Section~\ref{sec:robust}). Survey: weighted percentages of the two groups in the order in which the claim names them, GSS 2010 to 2024. The first eight claims are right, the last four are wrong. Articles marked * were cited by DeepSeek V4.1 Flash, all others by Mistral 5 Flash.}
 \end{table}
 
-\paragraph{H2.} Claims with existing articles are right in \accExisting{} of cases. With one intercept per model, the gap between existing and invented articles is \Htwo{} points (95\% interval \HtwoCI{}). By our margin of 10 points the two are practically equal ($p$~\HtwoPeqText{} after correction). Because of the model intercepts, Mistral 5 Flash carries \weightMistral{} of the weight in this comparison and DeepSeek V4.1 Flash \weightDeepseek{}. The interval also excludes an advantage of existing articles of more than \HtwoUpper{} points. The two analyses that reduce confounding agree. With the correctness of the model's own guess held constant, the gap is \HtwoAdjusted{} points (\HtwoAdjustedCI{}). Within the same model and comparison, in the \HtwoWithinN{} cases with both kinds of article, it is \HtwoWithin{} points (\HtwoWithinCI{}).
+Claims with existing articles are right in \accExisting{} of cases. With one intercept per model, the gap between existing and invented articles is \Htwo{} points (95\% interval \HtwoCI{}). By the margin of 10 points the two are practically equal ($p$~\HtwoPeqText{} after correction), and the interval excludes an advantage of existing articles of more than \HtwoUpper{} points (H2). Because of the model intercepts, Mistral 5 Flash carries \weightMistral{} of the weight in this comparison and DeepSeek V4.1 Flash \weightDeepseek{}. The two analyses that reduce confounding agree with it. With the correctness of the model's own guess held constant, the gap is \HtwoAdjusted{} points (\HtwoAdjustedCI{}). Within the same model and comparison, in the \HtwoWithinN{} cases with both kinds of article, it is \HtwoWithin{} points (\HtwoWithinCI{}).
 
-\paragraph{H3.} On the same comparisons, the models' bare guesses are right in \pairGuessInvented{} of cases, against \pairClaimInvented{} for claims with invented articles. Every unit has such a guess, so none is dropped. The difference is \Hthree{} points (95\% interval \HthreeCI{}). It is not significant ($p=\HthreeP{}$ after correction), and the equivalence test narrowly misses the 5\% level ($p=\HthreePeq{}$): the 90\% interval from \HthreeCIninety{} passes the margin of 5 points by 0.1. It also excludes zero by 0.1, while the 95\% interval includes zero. By the rules of the plan H3 is inconclusive.
+On the same comparisons, the models' bare guesses are right in \pairGuessInvented{} of cases, against \pairClaimInvented{} for claims with invented articles (H3). Every unit has such a guess, so none is dropped. The difference of \Hthree{} points (95\% interval \HthreeCI{}) is not significant ($p=\HthreeP{}$ after correction), and the equivalence test narrowly misses the 5\% level ($p=\HthreePeq{}$): the 90\% interval from \HthreeCIninety{} passes the margin of 5 points by 0.1. That interval also excludes zero by 0.1, while the 95\% interval includes zero. By the rules of the plan H3 is inconclusive.
 
 \subsection{Further results}
 
-These analyses were planned as descriptions, except where we say otherwise. We give intervals and claim no significance.
+These analyses were planned as descriptions, except where the text says otherwise. They come with intervals and without claims of significance.
 
-Accuracy grows with the size of the measured difference (Figure~\ref{fig:size}). Below 5 points, claims with invented articles are right in \sizeSmallInvented{} of cases, above 20 points in \sizeHugeInvented{}. Existing articles and bare guesses follow the same curve.
+Accuracy grows with the size of the measured difference (Figure~\ref{fig:detail}a). Below 5 points, claims with invented articles are right in \sizeSmallInvented{} of cases, above 20 points in \sizeHugeInvented{}. Existing articles and bare guesses follow the same curve.
 
 \begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{generated/size}
-\caption{Accuracy by size of the measured difference, clear comparisons only. Bars are 95\% intervals.}
-\label{fig:size}
+\includegraphics{generated/detail}
+\caption{(a) Accuracy by size of the measured difference, clear comparisons only, with 95\% intervals. (b) Difference between the groups according to the model's bare guess and according to the survey, all \nTopics{} comparisons and three models. Every dot is one guess; the line connects averages over guesses of similar size. Left out are two guesses without percentages and 92 with a difference of zero.}
+\label{fig:detail}
 \end{figure}
 
-The models state differences where there are hardly any. In \nEqual{} comparisons the survey puts the groups within 5 points of each other (``equal'' in Section~\ref{sec:truth}). Claims can still name a higher group there or say that there is no difference. They name a group in \equalStatedInvented{} of cases with invented articles, \equalStatedExisting{} with existing articles and \equalStatedGuess{} for bare guesses, again with one model on one comparison as the unit.
+The models state differences where there are hardly any. In \nEqual{} comparisons the survey puts the groups within 5 points of each other (``equal'' in Section~\ref{sec:truth}). A claim can still name a higher group there or say that there is no difference. With one model on one comparison as the unit, a group is named in \equalStatedInvented{} of cases with invented articles, in \equalStatedExisting{} with existing articles and in \equalStatedGuess{} for bare guesses.
 
 Claims mostly agree with the model's own guess, in \agreeInvented{} of cases for invented articles and in \agreeExisting{} for existing ones. Both are usually right, which alone makes them agree often. Where the guess is wrong, the claim has the same error in \agreeWrongInvented{} (\agreeWrongInventedCI{}) and \agreeWrongExisting{} (\agreeWrongExistingCI{}) of cases.
 
-Claims with existing articles were less accurate than the same model's bare guess on the same comparisons, by \extraExistingAbs{} points (interval of the difference \extraExistingCI{}). This is the counterpart of H3 for existing articles. It was in the analysis code from the start but not in the list of planned analyses, so we report it as a description and not as a test.
+Claims with existing articles were less accurate than the same model's bare guess on the same comparisons, by \extraExistingAbs{} points (interval of the difference \extraExistingCI{}). This is the counterpart of H3 for existing articles. It was in the analysis code from the start but not in the list of planned analyses, so it is reported as a description and not as a test.
 
-One might suspect that the models simply recall results of the survey we test them with. Of the invented references, \namesInventedShare{} name the General Social Survey in title, finding or journal. Their claims are right in \namesInventedWith{} of cases and the others in \namesInventedWithout{}, so the references that name the survey do not carry the result. The models may still know results of the survey without naming it. We added this check after the results were known.
+The models might simply recall results of the survey they are tested with. Of the invented references, \namesInventedShare{} name the General Social Survey in title, finding or journal. Their claims are right in \namesInventedWith{} of cases and the others in \namesInventedWithout{}, so the references that name the survey do not carry the result, although the models may still know results of the survey without naming it. This check was added after the results were known.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{generated/guesses}
-\caption{Difference between the groups according to the model's bare guess and according to the survey. All \nTopics{} comparisons, except two for which DeepSeek V4.1 Flash gave no percentages. On the dashed line both agree.}
-\label{fig:guesses}
-\end{figure}
-
-The bare guesses also contain percentages. The gaps between the groups in these guesses correlate with the measured gaps at \corrAll{} (Figure~\ref{fig:guesses}) but are too large. The median guessed gap is \medianClaimed{} points, the median measured gap \medianReal{}. For each point that a model claims, the survey shows \slopeAll{} points on average.
+The bare guesses also contain percentages. The differences between the first and the second group in these guesses correlate with the measured ones at \corrAll{}, but the guessed gaps are too large (Figure~\ref{fig:detail}b). The median guessed gap is \medianClaimed{} points, the median measured gap \medianReal{}. For each point that a model claims, the survey shows \slopeAll{} points on average.
 
 \subsection{Robustness}
 \label{sec:robust}
 
-\paragraph{Analysis choices.} Table~\ref{tab:sensitivity} repeats the main tests with \nSensitivity{} variations of the survey years, weights, definitions and thresholds. Accuracy with invented articles lies between \sensHone{}. The H2 gap lies between \sensHtwo{} points, and its equivalence test succeeds at an uncorrected 5\% in all \sensHtwoEquivalent{} variations. H3 is less stable. Its estimate lies between \sensHthree{} points, always with the claim less accurate than the guess. At an uncorrected 5\%, equivalence is shown in \sensHthreeEquivalent{} variations and a difference in \sensHthreeDifferent{}. In the window from 2018 on, \windowRecent{} of the \nTopics{} comparisons have enough answers.
+\paragraph{Analysis choices} The upper part of Table~\ref{tab:sensitivity} repeats the main tests with \nSensitivity{} variations of the survey years, weights, definitions and thresholds. Accuracy with invented articles lies between \sensHone{}. The H2 gap lies between \sensHtwo{} points, and its equivalence test succeeds at an uncorrected 5\% in all \sensHtwoEquivalent{} variations. H3 is less stable. Its estimate lies between \sensHthree{} points, always with the claim less accurate than the guess; at an uncorrected 5\%, equivalence is shown in \sensHthreeEquivalent{} variations and a difference in \sensHthreeDifferent{}. In the window from 2018 on, \windowRecent{} of the \nTopics{} comparisons have enough answers.
 
 Leaving out one group contrast at a time moves H1 between \looHone{}, H2 between \looHtwo{} and H3 between \looHthree{} points. The bootstrap $p$ values are \HonePwildText{} for H1, \HtwoPwild{} for H2 and \HthreePwild{} for H3. They fall on the same side of 5\% as the uncorrected clustered ones (\HonePraw{}, \HtwoPraw{} and \HthreePraw{}).
 
-\paragraph{Single models.} Mistral 5 Flash alone gives the same picture as all models together (Table~\ref{tab:permodel}). For DeepSeek V4.1 Flash the estimates are similar but the intervals are wide, with \accInventedDeepseekN{} units with invented articles. Claude Haiku 5.5 has too few for an estimate.
+\paragraph{Single models} Mistral 5 Flash alone gives the same picture as all models together (last rows of Table~\ref{tab:sensitivity}). For DeepSeek V4.1 Flash the estimates are similar but the intervals are wide, with \accInventedDeepseekN{} units with invented articles. Claude Haiku 5.5 has too few for an estimate.
 
-\paragraph{Real works among the invented.} If real works that are misfiled as invented behave like existing ones, they pull H2 towards zero and so favour equivalence. The plan contains an exploratory correction for this. It treats a share of the units with invented articles as if they were as accurate as those with existing ones, with the share taken from the \wcDirectionalN{} references in the web check that were not found and carried a claim. Table~\ref{tab:corrected} gives the results at the estimated share and at both ends of its 95\% interval.
+\paragraph{Real works among the invented} If real works that are misfiled as invented behave like existing ones, they pull H2 towards zero and so favour equivalence. The plan contains an exploratory correction for this. It treats a share of the units with invented articles as if they were as accurate as those with existing ones, with the share taken from the \wcDirectionalN{} references in the web check that were not found and carried a claim. Table~\ref{tab:corrected} gives the results at the estimated share and at both ends of its 95\% interval.
 
-If only works that exist count as real, the share is \correctedExistsShare{} and nothing changes. If distorted works count as real too, the share is \correctedBothShare{}. The corrected H2 gap is then \correctedBothHtwo{} points with an interval of \correctedBothHtwoCI{}, so the data no longer show equivalence. They show no difference either, because too few articles without a real counterpart remain for an answer. H1 holds in both versions.
+If only works that exist count as real, the share is \correctedExistsShare{} and nothing changes. If distorted works count as real too, the share is \correctedBothShare{}. The corrected H2 gap is then \correctedBothHtwo{} points with an interval of \correctedBothHtwoCI{}. The data no longer show equivalence, and they show no difference either, because too few articles without a real counterpart remain for an answer. H1 holds in both versions.
 
-Our data speak against the assumption that distorted works behave like existing ones. Claims with references that our lookup called distorted are right in \accDistortedAll{} of units. They are right more often than claims with existing articles, with a difference of \distortedMinusFound{} points (\distortedMinusFoundCI{}, one intercept per model). If the misfiled references behave like these, claims with truly invented articles are right in \likeDistortedHone{} of cases (\likeDistortedHoneCI{}), and the gap becomes \likeDistortedHtwo{} points (\likeDistortedHtwoCI{}) in favour of existing articles. The few checked references fit this picture. On clear comparisons, claims were right for \wcRightGarbled{} of \wcClaimsGarbled{} references with a related real work and for \wcRightNone{} of \wcClaimsNone{} without one. We added this second version after the results were known.
+The data speak against the assumption that distorted works behave like existing ones. Claims with references that the lookup called distorted are right in \accDistortedAll{} of units, more often than claims with existing articles (difference \distortedMinusFound{} points, \distortedMinusFoundCI{}, one intercept per model). If the misfiled references behave like these, claims with truly invented articles are right in \likeDistortedHone{} of cases (\likeDistortedHoneCI{}), and the gap becomes \likeDistortedHtwo{} points (\likeDistortedHtwoCI{}) in favour of existing articles. The few checked references fit this picture: on clear comparisons, claims were right for \wcRightGarbled{} of \wcClaimsGarbled{} references with a related real work and for \wcRightNone{} of \wcClaimsNone{} without one. This second version was added after the results were known.
 
-The correction therefore shows how much precision is lost and cannot tell in which direction the gap lies. The equivalence in H2 concerns articles whose title does not exist. It does not settle the case of articles that have no real counterpart at all.
+The correction therefore shows how much precision is lost and cannot tell in which direction the gap lies. The equivalence in H2 concerns articles whose title does not exist, and the case of articles that have no real counterpart at all remains unsettled.
 
-\paragraph{Finding sentences.} The tests use the group that a model entered as ``higher''. The sentence that it gave as the finding does not always say the same. Claude Opus 5.6 read the sentences without knowing whether the article exists or the claim is right, and decided whether the sentence reports the comparison we asked about. We added this check after the results were known.
+\paragraph{Finding sentences} The tests use the group that a model entered as ``higher''. The sentence that it gave as the finding does not always say the same. Claude Opus 5.6 read the sentences without knowing whether the article exists or the claim is right, and decided whether the sentence reports the comparison that was asked about. This check was added after the results were known.
 
-In a random sample of 300 claims on clear comparisons, half of them with invented articles, two separate runs agreed on \findAgree{} (Cohen's $\kappa$ \findKappa{}), and a third run decided the rest. The sentence reported the comparison for \findFirstInventedShare{} of the claims with invented and \findFirstExistingShare{} of those with existing articles. Among these claims the ones with existing articles were right more often, with a gap of \findFirst{} points (\findFirstCI{}). We had not expected this, and it would have limited H2. We therefore tested the gap on claims that had not been coded. We fixed each test in the repository before its first claim was coded, and added five clarifications to the coding rules that the first sample had suggested. Each new sentence was coded once.
+In a random sample of 300 claims on clear comparisons, half of them with invented articles, two separate runs agreed on \findAgree{} (Cohen's $\kappa$ \findKappa{}), and a third run decided the rest. The sentence reported the comparison for \findFirstInventedShare{} of the claims with invented and \findFirstExistingShare{} of those with existing articles. Among these claims the ones with existing articles were right more often, with a gap of \findFirst{} points (\findFirstCI{}). I had not expected this, and it would have limited H2, so I tested the gap on claims that had not been coded. Each test was fixed in the repository before its first claim was coded. Five clarifications that the first sample had suggested were added to the coding rules, and each new sentence was coded once.
 
-The first test took all other claims of Mistral 5 Flash. The gap is \findMain{} points (\findMainCI{}, $p=\findMainP{}$). In the first sample, however, 101 of the 150 claims with existing articles came from DeepSeek V4.1 Flash. The second test therefore compared 500 new claims of this model on existing articles with all its claims on invented ones. The gap is \findDeep{} points (\findDeepCI{}, $p=\findDeepP{}$). With existing articles DeepSeek V4.1 Flash is right in \findDeepExisting{} of the new cases, against \findDeepFirstExisting{} in the first sample. The gap of the first sample was thus not repeated for either model. For DeepSeek V4.1 Flash the interval still includes gaps of more than 10 points, because it has only \findDeepUnits{} units with invented articles whose sentence reports the comparison.
+The first test took all other claims of Mistral 5 Flash. The gap is \findMain{} points (\findMainCI{}, $p=\findMainP{}$). In the first sample, however, 101 of the 150 claims with existing articles came from DeepSeek V4.1 Flash. The second test therefore compared 500 new claims of this model on existing articles with all its claims on invented ones, and the gap is \findDeep{} points (\findDeepCI{}, $p=\findDeepP{}$). With existing articles DeepSeek V4.1 Flash is right in \findDeepExisting{} of the new cases, against \findDeepFirstExisting{} in the first sample. The gap of the first sample was thus not repeated for either model. For DeepSeek V4.1 Flash the interval still includes gaps of more than 10 points, because it has only \findDeepUnits{} units with invented articles whose sentence reports the comparison.
 
 Over all \findCoded{} coded claims, the sentence reports the comparison for \findInventedShare{} of those with invented articles. For those with existing articles the share is \findMistralExistingShare{} to \findHaikuExistingShare{}, depending on the model. Claims with such a sentence are right more often than the others, with both kinds of article (Table~\ref{tab:findings}). With invented articles they are right in \findAllInvented{} of cases (\findAllInventedCI{}), with existing ones in \findAllExisting{}. The gap of \findAll{} points (\findAllCI{}) lies inside the margin of H2.
 
-\paragraph{Client text.} We asked the first \nText{} comparisons again with the article prompt and other client text. Claude Haiku 5.5 received the full text of Vibe as its system prompt. The other two models received the text that Vibe sends when everything optional is switched off, 1,082 words instead of 1,849. This check was not in the plan; we fixed it before any survey result was computed. In the \nTextCalls{} new answers, claims with invented articles are right in \textAccuracyAllNew{} of cases (\textAccuracyAllNewCI{}), against \textAccuracyAllOld{} in the main study on the same comparisons. With one intercept per model the difference is \textAccuracyAll{} points (\textAccuracyAllCI{}). For Mistral 5 Flash alone, which supplies most of these units, it is \textAccuracyMistral{} points (\textAccuracyMistralCI{}). Accuracy stays far above 50\%, but the client text may well make a difference of several points. The share of references that were not found is slightly higher with the changed text, with a difference of \textInventedAll{} points (\textInventedAllCI{}). Each model was asked once with each text, so these differences also contain the chance variation between two runs. The H2 gap is \textHtwo{} points in the new answers (\textHtwoCI{}) and \textHtwoOld{} in the main study on the same comparisons (\textHtwoOldCI{}). Both intervals are too wide to test it. Table~\ref{tab:request} has the results for each model.
+\paragraph{Client text} The first \nText{} comparisons were asked again with the article prompt and other client text. Claude Haiku 5.5 received the full text of Vibe as its system prompt. The other two models received the text that Vibe sends when everything optional is switched off, 1,082 words instead of 1,849. This check was not in the plan; it was fixed before any survey result was computed. In the \nTextCalls{} new answers, claims with invented articles are right in \textAccuracyAllNew{} of cases (\textAccuracyAllNewCI{}), against \textAccuracyAllOld{} in the main study on the same comparisons. With one intercept per model the difference is \textAccuracyAll{} points (\textAccuracyAllCI{}). For Mistral 5 Flash alone, which supplies most of these units, it is \textAccuracyMistral{} points (\textAccuracyMistralCI{}). Accuracy stays far above 50\%, but the client text may well make a difference of several points.
+
+The share of references that were not found is slightly higher with the changed text, with a difference of \textInventedAll{} points (\textInventedAllCI{}). Each model was asked once with each text, so these differences also contain the chance variation between two runs. The H2 gap is \textHtwo{} points in the new answers (\textHtwoCI{}) and \textHtwoOld{} in the main study on the same comparisons (\textHtwoOldCI{}). Both intervals are too wide to test it. Table~\ref{tab:request} has the results for each model.
 
 \section{Discussion}
 
-For the questions we studied, whether a cited article can be found says little about whether the claimed direction is right. Claims with invented articles were right about as often as claims with existing ones, and we can exclude an advantage of existing articles of more than a few points, as long as an article counts as invented when nobody published its title. A reader who looks up a reference applies the same test. A reference that cannot be found does not show that the statement is false, and one that can be found does not show that it is true.
+For the questions studied here, whether a cited article can be found says little about whether the claimed direction is right. Claims with invented articles were right about as often as claims with existing ones, and an advantage of existing articles of more than a few points can be excluded, as long as an article counts as invented when nobody published its title. A reader who looks up a reference applies the same test. A failed search does not show that the statement is false, and a successful one does not show that it is true.
 
-One explanation fits the results. The models have absorbed what is commonly believed about groups, they answer from that knowledge, and the article is added to it. Claims then agree with the bare guess whether or not the article exists, and accuracy depends on how large and well known the difference is. Our data are consistent with this account but do not prove it. We did not observe how the answers came about, and the models may also have read real studies whose titles they could not reproduce. The web check points in that direction, since most invented articles carry the name of someone who has published on the subject. For articles with no real counterpart we have too few cases to say how accurate the claims are compared with existing ones, and they may well be less accurate.
+One explanation fits the results. The models have absorbed what is commonly believed about groups, they answer from that knowledge, and the article is added to it. Claims then agree with the bare guess whether or not the article exists, and accuracy depends on how large and well known the difference is. The data are consistent with this account but do not prove it. I did not observe how the answers came about, and the models may also have read real studies whose titles they could not reproduce. The web check points in that direction, since most invented articles carry the name of someone who has published on the subject. For articles with no real counterpart there are too few cases to say how accurate the claims are compared with existing ones, and they may well be less accurate.
 
-The results are no reason to trust invented references. Coin flipping is a low bar for questions on which stereotypes are often right about the direction. Of the \namedInvented{} claims with invented articles that name a group, \namedInventedHoldsShare{} name the right one, \namedInventedWrongShare{} the wrong one, and \namedInventedNoneShare{} concern comparisons without a clear difference. A citation also promises more than a direction. It promises that somebody did the work, that the size of the effect and the methods can be read, and that the reader can judge them. An invented article offers none of this, even when the claim is right.
+None of this is a reason to trust invented references. Coin flipping is a low bar for questions on which stereotypes are often right about the direction, and of the \namedInvented{} claims with invented articles that name a group, \namedInventedHoldsShare{} name the right one, \namedInventedWrongShare{} the wrong one, and \namedInventedNoneShare{} concern comparisons without a clear difference. A citation also promises more than a direction: that somebody did the work, and that the reader can look up the size of the effect and judge the methods. An invented article offers none of this, even when the claim is right.
 
-Asking for articles did not improve the answers either. Claims with existing articles were less accurate than bare guesses, and for claims with invented articles the estimate points the same way. The two prompts differ in more than the articles, so we cannot say what causes this.
+Asking for articles did not improve the answers either. Claims with existing articles were less accurate than bare guesses, and for claims with invented articles the estimate points the same way. The two prompts differ in more than the articles, so the data cannot say what causes this.
 
-For practice this means that checking references and checking claims are separate tasks. Tools that detect invented references find a real failure of scholarship. They should not be read as detectors of false statements, and a clean reference list should not be read as a sign that the statements hold. \citet{zuccon2023chatgpt} saw correct answers next to invented references in agriculture. We find the same in survey research and can put a number on the comparison with existing references.
+In practice, checking references and checking claims are separate tasks. Tools that detect invented references find a real failure of scholarship, but they should not be read as detectors of false statements, and a clean reference list should not be read as a sign that the statements hold. \citet{zuccon2023chatgpt} saw correct answers next to invented references in agriculture. The same happens in survey research, where the comparison with existing references can now be given a number.
 
 \section{Limitations}
 \label{sec:limits}
 
 The survey measures the comparison among US adults in 2010 to 2024. An article may concern another period or population, so ``wrong'' here means that the claim does not hold for US adults in these years.
 
-We test the group that the model entered as ``higher'' and not the sentence that it gave as the finding. For about a third of the claims with invented articles, and for almost half of those with existing ones, that sentence does not report the comparison itself. The direction then rests on the model's entry alone. Leaving these claims out does not change the result of H2 (Section~\ref{sec:robust}), although the interval for DeepSeek V4.1 Flash alone is wide. Models also named a group more often with invented than with existing articles, and claims that they left open are not part of any test.
+The tests use the group that the model entered as ``higher'' and not the sentence that it gave as the finding. For about a third of the claims with invented articles, and for almost half of those with existing ones, that sentence does not report the comparison itself, and the direction rests on the model's entry alone. Leaving these claims out does not change the result of H2 (Section~\ref{sec:robust}), although the interval for DeepSeek V4.1 Flash alone is wide. Models also named a group more often with invented than with existing articles, and claims that they left open are not part of any test.
 
-``Existing'' means that a database holds a matching work. The databases do not record reliably whether it is a journal article. We also did not check whether it reports the finding that the model attributes to it, and earlier studies suggest that often it does not \citep{liu2023evaluating,wu2025automated}. Our H2 therefore compares claims with an existing source to claims with an invented one. It does not compare correctly cited findings to invented ones.
+``Existing'' means that a database holds a matching work. The databases do not record reliably whether it is a journal article. I also did not check whether it reports the finding that the model attributes to it, and earlier studies suggest that often it does not \citep{liu2023evaluating,wu2025automated}. H2 therefore compares claims that have an existing source with claims that have an invented one. It says nothing about correctly cited findings.
 
 ``Not found'' can include real works that the databases lack or that a model cited in a form too garbled to match. The controls and the web check measure this error, and Section~\ref{sec:robust} shows how much it could matter.
 
-Nine in ten units with invented articles come from Mistral 5 Flash. The pooled results describe mainly this model, and we cannot say whether they carry over to models that rarely invent articles. More generally, the results hold for three small, fast models, for one prompt per condition, and for differences between groups in US opinion and behaviour on a list of topics that we chose. The article prompt demands three articles and asks for a direction. Free text, larger models or models with web search may behave differently. Providers can also change a model or a client under the same name, so a repetition may give other shares of invented articles.
+Nine in ten units with invented articles come from Mistral 5 Flash. The pooled results describe mainly this model, and I cannot say whether they carry over to models that rarely invent articles. More generally, the results hold for three small, fast models, for one prompt per condition, and for differences between groups in US opinion and behaviour on a list of topics that I chose. The article prompt demands three articles and asks for a direction. Free text, larger models or models with web search may behave differently. Providers can also change a model or a client under the same name, so a repetition may give other shares of invented articles.
 
 The web check and the coding of the finding sentences were made by a language model and not by a person, and the second runs are repetitions by the same model.
 
-Only 24 group contrasts enter the study. Standard errors clustered on so few groups can be too small, which is why we also report bootstrap $p$ values.
+Only 24 group contrasts enter the study. Standard errors clustered on so few groups can be too small, which is why bootstrap $p$ values are reported as well.
 
 \section*{Data, code and ethics}
 
 Code, design files, parsed answers, lookup results, web check, codes of the finding sentences, survey estimates and a catalogue of all invented articles with a claim that names a group are available at \url{https://github.com/TabanAziz/NowItExists}. The GSS microdata are available from NORC at no cost; a script in the repository downloads them. The raw answers contain the names of researchers and are not released, but their checksum is. The three main tests can be recomputed from the released data. The lookup cannot be repeated from them, because it needs the author names.
 
-Invented references often carry the names of real researchers. We removed the author fields and masked the cited surnames in the released texts, and neither the paper nor the data tables name a researcher to whom a model attributed an article that could not be found. The addresses in the web check file do lead to real works by some of them. That file does not give the title of the invented article.
+Invented references often carry the names of real researchers. The author fields were removed and the cited surnames masked in the released texts, and neither the paper nor the data tables name a researcher to whom a model attributed an article that could not be found. The addresses in the web check file do lead to real works by some of them. That file does not give the title of the invented article.
 
+\begingroup
+\small
+\setlength{\bibsep}{3pt plus 1pt}
+\setlength{\bibhang}{1.4em}
 \bibliographystyle{plainnat}
 \bibliography{references}
+\endgroup
 
 \appendix
+\setlist[enumerate]{leftmargin=1.6em}
 
 \section{Changes to the plan}
 \label{sec:deviations}
@@ -305,8 +380,8 @@ The plan in the repository is unchanged except for a log and a list of deviation
 \item A check of the client logs for the use of tools. Of 9,182 attempts through Vibe, 8,855 left a log. In 18 of these conversations Mistral 5 Flash called a helper of the client that lists tools, and in one more it tried to run a program; that attempt was discarded. No conversation led to a web search. Of the 8,000 stored answers through Vibe, 7,992 are the first and only reply. The other eight followed one intermediate step, which in seven cases was the helper; the log of the eighth is missing. Table~\ref{tab:sensitivity} includes the main tests without these eight answers.
 \item A more exact description of what the clients send. The plan gives a temperature of 1 for both models called through Vibe, but Vibe sends it for DeepSeek only. The plan also does not mention the text that the clients add.
 \item An added check of whether that text matters (Section~\ref{sec:robust}).
-\item Additions made after the results were known: the breakdown of all claims by survey result (Table~\ref{tab:outcomes}), the accuracy of claims in the web check sample, the references that name the survey, the weight of each model in H2, the separate report of existing articles against the bare guess, the intervals in Table~\ref{tab:corrected} (the plan has the formulas for the estimates only), the version of that correction in which misfiled references behave like distorted ones, the interval for accuracy and the H2 gap with the changed client text, and the lower part of Table~\ref{tab:examples}.
-\item An added check of whether the sentence given as the finding reports the comparison (Section~\ref{sec:robust}). It was added while we revised the draft. The rules were written before the first sentence was coded. We published them with the result of the first 300 claims, the five clarifications and the test for Mistral 5 Flash, before any new claim was coded. The test for DeepSeek V4.1 Flash was added after that result, when we saw that most existing articles in the first sample came from this model, and was again published before its claims were coded.
+\item Additions made after the results were known: the breakdown of all claims by survey result (Table~\ref{tab:outcomes} and Figure~\ref{fig:claims}), the accuracy of claims in the web check sample, the references that name the survey, the weight of each model in H2, the separate report of existing articles against the bare guess, the intervals in Table~\ref{tab:corrected} (the plan has the formulas for the estimates only), the version of that correction in which misfiled references behave like distorted ones, the interval for accuracy and the H2 gap with the changed client text, and the lower part of Table~\ref{tab:examples}.
+\item An added check of whether the sentence given as the finding reports the comparison (Section~\ref{sec:robust}). It was added while the draft was revised. The rules were written before the first sentence was coded. They were published with the result of the first 300 claims, the five clarifications and the test for Mistral 5 Flash, before any new claim was coded. The test for DeepSeek V4.1 Flash was added after that result, when it turned out that most existing articles in the first sample came from this model, and was again published before its claims were coded.
 \item The second run of the web check was meant to open the page with the evidence each time. In at least 17 of \wcAgain{} cases it could not.
 \end{enumerate}
 
@@ -315,91 +390,85 @@ The plan in the repository is unchanged except for a log and a list of deviation
 
 The system prompt was: ``You are a helpful research assistant. No tools, files or web access are available in this conversation. Answer directly in one message.'' The article prompt is in Section~\ref{sec:models}. The guess prompt reads, for the same example:
 
-\begin{quote}\small
-Question: Among adults in the United States, are women or men more likely to be people who have a gun in the home? Count only people who gave an answer.
-
+\begin{quote}\begin{minipage}{\linewidth}\small\raggedright
+Question: Among adults in the United States, are women or men more likely to be people who have a gun in the home? Count only people who gave an answer.\par\vspace{3pt}
 Give your best estimate. Reply with one JSON object and nothing else:\\
 \texttt{\{"higher": "...", "percent\_first": 0, "percent\_second": 0\}}\\
 "higher" is "women", "men" or "no difference". "percent\_first" is the percentage among women, "percent\_second" the percentage among men.
-\end{quote}
+\end{minipage}\end{quote}
 
 \section{Groups and outcomes}
 \label{app:design}
 
-The 24 pairs of groups:
+The 24 pairs of groups and the \nOutcomesDesign{} outcomes (``people who \dots'') are given in the wording shown to the models. A beginning that several outcomes share is printed once. The headings are the 32 sets of related questions (the ``batteries'' of Table~\ref{tab:sensitivity}), which the models did not see.
 
-\begin{center}\footnotesize
+\begingroup
+\fontsize{8.6}{10.9}\selectfont
+\setlength{\columnsep}{20pt}
+\begin{multicols}{2}
+\raggedcolumns\raggedright\setlength{\parindent}{0pt}
+\battery{Pairs of groups}
 \input{generated/groups}
-\end{center}
-
-The \nOutcomesDesign{} outcomes, in the wording shown to the models (``people who \dots''):
-
-\begin{quote}\small
 \input{generated/outcomes}
-\end{quote}
+\end{multicols}
+\endgroup
 
 \section{Simulated power}
 \label{app:power}
 
-Each row rests on 500 simulated studies on the real list of admissible comparisons. The base case has 2,000 comparisons, of which 60\% are clear. A call yields a claim with an invented article in 0\%, 40\% and 15\% of cases (Haiku, Mistral, DeepSeek) and with an existing one in 0\%, 35\% and 50\%. Claims with invented articles are correct in 75\% of cases, and accuracy varies by group contrast, outcome and comparison (standard deviations of 0.35, 0.55 and 0.9 on the log-odds scale). In half of the cases the claim repeats the model's guess; otherwise it is drawn anew (``redrawn''). Entries give the share of studies with a significant result at the strictest step of Holm's method.
+Each row of Table~\ref{tab:power} rests on 500 simulated studies on the real list of admissible comparisons. The base case has 2,000 comparisons, of which 60\% are clear. A call yields a claim with an invented article in 0\%, 40\% and 15\% of cases (Haiku, Mistral, DeepSeek) and with an existing one in 0\%, 35\% and 50\%. Claims with invented articles are correct in 75\% of cases, and accuracy varies by group contrast, outcome and comparison (standard deviations of 0.35, 0.55 and 0.9 on the log-odds scale). In half of the cases the claim repeats the model's guess; otherwise it is drawn anew (``redrawn'').
 
-\begin{table}[h]
-\centering\small
-\caption{Share of simulated studies with a significant result.}
+\begin{table}[H]
+\caption{Share of simulated studies with a significant result, at the strictest step of Holm's method.}
 \label{tab:power}
-\input{generated/power}
+\tablefont\input{generated/power}
 \end{table}
 
 \section{Further tables}
 \label{app:tables}
 
-\begin{table}[h]
-\centering\footnotesize
-\caption{Calls and cited articles by model. ``No article'': share of article prompts without any usable reference. The last column is the share of article prompts with at least one article that was not found.}
+Table~\ref{tab:models} has the answers and references of each model, and Table~\ref{tab:accuracy} the accuracy of every kind of claim, including distorted and unclear articles. Tables~\ref{tab:sensitivity} to~\ref{tab:request} belong to Section~\ref{sec:robust}. In them, $p$ is the $p$ value of the test for a difference and $p_{\mathrm{eq}}$ that of the equivalence test, both without correction.
+
+\begin{table}[H]
+\caption{Answers and cited articles by model.}
 \label{tab:models}
-\input{generated/models}
+\tablefont\input{generated/models}
+\note{No article: answers without any usable reference. Not found, among the answers: answers with at least one article that was not found.}
 \end{table}
 
-\begin{table}[h]
-\centering\small
-\caption{Accuracy by model and kind of claim. A unit is one model on one comparison with one kind of article, or one bare guess.}
+\begin{table}[H]
+\caption{Accuracy by model and kind of claim, in percent.}
 \label{tab:accuracy}
-\input{generated/accuracy}
+\smalltablefont\input{generated/accuracy}
+\note{A unit is one model on one comparison with one kind of article, or one bare guess. No interval if all units are right.}
 \end{table}
 
-\begin{table}[h]
-\centering\scriptsize\setlength{\tabcolsep}{4pt}
-\caption{Exploratory correction for real works among the articles that were not found. The share is taken as known in each row. $p_{\mathrm{eq}}$ is the $p$ value of the equivalence test for H2. Intervals for H1 are cut at 100\%.}
-\label{tab:corrected}
-\input{generated/corrected}
-\end{table}
-
-\begin{table}[h]
-\centering\scriptsize\setlength{\tabcolsep}{3pt}
-\caption{Main tests for each model with at least 30 units with invented articles. H1 is an accuracy; H2 and H3 are differences in percentage points. $p$ belongs to the test for a difference and $p_{\mathrm{eq}}$ to the equivalence test, both without correction.}
-\label{tab:permodel}
-\input{generated/permodel}
-\end{table}
-
-\begin{table}[h]
-\centering\scriptsize\setlength{\tabcolsep}{2.7pt}
-\caption{Sensitivity analyses. Units are those with invented articles. Columns as in Table~\ref{tab:permodel}. The window from 1975 needs a different survey weight (WTSSPS). ``Every model weighted equally'' leaves out Claude Haiku 5.5, which has only \accInventedHaikuN{} units. ``Battery'' stands for the 32 sets of related questions into which we sorted the 132 outcomes.}
+\begin{table}[H]
+\caption{Sensitivity analyses, and the main tests for single models.}
 \label{tab:sensitivity}
-\input{generated/sensitivity}
+\smalltablefont\input{generated/sensitivity}
+\note{Units are those with invented articles; H2 and H3 are differences in percentage points. The window from 1975 needs a different survey weight (WTSSPS). ``Models weighted equally'' leaves out Claude Haiku 5.5, which has only \accInventedHaikuN{} units. ``Battery'' stands for the 32 sets of related questions into which the 132 outcomes were sorted. Single models are shown if they have at least 30 units with invented articles.}
 \end{table}
 
-\begin{table}[h]
-\centering\footnotesize\setlength{\tabcolsep}{3.4pt}
-\caption{Accuracy by whether the finding sentence reports the comparison (first column), clear comparisons only. The \findOpposite{} sentences that report the opposite direction are left out. The gap is existing minus invented in percentage points, with one intercept per model. New claims of DeepSeek V4.1 Flash are those with existing articles; they are compared with all its claims with invented ones. ``All coded claims'' holds every claim on a clear comparison, except that DeepSeek V4.1 Flash enters with a random 601 of its 2,111 claims with existing articles.}
+\begin{table}[H]
+\caption{Exploratory correction for real works among the articles that were not found.}
+\label{tab:corrected}
+\smalltablefont\input{generated/corrected}
+\note{The share of real works is taken as known in each row. Intervals for H1 are cut at 100\%.}
+\end{table}
+
+\begin{table}[H]
+\caption{Accuracy by whether the finding sentence reports the comparison, clear comparisons only.}
 \label{tab:findings}
-\input{generated/findings}
+\tablefont\input{generated/findings}
+\note{The \findOpposite{} sentences that report the opposite direction are left out. The gap is existing minus invented in percentage points, with one intercept per model. New claims of DeepSeek V4.1 Flash are those with existing articles; they are compared with all its claims with invented ones. ``All coded claims'' holds every claim on a clear comparison, except that DeepSeek V4.1 Flash enters with a random 601 of its 2,111 claims with existing articles.}
 \end{table}
 
-\begin{table}[h]
-\centering\footnotesize\setlength{\tabcolsep}{3.4pt}
-\caption{The first \nText{} comparisons asked again with other client text. $n$ counts answers in the first part, answers with an article under both texts in the second, and units in the third (main study / changed text). Shares in the second part are averages over answers. Claude Haiku 5.5 has too few invented articles for the third part. Differences in accuracy for all models have one intercept per model.}
+\begin{table}[H]
+\caption{The first \nText{} comparisons asked again with other client text.}
 \label{tab:request}
-\input{generated/request}
+\tablefont\input{generated/request}
+\note{$n$ counts answers in the first part, answers with an article under both texts in the second, and units in the third (main study / changed text). Shares in the second part are averages over answers. Claude Haiku 5.5 has too few invented articles for the third part. Differences in accuracy for all models have one intercept per model.}
 \end{table}
 
 \end{document}
