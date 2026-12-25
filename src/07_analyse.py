@@ -226,6 +226,12 @@ def analyse(claims, lookup, guesses, calls, truth, webcheck=None):
     R["agreement_with_guess"] = {s: agree(a[a["status"] == s]) for s in ("not_found", "found")}
     R["agreement_when_guess_wrong"] = {s: agree(wrong[wrong["status"] == s]) for s in ("not_found", "found")}
 
+    # ---- all comparisons, clear or not, judged by the sign of the survey difference; accuracy by group contrast (both added after the results were known)
+    signed = units(c[c["side"].isin(SIDES)])
+    R["all_by_sign"] = {s: mean_test(signed[signed["status"] == s]) for s in ("not_found", "found")}
+    size = u[u["status"] == "not_found"].merge(main[["topic", "diff"]], on="topic")
+    R["by_contrast"] = {x: {"estimate": float(v["correct"].mean()), "n": int(len(v)), "median_difference": float(v["diff"].abs().median())} for x, v in size.groupby("gid")}
+
     # ---- comparisons in which the two groups are practically equal
     eq = c[(c["verdict"] == "equal") & c["side"].isin(SIDES + ["none"])]
     eq = eq.assign(states=eq["side"].isin(SIDES).astype(float)).groupby(UNIT + ["status"], as_index=False)["states"].mean()
@@ -261,7 +267,8 @@ def analyse(claims, lookup, guesses, calls, truth, webcheck=None):
     gm = guess_table(guesses, nominal[nominal["window"] == "main"])
     rob["clear without correction for many comparisons"] = tests(confirmatory(assemble(claims, lookup, nominal)), gm[gm["verdict"] == "clear"])
     rob["difference of at least 5 points"] = tests(clear[clear["topic"].isin(big)], g_clear[g_clear["topic"].isin(big)])
-    for window, name in (("recent", "GSS 2018 to 2024"), ("all", "GSS 1975 to 2024"), ("without_2021", "without the 2021 wave"), ("equal_waves", "every wave weighted equally")):
+    for window, name in (("recent", "GSS 2018 to 2024"), ("all", "GSS 1975 to 2024"), ("without_2021", "without the 2021 wave"), ("before_web", "GSS 2010 to 2018"),
+                         ("equal_waves", "every wave weighted equally")):
         tw = truth[truth["window"] == window]
         gw = guess_table(guesses, tw)
         rob[name] = tests(confirmatory(assemble(claims, lookup, truth, window)), gw[gw["verdict"] == "clear"])

@@ -8,7 +8,8 @@ import nie_gss as G
 from nie_stats import benjamini_hochberg
 
 ROOT = Path(__file__).resolve().parents[1]
-WINDOWS = {"main": (2010, 2024), "equal_waves": (2010, 2024), "without_2021": (2010, 2024), "recent": (2018, 2024), "all": (1975, 2024)}
+WINDOWS = {"main": (2010, 2024), "equal_waves": (2010, 2024), "without_2021": (2010, 2024), "recent": (2018, 2024), "all": (1975, 2024),
+           "before_web": (2010, 2018)}      # 2021, 2022 and 2024 also used web interviews; this window was added after the results were known
 MIN_N = 100                              # other windows need at least this many answers per group
 
 

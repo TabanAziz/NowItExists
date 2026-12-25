@@ -911,6 +911,148 @@
    "n": 178
   }
  },
+ "all_by_sign": {
+  "not_found": {
+   "estimate": 0.785849,
+   "se": 0.0262591,
+   "lo95": 0.731528,
+   "hi95": 0.840171,
+   "p": 1.50583e-10,
+   "df": 23,
+   "n": 881
+  },
+  "found": {
+   "estimate": 0.756621,
+   "se": 0.0196725,
+   "lo95": 0.715925,
+   "hi95": 0.797317,
+   "p": 4.1048e-12,
+   "df": 23,
+   "n": 2190
+  }
+ },
+ "by_contrast": {
+  "age": {
+   "estimate": 0.829457,
+   "n": 43,
+   "median_difference": 10.2078
+  },
+  "bar": {
+   "estimate": 0.952381,
+   "n": 21,
+   "median_difference": 10.2174
+  },
+  "college": {
+   "estimate": 0.893617,
+   "n": 47,
+   "median_difference": 10.4968
+  },
+  "divorced": {
+   "estimate": 0.846154,
+   "n": 26,
+   "median_difference": 6.58635
+  },
+  "foreignborn": {
+   "estimate": 0.8125,
+   "n": 32,
+   "median_difference": 8.50994
+  },
+  "friends": {
+   "estimate": 0.818182,
+   "n": 11,
+   "median_difference": 8.71195
+  },
+  "gunhome": {
+   "estimate": 0.714286,
+   "n": 28,
+   "median_difference": 5.79231
+  },
+  "heavytv": {
+   "estimate": 0.875,
+   "n": 16,
+   "median_difference": 8.82679
+  },
+  "homeowner": {
+   "estimate": 0.9,
+   "n": 15,
+   "median_difference": 6.48287
+  },
+  "livesalone": {
+   "estimate": 0.65,
+   "n": 10,
+   "median_difference": 3.80167
+  },
+  "marriednever": {
+   "estimate": 0.948718,
+   "n": 39,
+   "median_difference": 11.3083
+  },
+  "mothers_work": {
+   "estimate": 0.933333,
+   "n": 15,
+   "median_difference": 5.48355
+  },
+  "onlychild": {
+   "estimate": 1.0,
+   "n": 4,
+   "median_difference": 6.34616
+  },
+  "parents": {
+   "estimate": 0.693548,
+   "n": 31,
+   "median_difference": 6.80333
+  },
+  "party": {
+   "estimate": 0.861111,
+   "n": 36,
+   "median_difference": 15.327
+  },
+  "postlife": {
+   "estimate": 0.913043,
+   "n": 23,
+   "median_difference": 7.23896
+  },
+  "race": {
+   "estimate": 0.885714,
+   "n": 35,
+   "median_difference": 9.41061
+  },
+  "retired": {
+   "estimate": 0.730769,
+   "n": 26,
+   "median_difference": 5.44161
+  },
+  "selfemployed": {
+   "estimate": 0.666667,
+   "n": 7,
+   "median_difference": 5.71464
+  },
+  "sex": {
+   "estimate": 0.914286,
+   "n": 35,
+   "median_difference": 6.99852
+  },
+  "south": {
+   "estimate": 0.907407,
+   "n": 27,
+   "median_difference": 5.97178
+  },
+  "trusting": {
+   "estimate": 0.692308,
+   "n": 13,
+   "median_difference": 8.58206
+  },
+  "unionhome": {
+   "estimate": 0.769231,
+   "n": 13,
+   "median_difference": 5.13977
+  },
+  "worship": {
+   "estimate": 0.962264,
+   "n": 53,
+   "median_difference": 14.865
+  }
+ },
  "difference_claimed_when_equal": {
   "not_found": {
    "estimate": 0.959649,
@@ -1130,6 +1272,12 @@
    "clear": 1530,
    "equal": 408,
    "open": 62
+  },
+  "before_web": {
+   "comparisons": 2000,
+   "clear": 1187,
+   "open": 449,
+   "equal": 364
   },
   "equal_waves": {
    "comparisons": 2000,
@@ -1376,6 +1524,41 @@
     "lo90": -0.0497433,
     "hi90": -0.00400171,
     "p_equivalence": 0.0482326
+   }
+  },
+  "GSS 2010 to 2018": {
+   "H1": {
+    "estimate": 0.841768,
+    "se": 0.0240503,
+    "lo95": 0.792017,
+    "hi95": 0.89152,
+    "p": 7.06178e-13,
+    "df": 23,
+    "n": 573
+   },
+   "H2": {
+    "estimate": -0.00249071,
+    "se": 0.0218184,
+    "lo95": -0.0476255,
+    "hi95": 0.0426441,
+    "p": 0.910104,
+    "df": 23,
+    "n": 1981,
+    "lo90": -0.0398846,
+    "hi90": 0.0349032,
+    "p_equivalence": 8.74127e-05
+   },
+   "H3": {
+    "estimate": -0.0255963,
+    "se": 0.0144661,
+    "lo95": -0.0555216,
+    "hi95": 0.00432908,
+    "p": 0.0900865,
+    "df": 23,
+    "n": 573,
+    "lo90": -0.0503893,
+    "hi90": -0.000803284,
+    "p_equivalence": 0.0525644
    }
   },
   "every wave weighted equally": {

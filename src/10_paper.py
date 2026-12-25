@@ -11,8 +11,10 @@ import matplotlib.pyplot as plt
 from matplotlib.transforms import ScaledTranslation
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 import nie_gss as G
+import nie_lookup as L
 import nie_models as M
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -298,6 +300,12 @@ def bracket(e, scale=pct):
     return f"({100 * max(lo, 0):.1f}, {100 * min(hi, 1):.1f})" if scale is pct else f"({points(lo)}, {points(hi)})"
 
 
+def with90(e):
+    """An estimate with its 90% interval, which the results give for equivalence tests only."""
+    half = stats.t.ppf(0.95, e["df"]) * e["se"]
+    return e | {"lo90": e["estimate"] - half, "hi90": e["estimate"] + half}
+
+
 def effect_row(name, t):
     h1, h2, h3 = t["H1"], t["H2"], t["H3"]
     return [name, count(h1["n"]), f"{100 * h1['estimate']:.1f}", bracket(h1), points(h2.get("estimate")), bracket(h2, points), pvalue(h2["p"]), pvalue(h2["p_equivalence"]),
@@ -310,7 +318,7 @@ def write_tables(R, controls, power, design):
           [[kinds[k], count(int(controls.loc[k].sum())), *[pct(controls.loc[k].get(s, 0) / controls.loc[k].sum()) for s in ("found", "distorted", "unclear", "not_found")]] for k in kinds])
     h = {k: R[k] for k in ("H1", "H2", "H3")}
     table("main", "llrrrrr", ["", "", "Estimate", "95\\% interval", "90\\% interval", "Difference", "Equivalence"], [
-        ["H1", "Accuracy with invented articles", pct(h["H1"]["estimate"]), interval(h["H1"]), "", pvalue(h["H1"]["p_holm"]), ""],
+        ["H1", "Accuracy with invented articles", pct(h["H1"]["estimate"]), interval(h["H1"]), interval(with90(h["H1"]), 90), pvalue(h["H1"]["p_holm"]), ""],
         ["H2", "Existing minus invented articles", points(h["H2"]["estimate"]), interval(h["H2"], scale=points), interval(h["H2"], 90, points), pvalue(h["H2"]["p_holm"]), pvalue(h["H2"]["p_equivalence_holm"])],
         ["H3", "Invented articles minus bare guess", points(h["H3"]["estimate"]), interval(h["H3"], scale=points), interval(h["H3"], 90, points), pvalue(h["H3"]["p_holm"]), pvalue(h["H3"]["p_equivalence_holm"])]],
         above=r"&&&&& \multicolumn{2}{c@{}}{$p$ value of the test for} \\ \cmidrule{6-7}")
@@ -320,7 +328,7 @@ def write_tables(R, controls, power, design):
         rows.append([f"{MARK[k]} {n}", count(d["status"][k]), count(sum(o.values())), *[pct(o.get(x, 0) / sum(o.values())) for x in ("holds", "wrong", "equal", "open")],
                      count(d["confirmatory_claims"][k]), count(d["confirmatory_units"][k])])
     table("claims", "lrrrrrrrr", ["Article", "References", "a group", "Right", "Wrong", "Equal", "Open", "Claims", "Units"], rows,
-          above=r"&& Naming & \multicolumn{4}{c}{What the survey says} & \multicolumn{2}{c@{}}{Clear cases} \\ \cmidrule{4-7}\cmidrule{8-9}")
+          above=r"&& Naming & \multicolumn{4}{c}{What the survey says} & \multicolumn{2}{c@{}}{Clear comparisons} \\ \cmidrule{4-7}\cmidrule{8-9}")
     if "corrected" in R:
         rows = []
         for key, n in (("exists", "Works that exist count as real"), ("exists_or_distorted", "Works that exist and distorted works count as real")):
@@ -439,7 +447,7 @@ def numbers(R, controls, X, respondents) -> dict[str, str]:
     day = lambda s: f"{int(s[8:10])} {('January February March April May June July August September October November December').split()[int(s[5:7]) - 1]} {s[:4]}"
     for name, value in {"nTopics": d["topics"], "nAdmissible": len(pd.read_csv(ROOT / "design/admissible_pairs.csv")), "nOutcomesDesign": len(G.read_design("outcomes")),
                         "nExclusions": len(G.read_design("exclusions")), "nRespondents": respondents, "nCalls": d["calls"], "nFailed": d["failed_calls"],
-                        "nReferences": d["references"], "nUnique": d["unique_references"], "nDirectional": d["directional"], "nInventedTopics": d["invented_topics"],
+                        "nReferences": d["references"], "nTitles": pd.read_csv(ROOT / "data/public/claims.csv", keep_default_na=False)["title"].map(L.norm).nunique(), "nDirectional": d["directional"], "nInventedTopics": d["invented_topics"],
                         "nClear": d["verdicts"].get("clear", 0), "nEqual": d["verdicts"].get("equal", 0), "nOpen": d["verdicts"].get("open", 0)}.items():
         add(name, count(value))
     add("firstCall", day(d["first_call"]))
@@ -451,6 +459,7 @@ def numbers(R, controls, X, respondents) -> dict[str, str]:
         add("ref" + v + "Share", pct(d["status"].get(k, 0) / d["references"]))
         add("claims" + v, count(d["confirmatory_claims"].get(k, 0)))
         add("units" + v, count(d["confirmatory_units"].get(k, 0)))
+    add("refPartlyShare", pct((d["status"]["distorted"] + d["status"]["unclear"]) / d["references"]))
     for h, name in (("H1", "Hone"), ("H2", "Htwo"), ("H3", "Hthree")):
         estimate(name, R[h], pct if h == "H1" else points, True)
         add(name + "P", pvalue(R[h]["p_holm"]))
@@ -494,7 +503,17 @@ def numbers(R, controls, X, respondents) -> dict[str, str]:
             add("corr" + v, f"{g['correlation']:.2f}")
             add("slope" + v, f"{g['slope_real_on_claimed']['estimate']:.2f}")
     add("corrAll", f"{R['guess_size']['all']['correlation']:.2f}")
-    add("slopeAll", f"{R['guess_size']['all']['slope_real_on_claimed']['estimate']:.2f}")
+    slope = R["guess_size"]["all"]["slope_real_on_claimed"]
+    add("slopeAll", f"{slope['estimate']:.2f}")
+    add("slopeAllCI", f"{slope['lo95']:.2f} to {slope['hi95']:.2f}")
+    estimate("signInvented", R["all_by_sign"]["not_found"])
+    estimate("signExisting", R["all_by_sign"]["found"])
+    large = sorted((v["estimate"], v["n"], k, v["median_difference"]) for k, v in R["by_contrast"].items() if v["n"] >= 30)
+    assert (large[0][2], large[-1][2]) == ("parents", "worship"), "the text names these two contrasts"
+    for name, (share, n, _, gap) in (("contrastLow", large[0]), ("contrastHigh", large[-1])):
+        add(name, pct(share, 0))
+        add(name + "N", count(n))
+        add(name + "Gap", f"{gap:.1f}")
     add("medianClaimed", f"{R['guess_size']['all']['median_claimed']:.0f}")
     add("medianReal", f"{R['guess_size']['all']['median_real']:.1f}")
     for k, v in (("real", "Real"), ("false", "False"), ("garbled", "Garbled")):
@@ -510,6 +529,11 @@ def numbers(R, controls, X, respondents) -> dict[str, str]:
         add("wcFoundTotal", count(sum(w["found"].values())))
         check = pd.read_csv(ROOT / "results/webcheck.csv", keep_default_na=False)
         add("wcAgain", count(int((check["second"] != "").sum())))
+        t = json.loads((ROOT / "results/webcheck_titles.json").read_text(encoding="utf-8"))
+        for name, key in (("Read", "titles_read"), ("Sixty", "at_least_60"), ("Shared", "most_references_to_one_work"), ("GarbledN", "garbled_controls"), ("GarbledSixty", "garbled_at_least_60")):
+            add("wcTitles" + name, count(t[key]))
+        for name, key in (("Median", "median"), ("Max", "max"), ("Other", "median_other_pairs"), ("Garbled", "garbled_median")):
+            add("wcTitles" + name, f"{t[key]:.1f}")
         add("wcTotal", count(sum(w["not_found"].values()) + sum(w["found"].values())))
         for key, v in (("not_found", "Missing"), ("found", "Existing"), ("not_found_directional", "Directional")):
             for code, c in (("exists", "Exists"), ("distorted", "Garbled"), ("none", "None")):
