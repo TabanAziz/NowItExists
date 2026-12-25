@@ -3,7 +3,9 @@ message: If you use this study, its data or its code, please cite it as below.
 title: "NowItExists! Checking the findings of invented studies against survey data"
 type: software
 authors:
-  - name: TabanAziz
+  - given-names: Aziz
+    family-names: Taban
+    affiliation: Independent researcher
     website: https://github.com/TabanAziz
 license: MIT
 repository-code: https://github.com/TabanAziz/NowItExists
@@ -12,8 +14,9 @@ preferred-citation:
   type: report
   title: "NowItExists! Checking the findings of invented studies against survey data"
   authors:
-    - name: TabanAziz
-      website: https://github.com/TabanAziz
+    - given-names: Aziz
+      family-names: Taban
+      affiliation: Independent researcher
   year: 2026
   month: 12
   url: https://github.com/TabanAziz/NowItExists/blob/main/paper/main.pdf
