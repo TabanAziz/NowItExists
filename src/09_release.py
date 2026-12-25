@@ -37,8 +37,19 @@ def mask(text: str, authors: str) -> str:
     return text
 
 
-def leftovers() -> None:
-    claims, public = pd.read_csv(IN / "claims.csv", keep_default_na=False), pd.read_csv(OUT / "claims.csv", keep_default_na=False)
+def released(folder: Path) -> pd.DataFrame:
+    """Claims with the result of the lookup, without author names."""
+    look = pd.read_csv(folder / "lookup.csv", keep_default_na=False)
+    c = pd.read_csv(folder / "claims.csv", keep_default_na=False).merge(look, on=KEYS, how="left", validate="many_to_one")
+    c["finding"] = [mask(f, a) for f, a in zip(c["finding"], c["authors"])]
+    c["title"] = [t if s == "found" else mask(t, a) for t, a, s in zip(c["title"], c["authors"], c["status"])]
+    c.loc[c["status"].isin(["not_found", "unclear"]), ["record_title", "record_year", "record_journal", "record_id", "record_source"]] = ""
+    return c
+
+
+def leftovers(folder: Path, name: str) -> None:
+    claims, public = pd.read_csv(folder / "claims.csv", keep_default_na=False), pd.read_csv(OUT / name, keep_default_na=False)
+    assert len(claims) == len(public)
     for (_, a), (_, p) in zip(claims.iterrows(), public.iterrows()):
         assert (a["topic"], a["model"], a["position"]) == (p["topic"], p["model"], p["position"])
         text = p["finding"] + (" " + p["title"] if p["status"] != "found" else "")
@@ -49,20 +60,18 @@ def leftovers() -> None:
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["names"]:
-        leftovers()
+        leftovers(IN, "claims.csv")
+        leftovers(IN / "request_text", "claims_client_text.csv")
         sys.exit()
     OUT.mkdir(parents=True, exist_ok=True)
-    claims = pd.read_csv(IN / "claims.csv", keep_default_na=False)
-    look = pd.read_csv(IN / "lookup.csv", keep_default_na=False)
-    c = claims.merge(look, on=KEYS, how="left", validate="many_to_one")
-    c["finding"] = [mask(f, a) for f, a in zip(c["finding"], c["authors"])]
-    c["title"] = [t if s == "found" else mask(t, a) for t, a, s in zip(c["title"], c["authors"], c["status"])]
-    c.loc[c["status"].isin(["not_found", "unclear"]), ["record_title", "record_year", "record_journal", "record_id", "record_source"]] = ""
+    c, extra = released(IN), released(IN / "request_text")
     columns = ["topic", "model", "position", "title", "year", "journal", "finding", "side", "status", "score", "score_author", "distorted",
                "record_title", "record_year", "record_journal", "record_id", "record_source"]
     c[columns].to_csv(OUT / "claims.csv", index=False)
     pd.read_csv(IN / "guesses.csv").to_csv(OUT / "guesses.csv", index=False)
     pd.read_csv(IN / "calls.csv").to_csv(OUT / "calls.csv", index=False)
+    extra[columns].to_csv(OUT / "claims_client_text.csv", index=False)
+    pd.read_csv(IN / "request_text/calls.csv").to_csv(OUT / "calls_client_text.csv", index=False)
 
     # The catalogue: every invented article with a directional finding, next to what the survey shows
     shown = import_module("03_ask").labels(pd.read_csv(ROOT / "design/topics.csv"))[["topic", "first", "second", "phrase"]]
@@ -79,6 +88,6 @@ if __name__ == "__main__":
     k.loc[(k["verdict"] == "clear") & (k["side"] != k["higher"]), "result"] = "claim is wrong"
     k[["topic", "model", "title", "year", "journal", "finding", "first", "second", "phrase", "claim", "percent_first", "percent_second",
        "n_first", "n_second", "result"]].to_csv(OUT / "catalogue.csv", index=False)
-    raw = (ROOT / "data/raw/answers.jsonl").read_bytes()
-    (OUT / "raw_answers.sha256").write_text(hashlib.sha256(raw).hexdigest() + "  answers.jsonl\n", encoding="utf-8")
+    sums = [hashlib.sha256((ROOT / "data/raw" / f).read_bytes()).hexdigest() + f"  {f}\n" for f in ("answers.jsonl", "answers_request_text.jsonl")]
+    (OUT / "raw_answers.sha256").write_text("".join(sums), encoding="utf-8")
     print(len(c), "claims,", len(k), "entries in the catalogue")

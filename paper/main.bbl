@@ -1,0 +1,210 @@
+\begin{thebibliography}{26}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agrawal et~al.(2024)Agrawal, Suzgun, Mackey, and
+  Kalai]{agrawal2024hallucinating}
+Ayush Agrawal, Mirac Suzgun, Lester Mackey, and Adam Kalai.
+\newblock Do language models know when they're hallucinating references?
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  {EACL} 2024}, pages 912--928, 2024.
+\newblock \doi{10.18653/v1/2024.findings-eacl.62}.
+
+\bibitem[Ahler and Sood(2018)]{ahler2018parties}
+Douglas~J. Ahler and Gaurav Sood.
+\newblock The parties in our heads: Misperceptions about party composition and
+  their consequences.
+\newblock \emph{The Journal of Politics}, 80\penalty0 (3):\penalty0 964--981,
+  2018.
+\newblock \doi{10.1086/697253}.
+
+\bibitem[Argyle et~al.(2023)Argyle, Busby, Fulda, Gubler, Rytting, and
+  Wingate]{argyle2023out}
+Lisa~P. Argyle, Ethan~C. Busby, Nancy Fulda, Joshua~R. Gubler, Christopher
+  Rytting, and David Wingate.
+\newblock Out of one, many: Using language models to simulate human samples.
+\newblock \emph{Political Analysis}, 31\penalty0 (3):\penalty0 337--351, 2023.
+\newblock \doi{10.1017/pan.2023.2}.
+
+\bibitem[Ashokkumar et~al.(2026)Ashokkumar, Hewitt, Ghezae, and
+  Willer]{ashokkumar2026predict}
+Ashwini Ashokkumar, Luke Hewitt, Isaias Ghezae, and Robb Willer.
+\newblock Large language models can predict the results of social science
+  experiments.
+\newblock \emph{Nature}, 656\penalty0 (8126):\penalty0 115--122, 2026.
+\newblock \doi{10.1038/s41586-026-10742-x}.
+
+\bibitem[Baethge and Jergas(2025)]{baethge2025quotation}
+Christopher Baethge and Hannah Jergas.
+\newblock Systematic review and meta-analysis of quotation inaccuracy in
+  medicine.
+\newblock \emph{Research Integrity and Peer Review}, 10\penalty0 (1):\penalty0
+  13, 2025.
+\newblock \doi{10.1186/s41073-025-00173-z}.
+
+\bibitem[Bisbee et~al.(2024)Bisbee, Clinton, Dorff, Kenkel, and
+  Larson]{bisbee2024synthetic}
+James Bisbee, Joshua~D. Clinton, Cassy Dorff, Brenton Kenkel, and Jennifer~M.
+  Larson.
+\newblock Synthetic replacements for human survey data? {The} perils of large
+  language models.
+\newblock \emph{Political Analysis}, 32\penalty0 (4):\penalty0 401--416, 2024.
+\newblock \doi{10.1017/pan.2024.5}.
+
+\bibitem[Bordalo et~al.(2016)Bordalo, Coffman, Gennaioli, and
+  Shleifer]{bordalo2016stereotypes}
+Pedro Bordalo, Katherine Coffman, Nicola Gennaioli, and Andrei Shleifer.
+\newblock Stereotypes.
+\newblock \emph{The Quarterly Journal of Economics}, 131\penalty0 (4):\penalty0
+  1753--1794, 2016.
+\newblock \doi{10.1093/qje/qjw029}.
+
+\bibitem[Cameron et~al.(2011)Cameron, Gelbach, and Miller]{cameron2011robust}
+A.~Colin Cameron, Jonah~B. Gelbach, and Douglas~L. Miller.
+\newblock Robust inference with multiway clustering.
+\newblock \emph{Journal of Business \& Economic Statistics}, 29\penalty0
+  (2):\penalty0 238--249, 2011.
+\newblock \doi{10.1198/jbes.2010.07136}.
+
+\bibitem[Chen et~al.(2026)Chen, Zhu, and Zheng]{chen2026synthetic}
+Zihan Chen, Di~Zhu, and Lei~Nico Zheng.
+\newblock When synthetic users fail: {A} cross-domain benchmark of
+  {LLM}-simulated human survey responses.
+\newblock \emph{arXiv preprint arXiv:2607.26348}, 2026.
+
+\bibitem[Davern et~al.(2026)Davern, Bautista, Freese, Herd, and
+  Morgan]{davern2026gss}
+Michael Davern, Rene Bautista, Jeremy Freese, Pamela Herd, and Stephen~L.
+  Morgan.
+\newblock General {Social} {Survey} 1972-2024.
+\newblock [Machine-readable data file]. Principal Investigator, Michael Davern;
+  Co-Principal Investigators, Rene Bautista, Jeremy Freese, Pamela Herd, and
+  Stephen L. Morgan. NORC ed. Chicago. 1 datafile (Release 3a) and 1 codebook
+  (2024 Release 3a), 2026.
+\newblock URL \url{https://gss.norc.org}.
+
+\bibitem[Gao et~al.(2023)Gao, Yen, Yu, and Chen]{gao2023enabling}
+Tianyu Gao, Howard Yen, Jiatong Yu, and Danqi Chen.
+\newblock Enabling large language models to generate text with citations.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
+  Natural Language Processing}, pages 6465--6488, 2023.
+\newblock \doi{10.18653/v1/2023.emnlp-main.398}.
+
+\bibitem[Gravel et~al.(2023)Gravel, D'Amours-Gravel, and
+  Osmanlliu]{gravel2023learning}
+Jocelyn Gravel, Madeleine D'Amours-Gravel, and Esli Osmanlliu.
+\newblock Learning to fake it: Limited responses and fabricated references
+  provided by {ChatGPT} for medical questions.
+\newblock \emph{Mayo Clinic Proceedings: Digital Health}, 1\penalty0
+  (3):\penalty0 226--234, 2023.
+\newblock \doi{10.1016/j.mcpdig.2023.05.004}.
+
+\bibitem[{\.I}lter(2026)]{ilter2026phantom}
+H.~Kemal {\.I}lter.
+\newblock Phantom citations or phantom detectors? {A} source-level re-audit of
+  reference integrity in {AI} survey papers.
+\newblock \emph{arXiv preprint arXiv:2601.17431}, 2026.
+
+\bibitem[Khurana et~al.(2026)Khurana, RN, and Kumar]{khurana2026authority}
+Aryan Khurana, Aravind~Ramana RN, and Dhruv Kumar.
+\newblock Authority, truth, and citation bias: {A} large-scale multi-domain
+  benchmark for studying epistemic susceptibility in large language models.
+\newblock \emph{arXiv preprint arXiv:2606.13104}, 2026.
+
+\bibitem[Lakens(2017)]{lakens2017equivalence}
+Dani{\"e}l Lakens.
+\newblock Equivalence tests: {A} practical primer for t tests, correlations,
+  and meta-analyses.
+\newblock \emph{Social Psychological and Personality Science}, 8\penalty0
+  (4):\penalty0 355--362, 2017.
+\newblock \doi{10.1177/1948550617697177}.
+
+\bibitem[Lippert et~al.(2024)Lippert, Dreber, Johannesson, Tierney, Cyrus-Lai,
+  Uhlmann, {Emotion Expression Collaboration}, and Pfeiffer]{lippert2024can}
+Steffen Lippert, Anna Dreber, Magnus Johannesson, Warren Tierney, Wilson
+  Cyrus-Lai, Eric~Luis Uhlmann, {Emotion Expression Collaboration}, and Thomas
+  Pfeiffer.
+\newblock Can large language models help predict results from a complex
+  behavioural science study?
+\newblock \emph{Royal Society Open Science}, 11\penalty0 (9):\penalty0 240682,
+  2024.
+\newblock \doi{10.1098/rsos.240682}.
+
+\bibitem[Liu et~al.(2023)Liu, Zhang, and Liang]{liu2023evaluating}
+Nelson Liu, Tianyi Zhang, and Percy Liang.
+\newblock Evaluating verifiability in generative search engines.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  {EMNLP} 2023}, pages 7001--7025, 2023.
+\newblock \doi{10.18653/v1/2023.findings-emnlp.467}.
+
+\bibitem[Lumley(2004)]{lumley2004analysis}
+Thomas Lumley.
+\newblock Analysis of complex survey samples.
+\newblock \emph{Journal of Statistical Software}, 9\penalty0 (8):\penalty0
+  1--19, 2004.
+\newblock \doi{10.18637/jss.v009.i08}.
+
+\bibitem[Queen and Zou(2026)]{queen2026shelf}
+Owen Queen and James Zou.
+\newblock The shelf life of {LLM} findings.
+\newblock \emph{arXiv preprint arXiv:2612.14811}, 2026.
+
+\bibitem[Russinovich et~al.(2026)Russinovich, Siva~Kumar, and
+  Salem]{russinovich2026phantom}
+Mark Russinovich, Ram~Shankar Siva~Kumar, and Ahmed Salem.
+\newblock Phantom references: Hallucinated citations that survive peer review
+  at top-tier conferences.
+\newblock \emph{arXiv preprint arXiv:2607.00738}, 2026.
+
+\bibitem[Santurkar et~al.(2023)Santurkar, Durmus, Ladhak, Lee, Liang, and
+  Hashimoto]{santurkar2023whose}
+Shibani Santurkar, Esin Durmus, Faisal Ladhak, Cinoo Lee, Percy Liang, and
+  Tatsunori Hashimoto.
+\newblock Whose opinions do language models reflect?
+\newblock In \emph{Proceedings of the 40th International Conference on Machine
+  Learning}, volume 202, pages 29971--30004, 2023.
+
+\bibitem[Shi et~al.(2026)Shi, Sun, Zhang, Sun, Chawla, and
+  Ye]{shi2026citeaudit}
+Kaiwen Shi, Weixiang Sun, Zheyuan Zhang, Lichao Sun, Nitesh~V. Chawla, and
+  Yanfang Ye.
+\newblock {CiteAudit}: You cited it, but did you read it? {A} benchmark for
+  verifying scientific references in the {LLM} era.
+\newblock \emph{arXiv preprint arXiv:2602.23452}, 2026.
+
+\bibitem[Walters and Wilder(2023)]{walters2023fabrication}
+William~H. Walters and Esther~Isabelle Wilder.
+\newblock Fabrication and errors in the bibliographic citations generated by
+  {ChatGPT}.
+\newblock \emph{Scientific Reports}, 13\penalty0 (1):\penalty0 14045, 2023.
+\newblock \doi{10.1038/s41598-023-41032-5}.
+
+\bibitem[Wu et~al.(2025)Wu, Wu, Wei, Zhang, Casasola, Nguyen, Riantawan, Shi,
+  Ho, and Zou]{wu2025automated}
+Kevin Wu, Eric Wu, Kevin Wei, Angela Zhang, Allison Casasola, Teresa Nguyen,
+  Sith Riantawan, Patricia Shi, Daniel Ho, and James Zou.
+\newblock An automated framework for assessing how well {LLMs} cite relevant
+  medical references.
+\newblock \emph{Nature Communications}, 16\penalty0 (1):\penalty0 3615, 2025.
+\newblock \doi{10.1038/s41467-025-58551-6}.
+
+\bibitem[Zhao et~al.(2026)Zhao, Wang, Stuart, De~Vaan, Ginsparg, and
+  Yin]{zhao2026hallucinations}
+Zhenyue Zhao, Yihe Wang, Toby Stuart, Mathijs De~Vaan, Paul Ginsparg, and Yian
+  Yin.
+\newblock {LLM} hallucinations in the wild: Large-scale evidence from
+  non-existent citations.
+\newblock \emph{arXiv preprint arXiv:2605.07723}, 2026.
+
+\bibitem[Zuccon et~al.(2023)Zuccon, Koopman, and Shaik]{zuccon2023chatgpt}
+Guido Zuccon, Bevan Koopman, and Razia Shaik.
+\newblock {ChatGPT} hallucinates when attributing answers.
+\newblock In \emph{Proceedings of the Annual International {ACM} {SIGIR}
+  Conference on Research and Development in Information Retrieval in the {Asia}
+  {Pacific} Region}, pages 46--51, 2023.
+\newblock \doi{10.1145/3624918.3625329}.
+
+\end{thebibliography}

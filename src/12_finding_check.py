@@ -84,9 +84,11 @@ def join() -> None:
     chance = sum((a == x).mean() * (b == x).mean() for x in CODES)
     R = {"first_part": {"agreement": float((a == b).mean()), "kappa": float(((a == b).mean() - chance) / (1 - chance))}}
 
-    more = pd.read_csv(WORK / "key_rest.csv").set_index("id")
-    more["code"], more["part"] = pd.concat([read(f"run_rest{i}.csv") for i in (1, 2, 3, 4)]), 2
-    k = pd.concat([k, more]).reset_index()
+    for part, name, files in ((2, "rest", 4), (3, "third", 2)):
+        more = pd.read_csv(WORK / f"key_{name}.csv").set_index("id")
+        more["code"], more["part"] = pd.concat([read(f"run_{name}{i}.csv") for i in range(1, files + 1)]), part
+        k = pd.concat([k, more])
+    k = k.reset_index()
     assert k["code"].isin(CODES).all() and k["id"].is_unique, k[~k["code"].isin(CODES)]["id"].tolist()
     k = k.merge(claims()[[*KEY, "gid", "oid", "battery", "correct"]], on=KEY, validate="one_to_one")
     k["same"] = (k["code"] == "same").astype(float)
@@ -101,6 +103,10 @@ def join() -> None:
     R["main"] = gap(mistral[mistral["code"] == "same"])                 # the test fixed in the plan, deviation 6
     R["second_part_other"] = gap(mistral[mistral["code"] == "other"])
     everything = k[k["model"] == "mistral"]                             # complete for this model
+    d = k[k["model"] == "deepseek"]
+    new = d[(d["status"] == "not_found") | (d["part"] == 3)]            # third part: new existing against all invented
+    R["deepseek"] = {"before": gap(d[(d["part"] < 3) & (d["code"] == "same")]), "main": gap(new[new["code"] == "same"]),
+                     "other": gap(new[new["code"] == "other"]), "all": {c: gap(d[d["code"] == c]) for c in ("same", "other")}}
     R["mistral"] = {c: gap(everything[everything["code"] == c]) for c in ("same", "other")} | {
         "share_same": {s: A.mean_test(everything[everything["status"] == s], y="same") for s in ("not_found", "found")}}
     R["all_models"] = {c: gap(k[k["code"] == c]) for c in ("same", "other")}

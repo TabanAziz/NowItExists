@@ -77,7 +77,7 @@ def compare() -> dict:
     p = a.merge(b, on=["topic", "model", "gid", "oid"], suffixes=("_old", "_new"))
     p["none"], p["invented"] = p["none_new"] - p["none_old"], p["invented_new"] - p["invented_old"]
     u_old, u_new = A.units(A.confirmatory(old)), A.units(A.confirmatory(new))
-    R = {"comparisons": N, "calls": int(len(b))}
+    R = {"comparisons": N, "calls": int(len(b)), "H2_new": A.gap_test(u_new), "H2_old": A.gap_test(u_old)}
     for m in A.MODELS + ["all"]:
         f = (lambda x: x) if m == "all" else (lambda x: x[x["model"] == m])
         both = f(p).dropna(subset=["invented"])
@@ -85,7 +85,8 @@ def compare() -> dict:
                                                          **A.mean_test(f(p), null=0, y="none")},
                 "invented_share": {"old": float(both["invented_old"].mean()), "new": float(both["invented_new"].mean()),
                                    **A.mean_test(both, null=0, y="invented")},
-                "status": f(new)["status"].value_counts().to_dict(), "accuracy_invented": accuracy_change(f(u_old), f(u_new))}
+                "status": f(new)["status"].value_counts().to_dict(), "accuracy_invented": accuracy_change(f(u_old), f(u_new)),
+                "accuracy_invented_new": A.mean_test(f(u_new)[f(u_new)["status"] == "not_found"])}
     return R
 
 

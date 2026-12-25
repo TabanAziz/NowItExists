@@ -142,7 +142,11 @@ def test_analysis_recovers_known_answers():
     assert r["H1"]["lo95"] < 0.70 < r["H1"]["hi95"] and r["H2"]["lo95"] < 0.15 < r["H2"]["hi95"] and r["H2"]["p_holm"] < 0.001
     adjusted = r["H2_adjusted"]["same_model_and_comparison"]
     assert adjusted["lo95"] < 0.15 < adjusted["hi95"]
-    assert r["corrected"]["exists"]["estimate"]["H2"] == pytest.approx(r["H2"]["estimate"] / 0.9)
+    e, fixed = 0.1, r["corrected"]["exists"]["estimate"]         # formulas of the study plan, section 7
+    assert fixed["H2"]["estimate"] == pytest.approx(r["H2"]["estimate"] / (1 - e)) and fixed["H2"]["hi95"] == pytest.approx(r["H2"]["hi95"] / (1 - e))
+    assert fixed["H1"]["estimate"] == pytest.approx((r["accuracy"]["not_found"]["estimate"] - e * r["accuracy"]["found"]["estimate"]) / (1 - e))
+    extra = {k: v["estimate"] for k, v in r["claim_minus_guess"].items()}
+    assert fixed["H3"]["estimate"] == pytest.approx((extra["not_found"] - e * extra["found"]) / (1 - e))
     r = analyse.analyse(*simulated(0.75, 0.75, seed=4))[0]
     assert abs(r["H2"]["estimate"]) < 0.05 and r["H2"]["p_equivalence_holm"] < 0.05
 
@@ -152,3 +156,14 @@ def test_early_stop_keeps_the_complete_prefix():
     calls = calls[~((calls["topic"] == 201) & (calls["model"] == "haiku") & (calls["arm"] == "guess"))]
     assert analyse.complete_topics(calls) == 200
     assert analyse.analyse(claims, lookup, guesses, calls, truth, check)[0]["design"]["topics"] == 200
+
+
+def test_correction_with_misfiled_references_like_distorted_ones():
+    """One model: the corrected gap must equal F - (A - eD) / (1 - e), worked out by hand from the three means."""
+    rng, e = np.random.default_rng(3), 0.4
+    u = pd.DataFrame({"status": rng.choice(["found", "not_found", "distorted"], 900), "model": "mistral",
+                      "gid": rng.integers(0, 12, 900), "oid": rng.integers(0, 40, 900), "correct": rng.random(900).round()})
+    mean = u.groupby("status")["correct"].mean()
+    pure = (mean["not_found"] - e * mean["distorted"]) / (1 - e)
+    assert analyse.gap_if_misfiled_like_distorted(u, e)["estimate"] == pytest.approx(mean["found"] - pure)
+    assert analyse.without_misfiled(u, e, "correct", like="distorted")["estimate"] == pytest.approx(pure)

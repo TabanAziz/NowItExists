@@ -97,6 +97,28 @@ def tests(claims, g, weights=False, outcome="oid"):
             "H3": mean_test(pair, null=0, margin=0.05, y="extra", weights=w3, outcome=outcome)}
 
 
+def without_misfiled(u, e, y, margin=None, like="found"):
+    """(A - eF) / (1 - e): the mean A for not-found articles freed of a share e that behaves like the mean F of another status; e is taken as known."""
+    u = u[u["status"].isin(["not_found", like])]
+    inv = (u["status"] == "not_found").to_numpy(float)
+    return summary(ols_twoway(u[y], np.column_stack([(1 - e) * inv, 1 - inv + e * inv]), u["gid"], u["oid"]), margin=margin)
+
+
+def gap_if_misfiled_like_distorted(u, e, margin=0.10):
+    """Found minus not found as in H2, after a share e of the not-found articles is taken out that behaves like the distorted ones.
+
+    With F and D as the gaps of found and distorted to not found, the corrected gap is F + kD with k = e / (1 - e)."""
+    u, k = u[u["status"].isin(["found", "not_found", "distorted"])], e / (1 - e)
+    found, distorted = (u["status"] == "found").to_numpy(float), (u["status"] == "distorted").to_numpy(float)
+    X = np.column_stack([found, distorted - k * found] + [(u["model"] == m).to_numpy(float) for m in MODELS if (u["model"] == m).any()])
+    return summary(ols_twoway(u["correct"], X, u["gid"], u["oid"]), margin=margin)
+
+
+def scaled(t, by, margin):
+    fit = {"beta": [t["estimate"] * by], "se": [t["se"] * by], "df": t["df"], "n": t["n"]}
+    return summary(fit, margin=margin)
+
+
 def analyse(claims, lookup, guesses, calls, truth, webcheck=None):
     n_topics = complete_topics(calls)
     claims, guesses, calls, truth = (f[f["topic"] <= n_topics] for f in (claims, guesses, calls, truth))
@@ -152,7 +174,7 @@ def analyse(claims, lookup, guesses, calls, truth, webcheck=None):
             "calls": int(len(k)), "failed": int((~ok).sum()), "declined": int((ok & (k["references"] == 0)).sum()), "references": int(len(cm)),
             "status": cm["status"].value_counts().to_dict(), "sides": cm["side"].value_counts().to_dict(),
             "topics_with_invented": int(cm.loc[cm["status"] == "not_found", "topic"].nunique()),
-            "accuracy": {s: mean_test(um[um["status"] == s]) for s in ("not_found", "found")},
+            "accuracy": {s: mean_test(um[um["status"] == s]) for s in STATUSES},
             "accuracy_guess": mean_test(gm), "tests": tests(clear[clear["model"] == m], gm) if enough else None}
 
     # ---- H2 with less room for confounding
@@ -171,15 +193,30 @@ def analyse(claims, lookup, guesses, calls, truth, webcheck=None):
         for name, codes in (("exists", ["exists"]), ("exists_or_distorted", ["exists", "distorted"])):
             hits, k = int(inv["code"].isin(codes).sum()), len(inv)
             interval = stats.binomtest(hits, k).proportion_ci(method="wilson")
-            acc = lambda s: R["accuracy"][s]["estimate"]
-            extra = lambda s: R["claim_minus_guess"][s]["estimate"]
-            R["corrected"][name] = {at: {"share": e, "H1": (acc("not_found") - e * acc("found")) / (1 - e), "H2": R["H2"]["estimate"] / (1 - e),
-                                         "H3": (extra("not_found") - e * extra("found")) / (1 - e)}
+            R["corrected"][name] = {at: {"share": e, "H1": without_misfiled(u, e, "correct"), "H2": scaled(R["H2"], 1 / (1 - e), 0.10),
+                                         "H3": without_misfiled(pd.concat(pair.values()), e, "extra", 0.05)}
                                     for at, e in (("estimate", hits / k), ("low", interval.low), ("high", interval.high))}
+
+        # ---- added after the results were known: the same correction if misfiled references behave like those that the lookup called distorted
+        if (u["status"] == "distorted").sum() > 30:
+            e, both = R["corrected"]["exists_or_distorted"]["estimate"]["share"], u[u["status"].isin(["found", "distorted"])]
+            X = np.column_stack([both["status"] == "distorted"] + [both["model"] == m for m in MODELS if (both["model"] == m).any()]).astype(float)
+            R["corrected_like_distorted"] = {"share": e, "accuracy_distorted": mean_test(u[u["status"] == "distorted"]),
+                                             "distorted_minus_found": summary(ols_twoway(both["correct"], X, both["gid"], both["oid"])),
+                                             "H1": without_misfiled(u, e, "correct", like="distorted"), "H2": gap_if_misfiled_like_distorted(u, e)}
 
     if webcheck is not None and set(KEYS) <= set(webcheck):     # added after the results were known: accuracy by outcome of the web check
         seen = clear.merge(webcheck[KEYS + ["code"]], on=KEYS)
         R["webcheck_accuracy"] = {s: {k: {"right": int(y["correct"].sum()), "claims": int(len(y))} for k, y in x.groupby("code")} for s, x in seen.groupby("status")}
+
+    # ---- added after the results were known: references that name the survey itself, and how much each model counts in H2
+    text = c[[x for x in ("title", "finding", "journal") if x in c]].astype(str).agg(" ".join, axis=1).str.contains(r"\bGSS\b|General Social Survey", regex=True)
+    R["names_survey"] = {s: {"share": float(text[c["status"] == s].mean()), "references": int(text[c["status"] == s].sum()),
+                             "accuracy_with": mean_test(units(clear[(clear["status"] == s) & text[clear.index]])),
+                             "accuracy_without": mean_test(units(clear[(clear["status"] == s) & ~text[clear.index]]))} for s in ("not_found", "found")}
+    size = u.groupby(["model", "status"]).size().unstack(fill_value=0)
+    weight = size["not_found"] * size["found"] / (size["not_found"] + size["found"])
+    R["H2_weight_by_model"] = (weight / weight.sum()).to_dict()
 
     # ---- same or opposite direction as the model's own guess
     a = c[c["side"].isin(SIDES)].merge(guesses[guesses["side"].isin(SIDES)][["topic", "model", "side"]].rename(columns={"side": "guess"}), on=["topic", "model"])

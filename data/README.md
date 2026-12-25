@@ -6,10 +6,12 @@
 |---|---|---|
 | `public/claims.csv` | cited article | title, year, journal and finding as the model gave them; `side` is the group that the model called higher (`first`, `second`, `none`, `not_reported`); `status` is the result of the lookup (`found`, `distorted`, `unclear`, `not_found`); `score` is the title similarity of the best record, `score_author` that of the best record with a shared author; `record_*` describes the matching record |
 | `public/guesses.csv` | bare guess | group called higher and the two guessed percentages |
-| `public/calls.csv` | call | prompt (`arm`: `cite` or `guess`), whether the answer could be read, whether its list was `recovered` from brackets that do not match, number of references, client and version, time, cost |
+| `public/calls.csv` | call | prompt (`arm`: `cite` or `guess`), whether the answer could be read, whether its list was `recovered` from brackets that do not match, number of references, client and version, time, cost; `attempts` counts those of the last run only, so its sum for Vibe (9,128) is 54 below the 9,182 attempts in all, because 18 calls had failed in an earlier run |
 | `public/catalogue.csv` | claim on an invented article that names a group | what the article is said to have found, next to the percentages in the survey |
-| `public/raw_answers.sha256` | | checksum of the raw answers |
+| `public/claims_client_text.csv`, `public/calls_client_text.csv` | cited article, call | the added check: the first 300 comparisons asked again with other client text, same columns as above |
+| `public/raw_answers.sha256` | | checksums of the raw answers |
 | `../results/truth.csv` | comparison and survey window | percentages of both groups, difference, standard error, intervals, verdict |
+| `../results/finding_check.csv` | coded finding sentence | whether the sentence reports the comparison (`same`, `opposite`, `other`), with the runs of the first 300 (`part` 1); `part` 2 and 3 were coded once; rules in `design/finding_check.md` |
 | `../results/webcheck.csv` | reference in the web check | codes of the first and second run and the address of the evidence |
 
 Many invented articles carry the names of real researchers. The files therefore have no author column, and the cited surnames are replaced by `[author]` in the findings and in titles that do not belong to a real article. The web check file gives a title only for works that exist, because the other addresses lead to pages about the people named. The raw answers contain the names and are not released.

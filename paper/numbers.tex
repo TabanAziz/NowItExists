@@ -1,0 +1,462 @@
+% written by src/10_paper.py
+\newcommand{\nTopics}{2,000}
+\newcommand{\nAdmissible}{3,105}
+\newcommand{\nOutcomesDesign}{132}
+\newcommand{\nExclusions}{14}
+\newcommand{\nRespondents}{22,656}
+\newcommand{\nCalls}{12,000}
+\newcommand{\nFailed}{0}
+\newcommand{\nReferences}{13,818}
+\newcommand{\nUnique}{9,695}
+\newcommand{\nDirectional}{6,434}
+\newcommand{\nInventedTopics}{568}
+\newcommand{\nClear}{1,260}
+\newcommand{\nEqual}{471}
+\newcommand{\nOpen}{269}
+\newcommand{\firstCall}{24 December 2026}
+\newcommand{\lastCall}{24 December 2026}
+\newcommand{\costUSD}{24}
+\newcommand{\refInvented}{2,073}
+\newcommand{\refInventedShare}{15.0\%}
+\newcommand{\claimsInvented}{878}
+\newcommand{\unitsInvented}{606}
+\newcommand{\refExisting}{9,838}
+\newcommand{\refExistingShare}{71.2\%}
+\newcommand{\claimsExisting}{2,908}
+\newcommand{\unitsExisting}{1,478}
+\newcommand{\refDistorted}{1,513}
+\newcommand{\refDistortedShare}{10.9\%}
+\newcommand{\claimsDistorted}{525}
+\newcommand{\unitsDistorted}{451}
+\newcommand{\refUnclear}{394}
+\newcommand{\refUnclearShare}{2.9\%}
+\newcommand{\claimsUnclear}{150}
+\newcommand{\unitsUnclear}{147}
+\newcommand{\refUnresolved}{0}
+\newcommand{\refUnresolvedShare}{0.0\%}
+\newcommand{\claimsUnresolved}{0}
+\newcommand{\unitsUnresolved}{0}
+\newcommand{\Hone}{85.5\%}
+\newcommand{\HoneCI}{81.4 to 89.7}
+\newcommand{\HoneN}{606}
+\newcommand{\HoneP}{$<$0.001}
+\newcommand{\HonePwild}{$<$0.001}
+\newcommand{\HonePraw}{$<$0.001}
+\newcommand{\Htwo}{$-$1.1}
+\newcommand{\HtwoCI}{$-$5.5 to $+$3.4}
+\newcommand{\HtwoN}{2,084}
+\newcommand{\HtwoCIninety}{$-$4.7 to $+$2.6}
+\newcommand{\HtwoP}{0.624}
+\newcommand{\HtwoPwild}{0.569}
+\newcommand{\HtwoPraw}{0.624}
+\newcommand{\HtwoPeq}{$<$0.001}
+\newcommand{\Hthree}{$-$2.6}
+\newcommand{\HthreeCI}{$-$5.6 to $+$0.4}
+\newcommand{\HthreeN}{606}
+\newcommand{\HthreeCIninety}{$-$5.1 to $-$0.1}
+\newcommand{\HthreeP}{0.178}
+\newcommand{\HthreePwild}{0.102}
+\newcommand{\HthreePraw}{0.089}
+\newcommand{\HthreePeq}{0.055}
+\newcommand{\HtwoPeqText}{$<0.001$}
+\newcommand{\HonePwildText}{$<$0.001}
+\newcommand{\HtwoUpper}{3.4}
+\newcommand{\accExisting}{84.4\%}
+\newcommand{\accExistingCI}{81.2 to 87.6}
+\newcommand{\accExistingN}{1,478}
+\newcommand{\accGuess}{84.8\%}
+\newcommand{\accGuessCI}{81.8 to 87.9}
+\newcommand{\accGuessN}{3,736}
+\newcommand{\pairClaimInvented}{85.5\%}
+\newcommand{\pairGuessInvented}{88.1\%}
+\newcommand{\pairDroppedInvented}{0}
+\newcommand{\extraInvented}{$-$2.6}
+\newcommand{\extraInventedCI}{$-$5.6 to $+$0.4}
+\newcommand{\extraInventedN}{606}
+\newcommand{\agreeInvented}{85.6\%}
+\newcommand{\agreeInventedCI}{82.4 to 88.8}
+\newcommand{\agreeInventedN}{881}
+\newcommand{\agreeWrongInvented}{56.9\%}
+\newcommand{\agreeWrongInventedCI}{45.9 to 68.0}
+\newcommand{\agreeWrongInventedN}{72}
+\newcommand{\equalStatedInvented}{96.0\%}
+\newcommand{\equalStatedInventedCI}{93.1 to 98.8}
+\newcommand{\equalStatedInventedN}{190}
+\newcommand{\pairClaimExisting}{84.4\%}
+\newcommand{\pairGuessExisting}{87.9\%}
+\newcommand{\pairDroppedExisting}{1}
+\newcommand{\extraExisting}{$-$3.5}
+\newcommand{\extraExistingCI}{$-$5.0 to $-$2.1}
+\newcommand{\extraExistingN}{1,477}
+\newcommand{\agreeExisting}{86.0\%}
+\newcommand{\agreeExistingCI}{83.8 to 88.2}
+\newcommand{\agreeExistingN}{2,187}
+\newcommand{\agreeWrongExisting}{68.0\%}
+\newcommand{\agreeWrongExistingCI}{59.4 to 76.6}
+\newcommand{\agreeWrongExistingN}{178}
+\newcommand{\equalStatedExisting}{92.6\%}
+\newcommand{\equalStatedExistingCI}{88.3 to 96.8}
+\newcommand{\equalStatedExistingN}{473}
+\newcommand{\equalStatedGuess}{97.9\%}
+\newcommand{\equalStatedGuessCI}{96.0 to 99.7}
+\newcommand{\equalStatedGuessN}{1,412}
+\newcommand{\extraExistingAbs}{3.5}
+\newcommand{\HtwoAdjusted}{$-$0.9}
+\newcommand{\HtwoAdjustedCI}{$-$4.5 to $+$2.8}
+\newcommand{\HtwoAdjustedN}{2,083}
+\newcommand{\HtwoWithin}{$-$0.9}
+\newcommand{\HtwoWithinCI}{$-$3.6 to $+$1.9}
+\newcommand{\HtwoWithinN}{176}
+\newcommand{\refsHaiku}{2,124}
+\newcommand{\declinedHaiku}{54.9\%}
+\newcommand{\inventedHaiku}{1.2\%}
+\newcommand{\existingHaiku}{93.8\%}
+\newcommand{\inventedTopicsHaiku}{1.2\%}
+\newcommand{\shareUnitsHaiku}{0\%}
+\newcommand{\accGuessHaiku}{82.6\%}
+\newcommand{\accGuessHaikuCI}{78.7 to 86.5}
+\newcommand{\accGuessHaikuN}{1,218}
+\newcommand{\accInventedHaiku}{100.0\%}
+\newcommand{\accInventedHaikuCI}{--}
+\newcommand{\accInventedHaikuN}{3}
+\newcommand{\accExistingHaiku}{87.3\%}
+\newcommand{\accExistingHaikuCI}{80.0 to 94.6}
+\newcommand{\accExistingHaikuN}{118}
+\newcommand{\corrHaiku}{0.72}
+\newcommand{\slopeHaiku}{0.61}
+\newcommand{\refsMistral}{5,809}
+\newcommand{\declinedMistral}{2.8\%}
+\newcommand{\inventedMistral}{32.5\%}
+\newcommand{\existingMistral}{40.6\%}
+\newcommand{\inventedTopicsMistral}{61.0\%}
+\newcommand{\shareUnitsMistral}{90\%}
+\newcommand{\accGuessMistral}{85.9\%}
+\newcommand{\accGuessMistralCI}{83.1 to 88.6}
+\newcommand{\accGuessMistralN}{1,260}
+\newcommand{\accInventedMistral}{85.7\%}
+\newcommand{\accInventedMistralCI}{81.9 to 89.5}
+\newcommand{\accInventedMistralN}{543}
+\newcommand{\accExistingMistral}{84.3\%}
+\newcommand{\accExistingMistralCI}{80.4 to 88.3}
+\newcommand{\accExistingMistralN}{428}
+\newcommand{\corrMistral}{0.73}
+\newcommand{\slopeMistral}{0.61}
+\newcommand{\refsDeepseek}{5,885}
+\newcommand{\declinedDeepseek}{1.8\%}
+\newcommand{\inventedDeepseek}{2.7\%}
+\newcommand{\existingDeepseek}{93.2\%}
+\newcommand{\inventedTopicsDeepseek}{6.2\%}
+\newcommand{\shareUnitsDeepseek}{10\%}
+\newcommand{\accGuessDeepseek}{85.9\%}
+\newcommand{\accGuessDeepseekCI}{82.6 to 89.2}
+\newcommand{\accGuessDeepseekN}{1,258}
+\newcommand{\accInventedDeepseek}{83.3\%}
+\newcommand{\accInventedDeepseekCI}{70.8 to 95.9}
+\newcommand{\accInventedDeepseekN}{60}
+\newcommand{\accExistingDeepseek}{84.1\%}
+\newcommand{\accExistingDeepseekCI}{80.9 to 87.3}
+\newcommand{\accExistingDeepseekN}{932}
+\newcommand{\corrDeepseek}{0.76}
+\newcommand{\slopeDeepseek}{0.71}
+\newcommand{\corrAll}{0.74}
+\newcommand{\slopeAll}{0.64}
+\newcommand{\medianClaimed}{8}
+\newcommand{\medianReal}{5.0}
+\newcommand{\ctrlRealN}{189}
+\newcommand{\ctrlRealFound}{96.8\%}
+\newcommand{\ctrlRealMissing}{1.6\%}
+\newcommand{\ctrlRealDistorted}{0.5\%}
+\newcommand{\ctrlFalseN}{150}
+\newcommand{\ctrlFalseFound}{0.0\%}
+\newcommand{\ctrlFalseMissing}{82.7\%}
+\newcommand{\ctrlFalseDistorted}{0.7\%}
+\newcommand{\ctrlGarbledN}{150}
+\newcommand{\ctrlGarbledFound}{4.0\%}
+\newcommand{\ctrlGarbledMissing}{12.7\%}
+\newcommand{\ctrlGarbledDistorted}{82.0\%}
+\newcommand{\ctrlRealArticles}{19}
+\newcommand{\wcNotFound}{150}
+\newcommand{\wcFound}{50}
+\newcommand{\wcFoundTotal}{50}
+\newcommand{\wcAgain}{118}
+\newcommand{\wcTotal}{200}
+\newcommand{\wcMissingExists}{5}
+\newcommand{\wcMissingGarbled}{111}
+\newcommand{\wcMissingNone}{34}
+\newcommand{\wcMissingN}{150}
+\newcommand{\wcExistingExists}{47}
+\newcommand{\wcExistingGarbled}{3}
+\newcommand{\wcExistingNone}{0}
+\newcommand{\wcExistingN}{50}
+\newcommand{\wcDirectionalExists}{3}
+\newcommand{\wcDirectionalGarbled}{69}
+\newcommand{\wcDirectionalNone}{28}
+\newcommand{\wcDirectionalN}{100}
+\newcommand{\correctedExistsShare}{3.0\%}
+\newcommand{\correctedExistsHone}{85.6\%}
+\newcommand{\correctedExistsHoneCI}{81.4 to 89.8}
+\newcommand{\correctedExistsHoneN}{2,084}
+\newcommand{\correctedExistsHtwo}{$-$1.1}
+\newcommand{\correctedExistsHtwoCI}{$-$5.7 to $+$3.5}
+\newcommand{\correctedExistsHtwoN}{2,084}
+\newcommand{\correctedExistsHtwoCIninety}{$-$4.9 to $+$2.7}
+\newcommand{\correctedExistsHthree}{$-$2.6}
+\newcommand{\correctedExistsHthreeCI}{$-$5.6 to $+$0.5}
+\newcommand{\correctedExistsHthreeN}{2,083}
+\newcommand{\correctedExistsHtwoPeq}{$<$0.001}
+\newcommand{\correctedExistsShareLow}{1.0\%}
+\newcommand{\correctedExistsHoneLow}{85.5\%}
+\newcommand{\correctedExistsHoneLowCI}{81.4 to 89.7}
+\newcommand{\correctedExistsHoneLowN}{2,084}
+\newcommand{\correctedExistsHtwoLow}{$-$1.1}
+\newcommand{\correctedExistsHtwoLowCI}{$-$5.6 to $+$3.4}
+\newcommand{\correctedExistsHtwoLowN}{2,084}
+\newcommand{\correctedExistsHtwoLowCIninety}{$-$4.8 to $+$2.6}
+\newcommand{\correctedExistsHthreeLow}{$-$2.6}
+\newcommand{\correctedExistsHthreeLowCI}{$-$5.6 to $+$0.5}
+\newcommand{\correctedExistsHthreeLowN}{2,083}
+\newcommand{\correctedExistsHtwoPeqLow}{$<$0.001}
+\newcommand{\correctedExistsShareHigh}{8.5\%}
+\newcommand{\correctedExistsHoneHigh}{85.6\%}
+\newcommand{\correctedExistsHoneHighCI}{81.3 to 90.0}
+\newcommand{\correctedExistsHoneHighN}{2,084}
+\newcommand{\correctedExistsHtwoHigh}{$-$1.2}
+\newcommand{\correctedExistsHtwoHighCI}{$-$6.0 to $+$3.7}
+\newcommand{\correctedExistsHtwoHighN}{2,084}
+\newcommand{\correctedExistsHtwoHighCIninety}{$-$5.2 to $+$2.8}
+\newcommand{\correctedExistsHthreeHigh}{$-$2.5}
+\newcommand{\correctedExistsHthreeHighCI}{$-$5.7 to $+$0.7}
+\newcommand{\correctedExistsHthreeHighN}{2,083}
+\newcommand{\correctedExistsHtwoPeqHigh}{$<$0.001}
+\newcommand{\correctedBothShare}{72.0\%}
+\newcommand{\correctedBothHone}{88.4\%}
+\newcommand{\correctedBothHoneCI}{77.2 to 99.6}
+\newcommand{\correctedBothHoneN}{2,084}
+\newcommand{\correctedBothHtwo}{$-$3.8}
+\newcommand{\correctedBothHtwoCI}{$-$19.6 to $+$12.0}
+\newcommand{\correctedBothHtwoN}{2,084}
+\newcommand{\correctedBothHtwoCIninety}{$-$16.9 to $+$9.3}
+\newcommand{\correctedBothHthree}{$-$0.1}
+\newcommand{\correctedBothHthreeCI}{$-$10.2 to $+$9.9}
+\newcommand{\correctedBothHthreeN}{2,083}
+\newcommand{\correctedBothHtwoPeq}{0.213}
+\newcommand{\correctedBothShareLow}{62.5\%}
+\newcommand{\correctedBothHoneLow}{87.4\%}
+\newcommand{\correctedBothHoneLowCI}{78.9 to 95.9}
+\newcommand{\correctedBothHoneLowN}{2,084}
+\newcommand{\correctedBothHtwoLow}{$-$2.8}
+\newcommand{\correctedBothHtwoLowCI}{$-$14.7 to $+$9.0}
+\newcommand{\correctedBothHtwoLowN}{2,084}
+\newcommand{\correctedBothHtwoLowCIninety}{$-$12.6 to $+$6.9}
+\newcommand{\correctedBothHthreeLow}{$-$1.0}
+\newcommand{\correctedBothHthreeLowCI}{$-$8.5 to $+$6.5}
+\newcommand{\correctedBothHthreeLowN}{2,083}
+\newcommand{\correctedBothHtwoPeqLow}{0.111}
+\newcommand{\correctedBothShareHigh}{79.9\%}
+\newcommand{\correctedBothHoneHigh}{90.0\%}
+\newcommand{\correctedBothHoneHighCI}{74.5 to 100.0}
+\newcommand{\correctedBothHoneHighN}{2,084}
+\newcommand{\correctedBothHtwoHigh}{$-$5.3}
+\newcommand{\correctedBothHtwoHighCI}{$-$27.3 to $+$16.7}
+\newcommand{\correctedBothHtwoHighN}{2,084}
+\newcommand{\correctedBothHtwoHighCIninety}{$-$23.5 to $+$12.9}
+\newcommand{\correctedBothHthreeHigh}{$+$1.2}
+\newcommand{\correctedBothHthreeHighCI}{$-$12.8 to $+$15.2}
+\newcommand{\correctedBothHthreeHighN}{2,083}
+\newcommand{\correctedBothHtwoPeqHigh}{0.331}
+\newcommand{\likeDistortedHone}{74.8\%}
+\newcommand{\likeDistortedHoneCI}{59.0 to 90.7}
+\newcommand{\likeDistortedHoneN}{1,057}
+\newcommand{\likeDistortedHtwo}{$+$9.2}
+\newcommand{\likeDistortedHtwoCI}{$-$7.4 to $+$25.9}
+\newcommand{\likeDistortedHtwoN}{2,535}
+\newcommand{\accDistortedAll}{89.7\%}
+\newcommand{\accDistortedAllCI}{85.7 to 93.6}
+\newcommand{\accDistortedAllN}{451}
+\newcommand{\distortedMinusFound}{$+$5.5}
+\newcommand{\distortedMinusFoundCI}{$+$1.6 to $+$9.3}
+\newcommand{\distortedMinusFoundN}{1,929}
+\newcommand{\namedInvented}{1,238}
+\newcommand{\namedInventedHolds}{751}
+\newcommand{\namedInventedHoldsShare}{61\%}
+\newcommand{\namedInventedWrong}{127}
+\newcommand{\namedInventedWrongShare}{10\%}
+\newcommand{\namedInventedEqual}{249}
+\newcommand{\namedInventedEqualShare}{20\%}
+\newcommand{\namedInventedOpen}{111}
+\newcommand{\namedInventedOpenShare}{9\%}
+\newcommand{\namesInventedShare}{17\%}
+\newcommand{\namesInventedWith}{85.0\%}
+\newcommand{\namesInventedWithCI}{77.8 to 92.1}
+\newcommand{\namesInventedWithN}{153}
+\newcommand{\namesInventedWithout}{85.2\%}
+\newcommand{\namesInventedWithoutCI}{80.9 to 89.4}
+\newcommand{\namesInventedWithoutN}{527}
+\newcommand{\directionInventedShare}{60\%}
+\newcommand{\namedInventedNoneShare}{29\%}
+\newcommand{\namedInventedNone}{360}
+\newcommand{\namedExisting}{4,229}
+\newcommand{\namedExistingHolds}{2,495}
+\newcommand{\namedExistingHoldsShare}{59\%}
+\newcommand{\namedExistingWrong}{413}
+\newcommand{\namedExistingWrongShare}{10\%}
+\newcommand{\namedExistingEqual}{831}
+\newcommand{\namedExistingEqualShare}{20\%}
+\newcommand{\namedExistingOpen}{490}
+\newcommand{\namedExistingOpenShare}{12\%}
+\newcommand{\namesExistingShare}{9\%}
+\newcommand{\namesExistingWith}{87.4\%}
+\newcommand{\namesExistingWithCI}{81.0 to 93.7}
+\newcommand{\namesExistingWithN}{226}
+\newcommand{\namesExistingWithout}{84.4\%}
+\newcommand{\namesExistingWithoutCI}{81.2 to 87.6}
+\newcommand{\namesExistingWithoutN}{1,411}
+\newcommand{\directionExistingShare}{43\%}
+\newcommand{\namedExistingNoneShare}{31\%}
+\newcommand{\namedExistingNone}{1,321}
+\newcommand{\weightHaiku}{1\%}
+\newcommand{\weightMistral}{80\%}
+\newcommand{\weightDeepseek}{19\%}
+\newcommand{\windowRecent}{1,879}
+\newcommand{\notReported}{7,045}
+\newcommand{\notReportedShare}{51\%}
+\newcommand{\sizeSmallInvented}{70\%}
+\newcommand{\sizeSmallExisting}{71\%}
+\newcommand{\sizeSmallGuess}{73\%}
+\newcommand{\sizeMediumInvented}{84\%}
+\newcommand{\sizeMediumExisting}{81\%}
+\newcommand{\sizeMediumGuess}{83\%}
+\newcommand{\sizeLargeInvented}{94\%}
+\newcommand{\sizeLargeExisting}{92\%}
+\newcommand{\sizeLargeGuess}{93\%}
+\newcommand{\sizeHugeInvented}{97\%}
+\newcommand{\sizeHugeExisting}{98\%}
+\newcommand{\sizeHugeGuess}{99\%}
+\newcommand{\wcRightNone}{15}
+\newcommand{\wcClaimsNone}{19}
+\newcommand{\wcRightGarbled}{46}
+\newcommand{\wcClaimsGarbled}{51}
+\newcommand{\nSensitivity}{17}
+\newcommand{\sensHone}{83.6\% and 89.8\%}
+\newcommand{\sensHtwo}{$-$2.2 and $+$0.4}
+\newcommand{\sensHthree}{$-$4.4 and $-$1.5}
+\newcommand{\sensHoneLow}{77.3\%}
+\newcommand{\sensHtwoEquivalent}{17}
+\newcommand{\sensHthreeEquivalent}{7}
+\newcommand{\sensHthreeDifferent}{2}
+\newcommand{\textNoneHaiku}{$+$7.3}
+\newcommand{\textNoneHaikuCI}{$-$1.6 to $+$16.2}
+\newcommand{\textNoneHaikuN}{300}
+\newcommand{\textNoneHaikuOld}{56.0\%}
+\newcommand{\textNoneHaikuNew}{63.3\%}
+\newcommand{\textInventedHaiku}{$-$1.4}
+\newcommand{\textInventedHaikuCI}{$-$2.9 to $+$0.0}
+\newcommand{\textInventedHaikuN}{82}
+\newcommand{\textInventedHaikuOld}{1.4\%}
+\newcommand{\textInventedHaikuNew}{0.0\%}
+\newcommand{\textNoneMistral}{$+$0.7}
+\newcommand{\textNoneMistralCI}{$-$1.8 to $+$3.1}
+\newcommand{\textNoneMistralN}{300}
+\newcommand{\textNoneMistralOld}{1.7\%}
+\newcommand{\textNoneMistralNew}{2.3\%}
+\newcommand{\textInventedMistral}{$+$4.7}
+\newcommand{\textInventedMistralCI}{$-$0.3 to $+$9.8}
+\newcommand{\textInventedMistralN}{288}
+\newcommand{\textInventedMistralOld}{32.1\%}
+\newcommand{\textInventedMistralNew}{36.8\%}
+\newcommand{\textAccuracyMistral}{$-$6.7}
+\newcommand{\textAccuracyMistralCI}{$-$13.8 to $+$0.4}
+\newcommand{\textAccuracyMistralN}{167}
+\newcommand{\textAccuracyMistralOld}{87.9\%}
+\newcommand{\textAccuracyMistralNew}{81.2\%}
+\newcommand{\textNoneDeepseek}{$+$0.3}
+\newcommand{\textNoneDeepseekCI}{$-$1.5 to $+$2.2}
+\newcommand{\textNoneDeepseekN}{300}
+\newcommand{\textNoneDeepseekOld}{1.0\%}
+\newcommand{\textNoneDeepseekNew}{1.3\%}
+\newcommand{\textInventedDeepseek}{$+$0.7}
+\newcommand{\textInventedDeepseekCI}{$-$1.1 to $+$2.5}
+\newcommand{\textInventedDeepseekN}{293}
+\newcommand{\textInventedDeepseekOld}{2.4\%}
+\newcommand{\textInventedDeepseekNew}{3.1\%}
+\newcommand{\textAccuracyDeepseek}{$+$25.6}
+\newcommand{\textAccuracyDeepseekCI}{$-$20.7 to $+$72.0}
+\newcommand{\textAccuracyDeepseekN}{24}
+\newcommand{\textAccuracyDeepseekOld}{71.4\%}
+\newcommand{\textAccuracyDeepseekNew}{97.1\%}
+\newcommand{\textNoneAll}{$+$2.8}
+\newcommand{\textNoneAllCI}{$-$0.1 to $+$5.7}
+\newcommand{\textNoneAllN}{900}
+\newcommand{\textNoneAllOld}{19.6\%}
+\newcommand{\textNoneAllNew}{22.3\%}
+\newcommand{\textInventedAll}{$+$2.2}
+\newcommand{\textInventedAllCI}{$+$0.2 to $+$4.2}
+\newcommand{\textInventedAllN}{663}
+\newcommand{\textInventedAllOld}{15.2\%}
+\newcommand{\textInventedAllNew}{17.3\%}
+\newcommand{\textAccuracyAll}{$-$3.2}
+\newcommand{\textAccuracyAllCI}{$-$10.4 to $+$4.0}
+\newcommand{\textAccuracyAllN}{192}
+\newcommand{\textAccuracyAllOld}{86.8\%}
+\newcommand{\textAccuracyAllNew}{84.0\%}
+\newcommand{\textHtwo}{$-$5.5}
+\newcommand{\textHtwoCI}{$-$20.1 to $+$9.1}
+\newcommand{\textHtwoN}{292}
+\newcommand{\textHtwoOld}{$+$2.2}
+\newcommand{\textHtwoOldCI}{$-$8.3 to $+$12.7}
+\newcommand{\textHtwoOldN}{314}
+\newcommand{\textAccuracyAllNewCI}{76.2 to 91.9}
+\newcommand{\nText}{300}
+\newcommand{\nTextCalls}{900}
+\newcommand{\looHone}{84.5\% and 86.4\%}
+\newcommand{\looHtwo}{$-$1.9 and $-$0.5}
+\newcommand{\looHthree}{$-$3.1 and $-$1.8}
+\newcommand{\sidesNone}{336}
+\newcommand{\sidesUnreadable}{3}
+\newcommand{\sidesRest}{339}
+\newcommand{\findAgree}{97.7\%}
+\newcommand{\findKappa}{0.95}
+\newcommand{\findInventedN}{878}
+\newcommand{\findInventedSame}{584}
+\newcommand{\findInventedShare}{67\%}
+\newcommand{\findInventedOpposite}{3}
+\newcommand{\findMistralExistingShare}{52\%}
+\newcommand{\findMistralInventedShare}{65\%}
+\newcommand{\findCoded}{2,276}
+\newcommand{\findOpposite}{9}
+\newcommand{\findFirstInventedShare}{74\%}
+\newcommand{\findFirstExistingShare}{61\%}
+\newcommand{\findDeepFirstExisting}{96.6\%}
+\newcommand{\findDeepUnits}{50}
+\newcommand{\findHaikuExistingShare}{57\%}
+\newcommand{\findDeepSeekExistingShare}{54\%}
+\newcommand{\findFirst}{$+$13.8}
+\newcommand{\findFirstCI}{$+$3.3 to $+$24.2}
+\newcommand{\findFirstP}{0.012}
+\newcommand{\findFirstInvented}{84.8\%}
+\newcommand{\findFirstInventedCI}{76.1 to 93.4}
+\newcommand{\findFirstExisting}{96.6\%}
+\newcommand{\findMain}{$+$0.6}
+\newcommand{\findMainCI}{$-$5.6 to $+$6.8}
+\newcommand{\findMainP}{0.842}
+\newcommand{\findMainInvented}{89.4\%}
+\newcommand{\findMainInventedCI}{84.1 to 94.6}
+\newcommand{\findMainExisting}{90.0\%}
+\newcommand{\findDeep}{$+$1.4}
+\newcommand{\findDeepCI}{$-$10.1 to $+$12.9}
+\newcommand{\findDeepP}{0.805}
+\newcommand{\findDeepInvented}{86.0\%}
+\newcommand{\findDeepInventedCI}{74.0 to 98.0}
+\newcommand{\findDeepExisting}{87.4\%}
+\newcommand{\findAll}{$+$1.4}
+\newcommand{\findAllCI}{$-$4.3 to $+$7.1}
+\newcommand{\findAllP}{0.611}
+\newcommand{\findAllInvented}{89.0\%}
+\newcommand{\findAllInventedCI}{84.0 to 94.0}
+\newcommand{\findAllExisting}{90.3\%}
+\newcommand{\findOther}{$-$3.1}
+\newcommand{\findOtherCI}{$-$10.8 to $+$4.6}
+\newcommand{\findOtherP}{0.409}
+\newcommand{\findOtherInvented}{80.5\%}
+\newcommand{\findOtherInventedCI}{75.2 to 85.8}
+\newcommand{\findOtherExisting}{78.5\%}

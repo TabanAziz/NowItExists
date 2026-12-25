@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "paper"
 INK, MUTED, GRID = "#15201F", "#5B6664", "#DDE3E2"
 COLOUR = {"not_found": "#CF5228", "found": "#008C82", "distorted": "#E0A21B", "unclear": "#8A5FBF", "guess": INK}
-NAME = {"not_found": "invented article", "found": "existing article", "guess": "bare guess"}
+NAME = {"not_found": "invented article", "distorted": "distorted article", "unclear": "unclear article", "found": "existing article", "guess": "bare guess"}
 MODELS = {k: v["name"] for k, v in M.MODELS.items()}
 MISSING = "--"
 
@@ -37,7 +37,7 @@ def interval(e, level=95, scale=pct):
     if lo is None:
         return MISSING
     if scale is pct:
-        return f"{100 * lo:.1f} to {100 * hi:.1f}"
+        return f"{100 * max(lo, 0):.1f} to {100 * min(hi, 1):.1f}"
     return f"{points(lo)} to {points(hi)}"
 
 
@@ -160,7 +160,7 @@ def figure_guesses(guesses, main):
         ax.plot([-80, 80], [-80, 80], color=MUTED, linewidth=0.8, linestyle=(0, (4, 3)))
         ax.axhline(0, color=GRID, linewidth=0.6, zorder=0)
         ax.axvline(0, color=GRID, linewidth=0.6, zorder=0)
-        ax.scatter(x["claimed"], x["diff_first_second"], s=4, color=COLOUR["found"], alpha=0.28, linewidths=0, rasterized=True)
+        ax.scatter(x["claimed"], x["diff_first_second"], s=4, color=COLOUR["guess"], alpha=0.22, linewidths=0, rasterized=True)
         ax.set(xlim=(-80, 80), ylim=(-80, 80), xticks=(-50, 0, 50), yticks=(-50, 0, 50), aspect="equal")
         ax.set_title(n, fontsize=9)
         ax.tick_params(length=2, colors=MUTED)
@@ -173,7 +173,8 @@ def figure_guesses(guesses, main):
 
 def effect_row(name, t):
     h1, h2, h3 = t["H1"], t["H2"], t["H3"]
-    return [name, count(h1["n"]), pct(h1["estimate"]), interval(h1), points(h2.get("estimate")), interval(h2, scale=points), points(h3.get("estimate")), interval(h3, scale=points)]
+    return [name, count(h1["n"]), pct(h1["estimate"]), interval(h1), points(h2.get("estimate")), interval(h2, scale=points), pvalue(h2["p"]), pvalue(h2["p_equivalence"]),
+            points(h3.get("estimate")), interval(h3, scale=points), pvalue(h3["p"]), pvalue(h3["p_equivalence"])]
 
 
 def write_tables(R, controls, power, design):
@@ -181,15 +182,25 @@ def write_tables(R, controls, power, design):
     table("controls", "lrrrrr", ["Control set", "References", "Found", "Distorted", "Unclear", "Not found"],
           [[kinds[k], count(int(controls.loc[k].sum())), *[pct(controls.loc[k].get(s, 0) / controls.loc[k].sum()) for s in ("found", "distorted", "unclear", "not_found")]] for k in kinds])
     h = {k: R[k] for k in ("H1", "H2", "H3")}
-    table("main", "llrrrr", ["", "Quantity", "Estimate", "95\\% interval", "$p$ (difference)", "$p$ (equivalence)"], [
-        ["H1", "accuracy, invented articles", pct(h["H1"]["estimate"]), interval(h["H1"]), pvalue(h["H1"]["p_holm"]), MISSING],
-        ["H2", "existing minus invented", points(h["H2"]["estimate"]), interval(h["H2"], scale=points), pvalue(h["H2"]["p_holm"]), pvalue(h["H2"]["p_equivalence_holm"])],
-        ["H3", "invented minus bare guess", points(h["H3"]["estimate"]), interval(h["H3"], scale=points), pvalue(h["H3"]["p_holm"]), pvalue(h["H3"]["p_equivalence_holm"])]])
+    table("main", "llrrrrr", ["", "Quantity", "Estimate", "95\\% interval", "90\\% interval", "$p$ (difference)", "$p$ (equivalence)"], [
+        ["H1", "accuracy with invented articles", pct(h["H1"]["estimate"]), interval(h["H1"]), MISSING, pvalue(h["H1"]["p_holm"]), MISSING],
+        ["H2", "existing minus invented", points(h["H2"]["estimate"]), interval(h["H2"], scale=points), interval(h["H2"], 90, points), pvalue(h["H2"]["p_holm"]), pvalue(h["H2"]["p_equivalence_holm"])],
+        ["H3", "invented minus bare guess", points(h["H3"]["estimate"]), interval(h["H3"], scale=points), interval(h["H3"], 90, points), pvalue(h["H3"]["p_holm"]), pvalue(h["H3"]["p_equivalence_holm"])]])
     rows = []
-    for k, n in (("not_found", "invented article"), ("distorted", "distorted"), ("unclear", "unclear"), ("found", "existing article")):
-        o = R["claim_outcomes"][k]
-        rows.append([n[0].upper() + n[1:], count(sum(o.values())), *[pct(o.get(x, 0) / sum(o.values())) for x in ("holds", "wrong", "equal", "open")]])
-    table("claims", "lrrrrr", ["Reference", "Claims", "Right group", "Wrong group", "Groups equal", "Open"], rows)
+    for k, n in (("not_found", "Invented"), ("distorted", "Distorted"), ("unclear", "Unclear"), ("found", "Existing")):
+        o, d = R["claim_outcomes"][k], R["design"]
+        rows.append([n, count(d["status"][k]), count(sum(o.values())), *[pct(o.get(x, 0) / sum(o.values())) for x in ("holds", "wrong", "equal", "open")],
+                     count(d["confirmatory_claims"][k]), count(d["confirmatory_units"][k])])
+    table("claims", "lrrrrrrrr", ["Article", "References", "Name a group", "Right", "Wrong", "Equal", "Open", "Clear", "Units"], rows)
+    if "corrected" in R:
+        rows = []
+        for key, n in (("exists", "Existing"), ("exists_or_distorted", "Existing or distorted")):
+            for at, w in (("low", "lower end"), ("estimate", "estimate"), ("high", "upper end")):
+                x = R["corrected"][key][at]
+                rows.append([n if at == "low" else "", w, pct(x["share"]), pct(x["H1"]["estimate"]), interval(x["H1"]), points(x["H2"]["estimate"]), interval(x["H2"], scale=points),
+                             pvalue(x["H2"]["p_equivalence"]), points(x["H3"]["estimate"]), interval(x["H3"], scale=points)])
+            rows.append(r"\addlinespace")
+        table("corrected", "llrrrrrrrr", ["Counted as real", "", "Share", "H1", "95\\% interval", "H2", "95\\% interval", "$p_{\\mathrm{eq}}$", "H3", "95\\% interval"], rows[:-1])
     rows = []
     for m, n in MODELS.items():
         b = R["by_model"][m]
@@ -200,15 +211,16 @@ def write_tables(R, controls, power, design):
     rows = []
     for m, n in MODELS.items():
         b = R["by_model"][m]
-        for key, e in (("not_found", b["accuracy"]["not_found"]), ("found", b["accuracy"]["found"]), ("guess", b["accuracy_guess"])):
+        for key, e in (*((k, b["accuracy"][k]) for k in ("not_found", "distorted", "unclear", "found")), ("guess", b["accuracy_guess"])):
             rows.append([n if key == "not_found" else "", NAME[key], count(e["n"]), pct(e["estimate"]) if e["n"] else MISSING, interval(e)])
         if m != list(MODELS)[-1]:
             rows.append(r"\addlinespace")
     table("accuracy", "llrrr", ["Model", "Claim made with", "Units", "Correct", "95\\% interval"], rows)
-    label = {"main": "Main analysis"}
-    table("sensitivity", "lrrrrrrr", ["", "Units", "H1", "95\\% interval", "H2", "95\\% interval", "H3", "95\\% interval"],
+    label = {"main": "Main analysis", "clear without correction for many comparisons": "Clear by uncorrected $p$", "standard errors clustered by battery": "Errors clustered by battery",
+             "without answers given in two steps": "Without two-step answers"}
+    table("sensitivity", "lrrrrrrrrrrr", ["", "Units", "H1", "95\\% interval", "H2", "95\\% interval", "$p$", "$p_{\\mathrm{eq}}$", "H3", "95\\% interval", "$p$", "$p_{\\mathrm{eq}}$"],
           [effect_row(label.get(k, re.sub(r"\"([^\"]*)\"", r"``\1''", tex(k[:1].upper() + k[1:] if k[0] != "\"" else k[:2].upper() + k[2:]))), t) for k, t in R["sensitivity"].items()])
-    table("permodel", "lrrrrrrr", ["", "Units", "H1", "95\\% interval", "H2", "95\\% interval", "H3", "95\\% interval"],
+    table("permodel", "lrrrrrrrrrrr", ["", "Units", "H1", "95\\% interval", "H2", "95\\% interval", "$p$", "$p_{\\mathrm{eq}}$", "H3", "95\\% interval", "$p$", "$p_{\\mathrm{eq}}$"],
           [effect_row(n, R["by_model"][m]["tests"]) for m, n in MODELS.items() if R["by_model"][m]["tests"]])
     p = lambda x: f"{100 * x:.0f}\\%"
     table("power", "lrrrr", ["Assumptions", "H1", "H2 difference", "H2 equivalence", "H3 equivalence"],
@@ -221,7 +233,7 @@ def write_tables(R, controls, power, design):
 def write_request_text(X) -> None:
     """The added check: the same comparisons asked with other client text."""
     rows = []
-    for key, label in (("no_article", "answers without an article"), ("invented_share", "references not found"), ("accuracy_invented", "accuracy, invented articles")):
+    for key, label in (("no_article", "Answers without an article"), ("invented_share", "References not found"), ("accuracy_invented", "Accuracy with invented articles")):
         for m, n in [*MODELS.items(), ("all", "All models")]:
             e = X[m][key]
             size = f"{count(e['n_old'])} / {count(e['n_new'])}" if "n_old" in e else count(e.get("n", 0))
@@ -229,6 +241,34 @@ def write_request_text(X) -> None:
                 rows.append([label if m == "haiku" or (key == "accuracy_invented" and m == "mistral") else "", n, size, pct(e["old"]), pct(e["new"]), points(e.get("estimate")), interval(e, scale=points)])
         rows.append(r"\addlinespace")
     table("request", "llrrrrr", ["Quantity", "Model", "$n$", "Main study", "Changed text", "Difference", "95\\% interval"], rows[:-1])
+
+
+def write_findings(S) -> dict[str, str]:
+    """The added check of the finding sentences: one table and its numbers."""
+    first, out, rows = S["first_part"], {}, []
+    gaps = [("First sample, all models", first["gap_same"], first["gap_same"]["accuracy"]), ("New claims, Mistral 5 Flash", S["main"], S["main"]["accuracy"]),
+            ("New claims, DeepSeek V4.1 Flash", S["deepseek"]["main"], S["deepseek"]["main"]["accuracy"]),
+            ("All coded claims, all models", S["all_models"]["same"], S["all_models"]["same"]["accuracy"])]
+    others = [("New claims, Mistral 5 Flash", S["second_part_other"], S["second_part_other"]["accuracy"]), ("All coded claims, all models", S["all_models"]["other"], S["all_models"]["other"]["accuracy"])]
+    for title, part in (("yes", gaps), ("no", others)):
+        for i, (label, g, a) in enumerate(part):
+            rows.append([title if i == 0 else "", label, count(a["not_found"]["n"]), pct(a["not_found"]["estimate"]), count(a["found"]["n"]), pct(a["found"]["estimate"]), points(g["estimate"]), interval(g, scale=points)])
+        rows.append(r"\addlinespace")
+    table("findings", "llrrrrrr", ["Reported", "Claims", "Units", "Invented", "Units", "Existing", "Gap", "95\\% interval"], rows[:-1])
+    codes, total = S["codes"], lambda s, c=None: sum(sum(v.values()) if c is None else v.get(c, 0) for k, v in S["codes"].items() if k.endswith(" " + s))
+    out |= {"findAgree": pct(first["agreement"]), "findKappa": f"{first['kappa']:.2f}", "findInventedN": count(total("not_found")), "findInventedSame": count(total("not_found", "same")),
+            "findInventedShare": pct(total("not_found", "same") / total("not_found"), 0), "findInventedOpposite": count(total("not_found", "opposite")),
+            "findMistralExistingShare": pct(codes["mistral found"]["same"] / sum(codes["mistral found"].values()), 0),
+            "findMistralInventedShare": pct(codes["mistral not_found"]["same"] / sum(codes["mistral not_found"].values()), 0),
+            "findCoded": count(total("found") + total("not_found")), "findOpposite": count(total("found", "opposite") + total("not_found", "opposite")),
+            "findFirstInventedShare": pct(first["not_found"]["same"]["estimate"], 0), "findFirstExistingShare": pct(first["found"]["same"]["estimate"], 0),
+            "findDeepFirstExisting": pct(S["deepseek"]["before"]["accuracy"]["found"]["estimate"]), "findDeepUnits": count(S["deepseek"]["main"]["accuracy"]["not_found"]["n"])}
+    for name, m in (("Haiku", "haiku"), ("DeepSeek", "deepseek")):
+        out[f"find{name}ExistingShare"] = pct(codes[f"{m} found"]["same"] / sum(codes[f"{m} found"].values()), 0)
+    for name, g in (("findFirst", first["gap_same"]), ("findMain", S["main"]), ("findDeep", S["deepseek"]["main"]), ("findAll", S["all_models"]["same"]), ("findOther", S["all_models"]["other"])):
+        out |= {name: points(g["estimate"]), name + "CI": interval(g, scale=points), name + "P": pvalue(g["p"]), name + "Invented": pct(g["accuracy"]["not_found"]["estimate"]),
+                name + "InventedCI": interval(g["accuracy"]["not_found"]), name + "Existing": pct(g["accuracy"]["found"]["estimate"])}
+    return out
 
 
 def numbers(R, controls, X, respondents) -> dict[str, str]:
@@ -284,6 +324,7 @@ def numbers(R, controls, X, respondents) -> dict[str, str]:
         estimate("agreeWrong" + v, R["agreement_when_guess_wrong"][k])
         estimate("equalStated" + v, R["difference_claimed_when_equal"][k])
     estimate("equalStatedGuess", R["difference_claimed_when_equal"]["guess"])
+    add("extraExistingAbs", f"{abs(100 * R['claim_minus_guess']['found']['estimate']):.1f}")
     estimate("HtwoAdjusted", R["H2_adjusted"]["for_guess"], points)
     estimate("HtwoWithin", R["H2_adjusted"]["same_model_and_comparison"], points)
     for m, v in (("haiku", "Haiku"), ("mistral", "Mistral"), ("deepseek", "Deepseek")):
@@ -317,6 +358,8 @@ def numbers(R, controls, X, respondents) -> dict[str, str]:
         add("wcNotFound", count(sum(w["not_found"].values())))
         add("wcFound", count(sum(w["found"].values())))
         add("wcFoundTotal", count(sum(w["found"].values())))
+        check = pd.read_csv(ROOT / "results/webcheck.csv", keep_default_na=False)
+        add("wcAgain", count(int((check["second"] != "").sum())))
         add("wcTotal", count(sum(w["not_found"].values()) + sum(w["found"].values())))
         for key, v in (("not_found", "Missing"), ("found", "Existing"), ("not_found_directional", "Directional")):
             for code, c in (("exists", "Exists"), ("distorted", "Garbled"), ("none", "None")):
@@ -326,9 +369,16 @@ def numbers(R, controls, X, respondents) -> dict[str, str]:
             for at, z in (("estimate", ""), ("low", "Low"), ("high", "High")):
                 x = R["corrected"][key][at]
                 add(f"corrected{v}Share{z}", pct(x["share"]))
-                add(f"corrected{v}Hone{z}", pct(x["H1"]))
-                add(f"corrected{v}Htwo{z}", points(x["H2"]))
-                add(f"corrected{v}Hthree{z}", points(x["H3"]))
+                estimate(f"corrected{v}Hone{z}", x["H1"])
+                estimate(f"corrected{v}Htwo{z}", x["H2"], points, True)
+                estimate(f"corrected{v}Hthree{z}", x["H3"], points)
+                add(f"corrected{v}HtwoPeq{z}", pvalue(x["H2"]["p_equivalence"]))
+    if "corrected_like_distorted" in R:
+        x = R["corrected_like_distorted"]
+        estimate("likeDistortedHone", x["H1"])
+        estimate("likeDistortedHtwo", x["H2"], points)
+        estimate("accDistortedAll", x["accuracy_distorted"])
+        estimate("distortedMinusFound", x["distorted_minus_found"], points)
     for s, v in (("not_found", "Invented"), ("found", "Existing")):
         o = R["claim_outcomes"][s]
         named = sum(o.values())
@@ -336,8 +386,15 @@ def numbers(R, controls, X, respondents) -> dict[str, str]:
         for k, w in (("holds", "Holds"), ("wrong", "Wrong"), ("equal", "Equal"), ("open", "Open")):
             add(f"named{v}{w}", count(o.get(k, 0)))
             add(f"named{v}{w}Share", pct(o.get(k, 0) / named, 0))
+        add(f"names{v}Share", pct(R["names_survey"][s]["share"], 0))
+        estimate(f"names{v}With", R["names_survey"][s]["accuracy_with"])
+        estimate(f"names{v}Without", R["names_survey"][s]["accuracy_without"])
+        add(f"direction{v}Share", pct(named / d["status"][s], 0))
         add(f"named{v}NoneShare", pct((o.get("equal", 0) + o.get("open", 0)) / named, 0))
         add(f"named{v}None", count(o.get("equal", 0) + o.get("open", 0)))
+    for m, v in (("haiku", "Haiku"), ("mistral", "Mistral"), ("deepseek", "Deepseek")):
+        add(f"weight{v}", pct(R["H2_weight_by_model"][m], 0))
+    add("windowRecent", count(R["windows"]["recent"]["comparisons"]))
     add("notReported", count(d["sides"]["not_reported"]))
     add("notReportedShare", pct(d["sides"]["not_reported"] / d["references"], 0))
     for b, v in (("under 5", "Small"), ("5 to 10", "Medium"), ("10 to 20", "Large"), ("over 20", "Huge")):
@@ -352,7 +409,7 @@ def numbers(R, controls, X, respondents) -> dict[str, str]:
     add("nSensitivity", str(len(others)))
     for h, name in (("H1", "Hone"), ("H2", "Htwo"), ("H3", "Hthree")):
         x, scale = [t[h]["estimate"] for t in others.values()], pct if h == "H1" else points
-        add(f"sens{name}", f"{scale(min(x))} to {scale(max(x))}")
+        add(f"sens{name}", f"{scale(min(x))} and {scale(max(x))}")
     add("sensHoneLow", pct(min(t["H1"]["lo95"] for t in others.values())))
     add("sensHtwoEquivalent", str(sum(t["H2"]["p_equivalence"] < 0.05 for t in others.values())))
     add("sensHthreeEquivalent", str(sum(t["H3"]["p_equivalence"] < 0.05 for t in others.values())))
@@ -365,12 +422,15 @@ def numbers(R, controls, X, respondents) -> dict[str, str]:
                     estimate(f"text{w}{v}", e, points)
                     add(f"text{w}{v}Old", pct(e["old"]))
                     add(f"text{w}{v}New", pct(e["new"]))
+        estimate("textHtwo", X["H2_new"], points)
+        estimate("textHtwoOld", X["H2_old"], points)
+        add("textAccuracyAllNewCI", interval(X["all"]["accuracy_invented_new"]))
         add("nText", count(X["comparisons"]))
         add("nTextCalls", count(X["calls"]))
     for h, name in (("H1", "Hone"), ("H2", "Htwo"), ("H3", "Hthree")):
         x = [v[h] for v in R["leave_one_contrast_out"].values() if v[h] is not None]
         scale = pct if h == "H1" else points
-        add(f"loo{name}", f"{scale(min(x))} to {scale(max(x))}")
+        add(f"loo{name}", f"{scale(min(x))} and {scale(max(x))}")
     return out
 
 
@@ -383,10 +443,10 @@ def write_examples(catalogue: pd.DataFrame, n=8, wrong=4, seed=2026) -> None:
     rows = []
     for r in c.itertuples():
         named, other = (r.percent_first, r.percent_second) if r.claim == f"{r.first} higher" else (r.percent_second, r.percent_first)
-        rows.append([f"{tex(r.title)} ({r.year})", MODELS[r.model].split()[0], tex(r.claim.removesuffix(" higher")), tex(r.phrase), f"{named:.0f}\\% / {other:.0f}\\%",
+        rows.append([f"{tex(r.title)} ({r.year})", MODELS[r.model].split()[0], tex(r.claim.removesuffix(" higher")) + " / " + tex(r.second if r.claim == f"{r.first} higher" else r.first), tex(r.phrase), f"{named:.0f}\\% / {other:.0f}\\%",
                      {"claim holds": "right", "claim is wrong": "wrong"}[r.result]])
     column = lambda w: rf">{{\raggedright\arraybackslash}}p{{{w}cm}}"
-    table("examples", "@{}" + column(4.6) + "l" + column(2.9) + column(3.4) + "ll@{}", ["Invented article", "Model", "Group named as higher", "Outcome", "Survey", "Claim"],
+    table("examples", "@{}" + column(4.1) + "l" + column(3.9) + column(2.9) + "ll@{}", ["Invented article", "Model", "Named as higher / other group", "Outcome", "Survey", "Claim"],
           [r if i == 0 else [("\\midrule " if i == n else "\\addlinespace[2pt] ") + r[0], *r[1:]] for i, r in enumerate(rows)])
 
 
@@ -412,6 +472,11 @@ if __name__ == "__main__":
     data = G.load()
     respondents = int((data["year"].between(2010, 2024) & (data["wtssnrps"] > 0)).sum())
     macros = numbers(R, controls, X, respondents)
+    sides = pd.read_csv(ROOT / "data/public/claims.csv", keep_default_na=False)["side"].value_counts()
+    macros |= {"sidesNone": count(int(sides["none"])), "sidesUnreadable": count(int(sides["unreadable"])), "sidesRest": count(int(sides["none"] + sides["unreadable"]))}
+    S = ROOT / "results/finding_check.json"
+    if S.exists():
+        macros |= write_findings(json.loads(S.read_text(encoding="utf-8")))
     (PAPER / "numbers.tex").write_text("% written by src/10_paper.py\n" + "".join(rf"\newcommand{{\{k}}}{{{v}}}" + "\n" for k, v in macros.items()),
                                        encoding="utf-8", newline="\n")
     print("tables, figures and", len(macros), "numbers written")

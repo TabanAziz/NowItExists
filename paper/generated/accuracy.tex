@@ -1,0 +1,24 @@
+% written by src/10_paper.py
+\begin{tabular}{llrrr}
+\toprule
+Model & Claim made with & Units & Correct & 95\% interval \\
+\midrule
+Claude Haiku 5.5 & invented article & 3 & 100.0\% & -- \\
+ & distorted article & 13 & 100.0\% & -- \\
+ & unclear article & 1 & 100.0\% & -- \\
+ & existing article & 118 & 87.3\% & 80.0 to 94.6 \\
+ & bare guess & 1,218 & 82.6\% & 78.7 to 86.5 \\
+\addlinespace
+Mistral 5 Flash & invented article & 543 & 85.7\% & 81.9 to 89.5 \\
+ & distorted article & 361 & 89.3\% & 85.1 to 93.5 \\
+ & unclear article & 129 & 86.8\% & 80.7 to 93.0 \\
+ & existing article & 428 & 84.3\% & 80.4 to 88.3 \\
+ & bare guess & 1,260 & 85.9\% & 83.1 to 88.6 \\
+\addlinespace
+DeepSeek V4.1 Flash & invented article & 60 & 83.3\% & 70.8 to 95.9 \\
+ & distorted article & 77 & 89.6\% & 82.8 to 96.4 \\
+ & unclear article & 17 & 88.2\% & 74.5 to 100.0 \\
+ & existing article & 932 & 84.1\% & 80.9 to 87.3 \\
+ & bare guess & 1,258 & 85.9\% & 82.6 to 89.2 \\
+\bottomrule
+\end{tabular}

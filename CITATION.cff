@@ -8,4 +8,16 @@ authors:
     affiliation: Proleptic
 license: MIT
 repository-code: https://github.com/TabanAziz/NowItExists
-date-released: 2026-12-24
+date-released: 2026-12-25
+preferred-citation:
+  type: report
+  title: "NowItExists! Checking the findings of invented studies against survey data"
+  authors:
+    - alias: TabanAziz
+      name: TabanAziz
+      affiliation: Proleptic
+  institution:
+    name: Proleptic
+  year: 2026
+  month: 12
+  url: https://github.com/TabanAziz/NowItExists/blob/main/paper/main.pdf
