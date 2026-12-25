@@ -19,7 +19,7 @@
   </picture>
 </p>
 
-<p align="center"><sub>How often the AI is right, checked against a survey of 22,656 people in the US. The thin lines show the statistical uncertainty.</sub></p>
+<p align="center"><sub>How often the AI names the right group, on questions where a survey of 22,656 people in the US shows a clear difference.<br>The thin lines show the statistical uncertainty.</sub></p>
 
 ## In short
 
