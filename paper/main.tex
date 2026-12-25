@@ -85,19 +85,24 @@
 \thispagestyle{plain}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\thepage}}
 
-\begingroup
-\raggedright
-{\fontsize{23}{26}\selectfont\bfseries NowItExists!\par}
-\vspace{5pt}
+\begin{center}
+{\fontsize{21}{25}\selectfont\bfseries NowItExists!\par}
+\vspace{4pt}
 {\Large Checking the findings of invented studies against survey data\par}
-\vspace{11pt}
-Aziz Taban\par
-{\small Independent researcher, December 2026\par}
-\endgroup
 \vspace{13pt}
+{\large Aziz Taban\par}
+\vspace{2pt}
+{\normalsize Independent researcher\par}
+\vspace{7pt}
+{\normalsize December 2026\par}
+\end{center}
+\vspace{5pt}
 
-\noindent{\small\textit{Abstract.}\enspace
-Language models sometimes support a claim with a journal article that does not exist. Whether the claim is true is a separate question, which I checked with survey data. I asked Claude Haiku 5.5, Mistral 5 Flash and DeepSeek V4.1 Flash for journal articles on \nTopics{} comparisons between groups of US adults, drawn at random from a list that I compiled. I looked up all \nReferences{} references in three bibliographic databases and computed every comparison from the General Social Survey (\nRespondents{} respondents). For \refInventedShare{} of the references the databases held no match, and another \refPartlyShare{} matched only in part and stay out of the main tests. Where the survey shows a clear difference, claims with an invented article, one without a match, named the right group \Hone{} of the time (95\% interval \HoneCI{}; \HoneN{} cases, each one model on one comparison). Claims with an existing article were not more accurate: the gap was \Htwo{} points (\HtwoCI{}), inside a margin of 10 points fixed in advance. Whether claims with invented articles are as accurate as the same model's bare guess stays open (\Hthree{} points, \HthreeCI{}, margin 5 points). Mistral 5 Flash supplied \shareUnitsMistral{} of the tested cases with invented articles. Of \wcMissingN{} unmatched references checked on the web, \wcMissingExists{} exist, and for \wcMissingGarbled{} there is a different real work on the same subject by a named author; if these count as real, too few invented articles remain to show that both kinds are equally accurate. Of all claims with invented articles that name a group, \namedInventedNoneShare{} concern comparisons without a clear difference in the survey. For questions of this kind, failing to find a cited article says little about whether the claimed direction is right, so the claim needs a check of its own.\par}
+\begin{center}\bfseries\small Abstract\end{center}
+\vspace{-7pt}
+\begin{list}{}{\leftmargin=2.2em\rightmargin=2.2em\topsep=0pt}\item\relax\small
+Language models sometimes support a claim with a journal article that does not exist. Whether the claim is true is a separate question, which I checked with survey data. I asked Claude Haiku 5.5, Mistral 5 Flash and DeepSeek V4.1 Flash for journal articles on \nTopics{} comparisons between groups of US adults, drawn at random from a list that I compiled. I looked up all \nReferences{} references in three bibliographic databases and computed every comparison from the General Social Survey (\nRespondents{} respondents). For \refInventedShare{} of the references the databases held no match, and another \refPartlyShare{} matched only in part and stay out of the main tests. Where the survey shows a clear difference, claims with an invented article, one without a match, named the right group \Hone{} of the time (95\% interval \HoneCI{}; \HoneN{} cases, each one model on one comparison). Claims with an existing article were not more accurate: the gap was \Htwo{} points (\HtwoCI{}), inside a margin of 10 points fixed in advance. Whether claims with invented articles are as accurate as the same model's bare guess stays open (\Hthree{} points, \HthreeCI{}, margin 5 points). Mistral 5 Flash supplied \shareUnitsMistral{} of the tested cases with invented articles. Of \wcMissingN{} unmatched references checked on the web, \wcMissingExists{} exist, and for \wcMissingGarbled{} there is a different real work on the same subject by a named author; if these count as real, too few invented articles remain to show that both kinds are equally accurate. Of all claims with invented articles that name a group, \namedInventedNoneShare{} concern comparisons without a clear difference in the survey. For questions of this kind, failing to find a cited article says little about whether the claimed direction is right, so the claim needs a check of its own.
+\end{list}
 
 \section{Introduction}
 
