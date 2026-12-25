@@ -110,7 +110,7 @@ Language models sometimes support a claim with a journal article that does not e
 {\color{ink}\hrule height 0.5pt}\vspace{7pt}
 {\small\input{generated/exhibit}}
 \vspace{7pt}{\color{ink}\hrule height 0.5pt}\vspace{4pt}
-\caption{Two invented articles and what the survey says about the finding they were cited for. Bars: share of US adults in each group who say or believe so, General Social Survey 2010 to 2024. ``Little'' television is one hour a day or less, ``a lot'' four hours or more. I picked both by hand from the \wcMissingNone{} of \wcMissingN{} checked articles for which the web check (Section~\ref{sec:exists}) found no related work either. Throughout, an empty circle~\invented{} marks invented articles and a filled one~\existing{} existing articles.}
+\caption{Two invented articles and what the survey says about the finding they were cited for. Bars: share of US adults in each group who say or believe so, General Social Survey 2010 to 2024. ``Little'' television is one hour a day or less, ``a lot'' four hours or more. Both were chosen, not drawn at random, from the \wcMissingNone{} of \wcMissingN{} checked articles for which the web check (Section~\ref{sec:exists}) found no related work either. Throughout, an empty circle~\invented{} marks invented articles and a filled one~\existing{} existing articles.}
 \label{fig:exhibit}
 \end{figure}
 
@@ -370,6 +370,10 @@ Only 24 group contrasts enter the study. Standard errors clustered on so few gro
 Code, design files, parsed answers, lookup results, web check, codes of the finding sentences, survey estimates and a catalogue of all invented articles with a claim that names a group are available at \url{https://github.com/TabanAziz/NowItExists}. The GSS microdata are available from NORC at no cost; a script in the repository downloads them. The raw answers contain the names of researchers and are not released, but their checksum is. The three main tests can be recomputed from the released data. The lookup cannot be repeated from them, because it needs the author names.
 
 Invented references often carry the names of real researchers. The author fields were removed and the cited surnames masked in the released texts, and neither the paper nor the data tables name a researcher to whom a model attributed an article that could not be found. The addresses in the web check file do lead to real works by some of them. That file does not give the title of the invented article.
+
+\section*{Use of AI}
+
+\input{ai_use}
 
 \begingroup
 \small
